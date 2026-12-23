@@ -37,3 +37,19 @@ Requirements and decisions at design level. First draft.
 * Design: eventLog implements Feature: savedHistory
 * Design: pureCommon helps Goal: easyToMaintain
 * Design: singleOwnerThread helps Goal: easyToMaintain
+
+## Protocol
+
+How clients and server talk to each other is described in
+[PROTOCOL.md](https://github.com/snallo-org/snallo/blob/main/PROTOCOL.md) in the code repo, next to the code that implements
+it. There, tests check that the description and the code agree. Requirements on the protocol are written here.
+
+* Design: protocolVersion has
+  * Spec: Client and server tell each other their protocol version first of all, so that the protocol can change.
+* Design: sendAgainSafely has
+  * Spec: A client can send a message again when it is unsure whether it arrived, without giving a duplicate.
+* Design: signedChallenge has
+  * Spec: A device shows that it has its key by signing a random text from the server. The private key never leaves the device.
+
+* Design: sendAgainSafely implements Feature: familyChannel
+* Design: signedChallenge implements Feature: deviceKey
