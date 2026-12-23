@@ -17,4 +17,6 @@ System tests, and what they verify. First draft.
 * Test: narrowAndWide verifies Feature: webClient
 * Test: comeBackLater verifies Feature: savedHistory
 * Test: linkWorksOnce verifies Feature: inviteLink
-* Test: strangerIsRefused verifies Feature: deviceKey
+* Test: strangerIsRefused verifies
+  * Feature: deviceKey
+  * Quality: strangersKeptOut

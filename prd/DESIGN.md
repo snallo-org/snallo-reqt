@@ -31,6 +31,8 @@ Requirements and decisions at design level. First draft.
 * Design: stableIds has
   * Spec: Members, devices, channels and messages have identifiers that do not change when they are renamed.
 
+* Design: hashedInvites has
+  * Spec: The server stores only a hash of the code of an invitation, so that stored data cannot be used to join.
 * Design: emojiNames has
   * Spec: snallo has its own approved emojis, written as names between colons. A name that is not approved is shown as ordinary text.
   * Comment: How this and other questions about characters are handled is to be investigated, see req/open.
@@ -38,6 +40,7 @@ Requirements and decisions at design level. First draft.
   * Spec: The web client keeps the key of the device in the storage of the web browser.
   * Comment: Some browsers may delete the storage after a time without use. The member then needs a new invitation.
 
+* Design: hashedInvites helps Quality: serverLeakGivesNoLogin
 * Design: keyInBrowser implements Feature: deviceKey
 * Design: eventLog implements Feature: savedHistory
 * Design: pureCommon helps Goal: easyToMaintain
@@ -58,3 +61,10 @@ it. There, tests check that the description and the code agree. Requirements on 
 
 * Design: sendAgainSafely implements Feature: familyChannel
 * Design: signedChallenge implements Feature: deviceKey
+* Design: signedChallenge helps
+  * Quality: strangersKeptOut
+  * Quality: serverLeakGivesNoLogin
+  * Quality: copiedLoginIsUseless
+
+How this works is explained under "Signing in" in
+[PROTOCOL.md](https://github.com/snallo-org/snallo/blob/main/PROTOCOL.md#signing-in).

@@ -19,6 +19,7 @@ see [CONTRIBUTING.md](CONTRIBUTING.md). The [maintainers](MAINTAINERS.md) decide
 | [GOALS.md](prd/GOALS.md) | Users and other stakeholders, and their goals |
 | [DOMAIN.md](prd/DOMAIN.md) | Context diagram, terms, user stories and use cases |
 | [FEATURES.md](prd/FEATURES.md) | Requirements at product level |
+| [QUALITY.md](prd/QUALITY.md) | Security, performance and other qualities, related to features |
 | [DESIGN.md](prd/DESIGN.md) | Requirements and decisions at design level |
 | [TESTS.md](prd/TESTS.md) | System tests, and what they verify |
 | [ROADMAP.md](prd/ROADMAP.md) | Features per future release |
