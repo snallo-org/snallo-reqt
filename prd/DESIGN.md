@@ -2,7 +2,7 @@
 
 Requirements and decisions at design level. First draft.
 
-## Decided
+## Decided or built
 
 * Design: scalaOnBothSides has
   * Spec: The server runs Scala on the JVM and the clients run Scala.js. They share the data model and the protocol.
@@ -15,6 +15,18 @@ Requirements and decisions at design level. First draft.
   * Spec: A reverse proxy receives all traffic from the internet over HTTPS and passes it on to the server.
 * Design: utf8Everywhere has
   * Spec: All text is UTF-8 in messages between client and server, in files and in source code. The code always says so, and never relies on the default of the platform.
+* Design: java25 has
+  * Spec: The server runs on Java 25, which has long-term support, and refuses to start on an older version.
+  * Why: The same version everywhere gives fewer surprises, and virtual threads work better than in Java 21.
+* Design: virtualThreads has
+  * Spec: Jetty runs on virtual threads, so that code that waits can be written in a simple way.
+* Design: singleOwnerThread has
+  * Spec: One thread in the server owns the state and the files, and everything reaches it through a queue.
+* Design: eventLog has
+  * Spec: A channel is stored as a text file with one JSON event per line. An event is safe on disk before anyone is told about it.
+  * Why: Easy to inspect and back up. A database can replace it later behind the same interface.
+* Design: hashedInvites has
+  * Spec: The server stores only a hash of the code of an invitation, so that stored data cannot be used to join.
 
 * Design: scalaOnBothSides helps Goal: easyToMaintain
 * Design: readableProtocol helps Goal: easyToMaintain
@@ -23,16 +35,9 @@ Requirements and decisions at design level. First draft.
 
 * Design: pureCommon has
   * Spec: Shared code contains only data and pure functions, with no threads, files or network.
-* Design: eventLog has
-  * Spec: A channel is stored as a text file with one JSON event per line.
-  * Why: Easy to inspect and back up. A database can replace it later behind the same interface.
-* Design: singleOwnerThread has
-  * Spec: One thread in the server owns the state, and everything reaches it through a queue.
 * Design: stableIds has
   * Spec: Members, devices, channels and messages have identifiers that do not change when they are renamed.
 
-* Design: hashedInvites has
-  * Spec: The server stores only a hash of the code of an invitation, so that stored data cannot be used to join.
 * Design: emojiNames has
   * Spec: snallo has its own approved emojis, written as names between colons. A name that is not approved is shown as ordinary text.
   * Comment: How this and other questions about characters are handled is to be investigated, see req/open.

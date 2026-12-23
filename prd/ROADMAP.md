@@ -10,6 +10,7 @@ Messages are not end-to-end encrypted in alpha: whoever runs the server can read
   * Feature: savedHistory
   * Feature: inviteLink
   * Feature: deviceKey
+  * Feature: addDevice
   * Feature: webClient
 
 * Release: beta has

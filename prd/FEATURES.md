@@ -37,6 +37,8 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Spec: An inviter can see which invitation links have been used and by whom, and can withdraw a link that has not been used.
 * Feature: deviceKey has
   * Spec: Each device has its own key, which is tied to a member. There are no passwords.
+* Feature: addDevice has
+  * Spec: A member can create an invitation link for one more device of their own. An admin can do it for any member, for example when the only device has been lost.
 * Feature: channelTree has
   * Spec: Channels are arranged in a tree of folders, the Snallo Tree, and each channel has a path.
 * Feature: pathRoles has
@@ -49,11 +51,13 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Goal: kindness
 * Feature: inviteStatus helps Goal: kindness
 * Feature: deviceKey helps Goal: privacy
+* Feature: addDevice helps Goal: stayInTouch
 * Feature: channelTree helps Goal: stayInTouch
 * Feature: privateChannels helps
   * Goal: privacy
   * Goal: trustedByUsers
 * Feature: deviceKey requires Feature: inviteLink
+* Feature: addDevice requires Feature: deviceKey
 * Feature: inviteStatus requires Feature: inviteLink
 * Feature: pathRoles requires Feature: channelTree
 * Feature: privateChannels requires Feature: pathRoles
