@@ -20,6 +20,10 @@ Requirements and decisions at design level. First draft.
   * Why: The same version everywhere gives fewer surprises, and virtual threads work better than in Java 21.
 * Design: virtualThreads has
   * Spec: Jetty runs on virtual threads, so that code that waits can be written in a simple way.
+* Design: safeMode has
+  * Spec: Code with only data and rules is compiled in the safe mode of Scala, where the compiler refuses input, output, global mutable state and casts.
+  * Why: Rules without side effects are easier to understand and test, and agents write much of the code.
+  * Comment: Safe mode is experimental in Scala. If it causes trouble it can be turned off by removing one line per file.
 * Design: singleOwnerThread has
   * Spec: One thread in the server owns the state and the files, and everything reaches it through a queue.
 * Design: eventLog has
@@ -67,6 +71,9 @@ Requirements and decisions at design level. First draft.
 * Design: keyInBrowser implements Feature: deviceKey
 * Design: eventLog implements Feature: savedHistory
 * Design: pureCommon helps Goal: easyToMaintain
+* Design: safeMode helps
+  * Goal: easyToMaintain
+  * Design: pureCommon
 * Design: singleOwnerThread helps Goal: easyToMaintain
 
 ## Protocol
