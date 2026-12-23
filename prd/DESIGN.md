@@ -11,6 +11,9 @@ Requirements and decisions at design level. First draft.
 * Design: readableProtocol has
   * Spec: The data model and the protocol are easy for humans to read, without annotations for serialization.
 
+* Design: httpsProxy has
+  * Spec: A reverse proxy receives all traffic from the internet over HTTPS and passes it on to the server.
+
 * Design: scalaOnBothSides helps Goal: easyToMaintain
 * Design: readableProtocol helps Goal: easyToMaintain
 
@@ -26,6 +29,11 @@ Requirements and decisions at design level. First draft.
 * Design: stableIds has
   * Spec: Members, devices, channels and messages have identifiers that do not change when they are renamed.
 
+* Design: keyInBrowser has
+  * Spec: The web client keeps the key of the device in the storage of the web browser.
+  * Comment: Some browsers may delete the storage after a time without use. The member then needs a new invitation.
+
+* Design: keyInBrowser implements Feature: deviceKey
 * Design: eventLog implements Feature: savedHistory
 * Design: pureCommon helps Goal: easyToMaintain
 * Design: singleOwnerThread helps Goal: easyToMaintain

@@ -10,22 +10,28 @@ The levels differ in how they look at the product:
 
 ## Context diagram
 
-![Context diagram: snallo with the user roles member, inviter and maintainer, and the systems web browser and reverse proxy](img/context.svg)
+![Context diagram: snallo with the user roles member, inviter and admin](img/context.svg)
 
-The box with a thick border is the product. Stick figures are user roles, and boxes with a thin border are other systems.
+The box with a thick border is the product: server and clients together. Stick figures are user roles. Each line is an
+interface, and how the traffic flows is described in [DESIGN](DESIGN.md). Other systems that snallo interacts with would
+be boxes with a thin border, but there are none yet.
+
 The same content as a model, which is changed together with the picture:
 
-* User: member interactsWith Product: snallo
-* User: inviter interactsWith Product: snallo
-* User: maintainer interactsWith Product: snallo
-* System: webBrowser interactsWith Product: snallo
-* System: reverseProxy interactsWith Product: snallo
+* Product: snallo has
+  * Interface: chat
+  * Interface: invite
+  * Interface: administer
+* User: member interactsWith Interface: chat
+* User: inviter interactsWith Interface: invite
+* User: admin interactsWith Interface: administer
 
 * User: member has Gist: Reads and writes messages.
 * User: inviter has Gist: A member who creates invitation links. In alpha only the first member is an inviter.
-* User: maintainer has Gist: Runs the server, and updates it.
-* System: webBrowser has Gist: Runs the web client on the member's device, and keeps the key of the device.
-* System: reverseProxy has Gist: Receives all traffic from the internet over HTTPS and passes it on to the server.
+* User: admin has Gist: Runs the server, and updates it.
+
+A **user** is a role that interacts with snallo, and is always also a stakeholder. A **stakeholder** has an interest in
+snallo, but may never use it. Goals of both are in [GOALS](GOALS.md).
 
 ## Terms
 

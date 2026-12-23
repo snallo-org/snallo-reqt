@@ -16,7 +16,7 @@ see [CONTRIBUTING.md](CONTRIBUTING.md). The [maintainers](MAINTAINERS.md) decide
 
 | File | Content |
 |---|---|
-| [GOALS.md](prd/GOALS.md) | Stakeholders and their goals |
+| [GOALS.md](prd/GOALS.md) | Users and other stakeholders, and their goals |
 | [DOMAIN.md](prd/DOMAIN.md) | Context diagram, terms, user stories and use cases |
 | [FEATURES.md](prd/FEATURES.md) | Requirements at product level |
 | [DESIGN.md](prd/DESIGN.md) | Requirements and decisions at design level |

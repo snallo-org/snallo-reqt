@@ -1,19 +1,29 @@
 # GOALS
 
-Stakeholders and their goals. First draft.
+Users and other stakeholders, and their goals. First draft.
 
-* Stakeholder: family has
-  * Gist: The first users, a small group who know each other.
+## Users
+
+Users are also stakeholders. The roles are described in [DOMAIN](DOMAIN.md).
+
+* User: member has
   * Goal: stayInTouch
   * Goal: easyToJoin
-* Stakeholder: member has
-  * Gist: Anyone who has been invited to snallo.
   * Goal: kindness
   * Goal: privacy
+* User: admin has
+  * Goal: easyToMaintain
+
+## Other stakeholders
+
 * Stakeholder: maintainer has
-  * Gist: Someone who develops and runs snallo.
+  * Gist: Someone who develops snallo.
   * Goal: easyToMaintain
   * Goal: trustedByUsers
+
+To be described later: authorities that supervise data protection (GDPR), and the hosting provider.
+
+## Goals
 
 * Goal: stayInTouch has
   * Spec: Members can follow and take part in a conversation, also when they have been away.
