@@ -13,6 +13,8 @@ Requirements and decisions at design level. First draft.
 
 * Design: httpsProxy has
   * Spec: A reverse proxy receives all traffic from the internet over HTTPS and passes it on to the server.
+* Design: utf8Everywhere has
+  * Spec: All text is UTF-8 in messages between client and server, in files and in source code. The code always says so, and never relies on the default of the platform.
 
 * Design: scalaOnBothSides helps Goal: easyToMaintain
 * Design: readableProtocol helps Goal: easyToMaintain
@@ -29,6 +31,9 @@ Requirements and decisions at design level. First draft.
 * Design: stableIds has
   * Spec: Members, devices, channels and messages have identifiers that do not change when they are renamed.
 
+* Design: emojiNames has
+  * Spec: snallo has its own approved emojis, written as names between colons. A name that is not approved is shown as ordinary text.
+  * Comment: How this and other questions about characters are handled is to be investigated, see req/open.
 * Design: keyInBrowser has
   * Spec: The web client keeps the key of the device in the storage of the web browser.
   * Comment: Some browsers may delete the storage after a time without use. The member then needs a new invitation.
