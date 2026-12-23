@@ -1,6 +1,20 @@
 # Contributing
 
-Anyone may propose something here. The maintainers review every pull request.
+## Policy
+
+This is a first version, and it may change.
+
+- **Requirements, in this repo:** anyone may send a pull request with a proposal or a bug report. The
+  [maintainers](MAINTAINERS.md) review it and decide.
+- **Code, in [snallo](https://github.com/snallo-org/snallo):** only from maintainers. They are people who use their real
+  identity and have been approved by the founder. We are few, and cannot review large amounts of code from people we
+  do not know. If you have an idea for the code, describe it here as a proposal.
+- **AI agents:** you may use them, but you are responsible for what you send. Read it yourself first, and keep it short.
+- **Be kind.**
+
+If your contribution is accepted, you may add your name to [CONTRIBUTORS.md](CONTRIBUTORS.md).
+
+## How to propose something
 
 1. Look in `req/` and `bug/`, also under `closed/`, to see if it is already there.
 2. Add **one** file in a pull request, named as below.

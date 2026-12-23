@@ -13,6 +13,7 @@ Stakeholders and their goals. First draft.
 * Stakeholder: maintainer has
   * Gist: Someone who develops and runs snallo.
   * Goal: easyToMaintain
+  * Goal: trustedByUsers
 
 * Goal: stayInTouch has
   * Spec: Members can follow and take part in a conversation, also when they have been away.
@@ -25,3 +26,6 @@ Stakeholders and their goals. First draft.
   * Spec: Messages are read only by those they are meant for.
 * Goal: easyToMaintain has
   * Spec: A few people can understand, change and run the whole system.
+* Goal: trustedByUsers has
+  * Spec: We never monetize the data of users. snallo is non-profit and financed by donations, and donors get no influence over decisions.
+  * Why: People should be able to rely on snallo being there for them, and not for someone who pays.

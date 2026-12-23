@@ -10,6 +10,20 @@ Messages are not end-to-end encrypted in alpha: whoever runs the server can read
   * Feature: savedHistory
   * Feature: inviteLink
   * Feature: deviceKey
-  * Feature: phoneWebClient
+  * Feature: webClient
 
-Not yet planned for a release: the features under "Later" in FEATURES.md.
+* Release: beta has
+  * Gist: Several channels, with control over who can do what. Tentative.
+  * Feature: scrollHistory
+  * Feature: editMessage
+  * Feature: channelTree
+  * Feature: pathRoles
+  * Feature: privateChannels
+
+* Release: alpha precedes Release: beta
+
+## Not planned for a release yet
+
+* Feature: reportMessage
+* Feature: terminalClient
+* Feature: endToEndEncryption

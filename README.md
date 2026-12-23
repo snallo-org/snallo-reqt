@@ -10,7 +10,7 @@ Everything here is a first draft.
 | [bug/](bug) | Problems to fix in existing versions. |
 
 There are no GitHub issues. A proposal or a bug report is a file, and it arrives as a pull request:
-see [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems privately: see [SECURITY.md](SECURITY.md).
+see [CONTRIBUTING.md](CONTRIBUTING.md). The [maintainers](MAINTAINERS.md) decide. Report security problems privately: see [SECURITY.md](SECURITY.md).
 
 ## The files in prd/
 
