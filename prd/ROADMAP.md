@@ -34,5 +34,7 @@ Messages are not end-to-end encrypted in alpha: whoever runs the server can read
 
 * Feature: earlierVersions
 * Feature: reportMessage
+* Feature: todoList
+* Feature: blog
 * Feature: terminalClient
 * Feature: endToEndEncryption

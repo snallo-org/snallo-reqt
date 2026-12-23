@@ -64,6 +64,12 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Spec: A member can create an invitation link for one more device of their own. An admin can do it for any member, for example when the only device has been lost.
 * Feature: channelTree has
   * Spec: Channels are arranged in a tree of folders, the Snallo Tree, and each channel has a path.
+* Feature: todoList has
+  * Spec: A place in the tree can be a shared to-do list, where members add items and mark them as done.
+  * Comment: An idea.
+* Feature: blog has
+  * Spec: A place in the tree can be a blog, where some members write longer posts and others can read and comment.
+  * Comment: An idea.
 * Feature: pathRoles has
   * Spec: A member has a role at a path. The role also applies further down, unless another role is given there.
 * Feature: privateChannels has
@@ -76,12 +82,18 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: deviceKey helps Goal: privacy
 * Feature: addDevice helps Goal: stayInTouch
 * Feature: channelTree helps Goal: stayInTouch
+* Feature: todoList helps Goal: stayInTouch
+* Feature: blog helps Goal: stayInTouch
 * Feature: privateChannels helps
   * Goal: privacy
   * Goal: trustedByUsers
 * Feature: deviceKey requires Feature: inviteLink
 * Feature: addDevice requires Feature: deviceKey
 * Feature: inviteStatus requires Feature: inviteLink
+* Feature: todoList requires Feature: channelTree
+* Feature: blog requires
+  * Feature: channelTree
+  * Feature: pathRoles
 * Feature: pathRoles requires Feature: channelTree
 * Feature: privateChannels requires Feature: pathRoles
 

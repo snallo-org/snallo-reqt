@@ -3,7 +3,7 @@
 System tests, and what they verify. First draft.
 
 Tests of the server alone run automatically against a real server over the network, without the web client. They are in
-[ChatServerSuite](https://github.com/snallo-org/snallo/blob/main/server/src/test/scala/snallo/server/ChatServerSuite.scala),
+[SnalloServerSuite](https://github.com/snallo-org/snallo/blob/main/server/src/test/scala/snallo/server/SnalloServerSuite.scala),
 with the same names as here.
 
 ## Members and clients
@@ -45,6 +45,15 @@ with the same names as here.
   * Spec: An attempt to change or delete a message written by someone else is refused, and the message is unchanged.
   * Comment: Not possible in alpha.
 
+## Other things in the tree
+
+Ideas, not planned for a release.
+
+* Test: shareTodoList has
+  * Spec: A member adds an item to a to-do list and another member marks it as done. Both see the same list, also after a restart.
+* Test: readBlog has
+  * Spec: A member with the right to write publishes a post. Others can read and comment on it, but not change it.
+
 ## Configuration
 
 * Test: wrongSetting has
@@ -75,3 +84,5 @@ with the same names as here.
 * Test: othersMessagesAreSafe verifies
   * Feature: editMessage
   * Feature: deleteMessage
+* Test: shareTodoList verifies Feature: todoList
+* Test: readBlog verifies Feature: blog
