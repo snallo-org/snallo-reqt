@@ -2,6 +2,12 @@
 
 System tests, and what they verify. First draft.
 
+Tests of the server alone run automatically against a real server over the network, without the web client. They are in
+[ChatServerSuite](https://github.com/snallo-org/snallo/blob/main/server/src/test/scala/snallo/server/ChatServerSuite.scala),
+with the same names as here.
+
+## Members and clients
+
 * Test: sendAndReceive has
   * Spec: A message written on one phone is shown on the other phones without reloading.
 * Test: comeBackLater has
@@ -10,10 +16,30 @@ System tests, and what they verify. First draft.
   * Spec: An invitation link that has been used cannot be used by another device.
 * Test: narrowAndWide has
   * Spec: The web client can be used on a phone, a tablet and a desktop computer, without scrolling sideways.
+* Test: addOwnDevice has
+  * Spec: A member adds one more device, and new messages are shown on both.
 * Test: newPhone has
   * Spec: A member who has lost the only phone gets a link from an admin, and is the same member as before on the new phone.
 * Test: strangerIsRefused has
   * Spec: A device without an accepted key can neither read nor write.
+
+## Create, read, update and delete messages
+
+* Test: createAndRead has
+  * Spec: Messages that have been written can be read as the latest ones, and as the ones after or before a given message, in the order they were written.
+* Test: sendAgainOnce has
+  * Spec: A message that is sent again after an interruption is saved only once.
+* Test: updateOwnMessage has
+  * Spec: A member changes a message, and the others see the new text and that it has been changed.
+  * Comment: Not possible in alpha.
+* Test: deleteOwnMessage has
+  * Spec: A member deletes a message, and the text can no longer be read by anyone, also after a restart.
+  * Comment: Not possible in alpha.
+* Test: othersMessagesAreSafe has
+  * Spec: An attempt to change or delete a message written by someone else is refused, and the message is unchanged.
+  * Comment: Not possible in alpha.
+
+## What the tests verify
 
 * Test: sendAndReceive verifies Feature: familyChannel
 * Test: narrowAndWide verifies Feature: webClient
@@ -23,3 +49,11 @@ System tests, and what they verify. First draft.
 * Test: strangerIsRefused verifies
   * Feature: deviceKey
   * Quality: strangersKeptOut
+* Test: createAndRead verifies
+  * Feature: familyChannel
+  * Feature: savedHistory
+* Test: sendAgainOnce verifies Feature: familyChannel
+* Test: addOwnDevice verifies Feature: addDevice
+* Test: updateOwnMessage verifies Feature: editMessage
+* Test: deleteOwnMessage verifies Feature: editMessage
+* Test: othersMessagesAreSafe verifies Feature: editMessage
