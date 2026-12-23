@@ -12,17 +12,19 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: scrollHistory has
   * Spec: A member can scroll back to older messages, and jump to a chosen date.
 * Feature: editMessage has
-  * Spec: Members can edit their own messages. Others see that a message has been edited.
-  * Comment: Not decided: who can see the earlier text, and for how long it is kept.
+  * Spec: Members can edit their own messages, any number of times. Others see the latest version, and that the message has been edited.
+* Feature: earlierVersions has
+  * Spec: Members can see all versions of their own messages that have not been purged, and go back to one of them.
+  * Comment: Nice to have.
 * Feature: deleteMessage has
   * Spec: Members can delete their own messages. Others then see only that a message has been deleted.
 * Feature: undoDelete has
   * Spec: Members can restore a message they have deleted, until it is purged.
 * Feature: purgeDeleted has
-  * Spec: The text of a deleted message is removed for good after a number of days, normally 30. What remains is who wrote it and when.
+  * Spec: The text of a deleted message, and each earlier version of an edited message, is removed for good after a number of days, normally 30. What remains of a deleted message is who wrote it and when.
   * Spec: Members are told before they delete how long the text is kept, and that backups may keep it somewhat longer.
   * Why: Members can change their minds and an unkind message can still be reported, but what people delete is not kept forever.
-  * Comment: Until then a moderator can see a deleted message only if it has been reported. A reported message is kept until the matter is closed.
+  * Comment: Until then a moderator can see a deleted message or an earlier version only if it has been reported. A reported message is kept until the matter is closed.
 * Feature: reportMessage has
   * Spec: A member can report an unkind message to a moderator.
 * Feature: endToEndEncryption has
@@ -32,6 +34,7 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: savedHistory helps Goal: stayInTouch
 * Feature: scrollHistory helps Goal: stayInTouch
 * Feature: undoDelete helps Goal: kindness
+* Feature: earlierVersions helps Goal: kindness
 * Feature: purgeDeleted helps
   * Goal: privacy
   * Goal: trustedByUsers
@@ -43,7 +46,9 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: savedHistory requires Feature: familyChannel
 * Feature: scrollHistory requires Feature: savedHistory
 * Feature: undoDelete requires Feature: deleteMessage
+* Feature: earlierVersions requires Feature: editMessage
 * Feature: purgeDeleted requires
+  * Feature: editMessage
   * Feature: deleteMessage
   * Feature: configurePurge
 
@@ -95,7 +100,7 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Spec: An admin can set the web address of snallo, the network address and port it listens on, and the directory where data is stored.
   * Why: The same program can be used on a developer's computer and on any server.
 * Feature: configurePurge has
-  * Spec: An admin can set the number of days that deleted messages are kept. It is 30 if nothing else is set.
+  * Spec: An admin can set the number of days that deleted messages and earlier versions are kept. It is 30 if nothing else is set.
 * Feature: safeConfiguration has
   * Spec: Everything has a default value that suits a developer. If a setting is unknown or has a value that is not allowed, the server does not start, and says which setting is wrong.
   * Why: A misspelled setting should not pass unnoticed.

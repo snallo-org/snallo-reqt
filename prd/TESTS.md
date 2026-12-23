@@ -39,7 +39,7 @@ with the same names as here.
   * Spec: A member restores a deleted message before it is purged, and the others see it again in its old place.
   * Comment: Not possible in alpha.
 * Test: purgedIsGone has
-  * Spec: When the set number of days has passed, the text of a deleted message is not in any file of the server and cannot be restored. Other messages are unchanged.
+  * Spec: When the set number of days has passed, the text of a deleted message, or an earlier version of an edited one, is not in any file of the server and cannot be restored. Other messages are unchanged.
   * Comment: Not possible in alpha.
 * Test: othersMessagesAreSafe has
   * Spec: An attempt to change or delete a message written by someone else is refused, and the message is unchanged.
