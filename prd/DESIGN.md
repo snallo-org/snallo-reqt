@@ -45,6 +45,10 @@ Requirements and decisions at design level. First draft.
   * Spec: The web client keeps the key of the device in the storage of the web browser.
   * Comment: Some browsers may delete the storage after a time without use. The member then needs a new invitation.
 
+* Design: nativeImage has
+  * Spec: The server is compiled ahead of time with GraalVM Native Image, and runs without a JVM.
+  * Why: It may start faster and use less memory.
+  * Comment: An idea to try after alpha, if the measurements in Test: resourceProfile show a need. It makes building slower and more complicated.
 * Design: configFile has
   * Spec: Settings are in a UTF-8 text file with one setting per line, written as group.name=value. Lines that start with # are comments. The file is read once, when the server starts.
   * Why: Easy to read, edit and compare, and needs no library.

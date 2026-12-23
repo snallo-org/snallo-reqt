@@ -47,3 +47,14 @@ The numbers are proposals, to be adjusted when there is something to measure.
   * Feature: savedHistory
 * Quality: quickDelivery helps Goal: stayInTouch
 * Quality: quickStart helps Goal: stayInTouch
+
+## Use of resources
+
+* Quality: smallFootprint has
+  * Spec: The server uses little memory, processor time, disk and network traffic, so that a small shared machine is enough.
+  * Why: It saves money for a non-profit, and it saves energy and hardware for the sake of the planet.
+  * Target: serverMemory has
+    * Max: 150
+    * Comment: Megabytes of resident memory with a family connected. A proposal: a server without clients used 80 to 150, depending on JVM settings, when measured on a developer's computer on 2026-12-23.
+
+* Quality: smallFootprint relatesTo Design: nativeImage

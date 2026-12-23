@@ -59,6 +59,12 @@ Ideas, not planned for a release.
 * Test: wrongSetting has
   * Spec: With a misspelled setting or a value that is not allowed, the server does not start, and the error message names the setting.
 
+## Use of resources
+
+* Test: resourceProfile has
+  * Spec: While a family uses alpha for some days, the memory, processor time, disk space and network traffic of the server are measured at regular intervals, both when it is idle and when it is used. The result is compared with the targets, and shows whether memory grows over time.
+  * Comment: A simple profile is enough. Only amounts are measured, never what anyone writes.
+
 ## What the tests verify
 
 * Test: sendAndReceive verifies Feature: familyChannel
@@ -86,3 +92,4 @@ Ideas, not planned for a release.
   * Feature: deleteMessage
 * Test: shareTodoList verifies Feature: todoList
 * Test: readBlog verifies Feature: blog
+* Test: resourceProfile verifies Quality: smallFootprint
