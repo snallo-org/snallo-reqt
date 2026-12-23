@@ -45,6 +45,20 @@ Requirements and decisions at design level. First draft.
   * Spec: The web client keeps the key of the device in the storage of the web browser.
   * Comment: Some browsers may delete the storage after a time without use. The member then needs a new invitation.
 
+* Design: configFile has
+  * Spec: Settings are in a UTF-8 text file with one setting per line, written as group.name=value. Lines that start with # are comments. The file is read once, when the server starts.
+  * Why: Easy to read, edit and compare, and needs no library.
+  * Example: messages.keepDeletedDays=30
+  * Comment: Replaces the environment variables that the server uses now. There are no secrets in the file.
+* Design: purgeByRewrite has
+  * Spec: Texts are purged by writing a new file without them, which then replaces the old one in a single step. Entries keep their numbers.
+  * Comment: This is the only exception to the rule that files are only added to.
+
+* Design: configFile implements
+  * Feature: configureServer
+  * Feature: configurePurge
+  * Feature: safeConfiguration
+* Design: purgeByRewrite implements Feature: purgeDeleted
 * Design: hashedInvites helps Quality: serverLeakGivesNoLogin
 * Design: keyInBrowser implements Feature: deviceKey
 * Design: eventLog implements Feature: savedHistory

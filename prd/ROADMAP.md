@@ -12,11 +12,17 @@ Messages are not end-to-end encrypted in alpha: whoever runs the server can read
   * Feature: deviceKey
   * Feature: addDevice
   * Feature: webClient
+  * Feature: configureServer
+  * Feature: safeConfiguration
 
 * Release: beta has
   * Gist: Several channels, with control over who can do what. Tentative.
   * Feature: scrollHistory
   * Feature: editMessage
+  * Feature: deleteMessage
+  * Feature: undoDelete
+  * Feature: purgeDeleted
+  * Feature: configurePurge
   * Feature: inviteStatus
   * Feature: channelTree
   * Feature: pathRoles

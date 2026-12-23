@@ -12,7 +12,17 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: scrollHistory has
   * Spec: A member can scroll back to older messages, and jump to a chosen date.
 * Feature: editMessage has
-  * Spec: Members can edit and delete their own messages. They are told in advance that this cannot be undone.
+  * Spec: Members can edit their own messages. Others see that a message has been edited.
+  * Comment: Not decided: who can see the earlier text, and for how long it is kept.
+* Feature: deleteMessage has
+  * Spec: Members can delete their own messages. Others then see only that a message has been deleted.
+* Feature: undoDelete has
+  * Spec: Members can restore a message they have deleted, until it is purged.
+* Feature: purgeDeleted has
+  * Spec: The text of a deleted message is removed for good after a number of days, normally 30. What remains is who wrote it and when.
+  * Spec: Members are told before they delete how long the text is kept, and that backups may keep it somewhat longer.
+  * Why: Members can change their minds and an unkind message can still be reported, but what people delete is not kept forever.
+  * Comment: Until then a moderator can see a deleted message only if it has been reported. A reported message is kept until the matter is closed.
 * Feature: reportMessage has
   * Spec: A member can report an unkind message to a moderator.
 * Feature: endToEndEncryption has
@@ -21,6 +31,10 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: familyChannel helps Goal: stayInTouch
 * Feature: savedHistory helps Goal: stayInTouch
 * Feature: scrollHistory helps Goal: stayInTouch
+* Feature: undoDelete helps Goal: kindness
+* Feature: purgeDeleted helps
+  * Goal: privacy
+  * Goal: trustedByUsers
 * Feature: reportMessage helps Goal: kindness
 * Feature: endToEndEncryption helps
   * Goal: privacy
@@ -28,6 +42,10 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: familyChannel requires Feature: deviceKey
 * Feature: savedHistory requires Feature: familyChannel
 * Feature: scrollHistory requires Feature: savedHistory
+* Feature: undoDelete requires Feature: deleteMessage
+* Feature: purgeDeleted requires
+  * Feature: deleteMessage
+  * Feature: configurePurge
 
 ## Members and access
 
@@ -70,3 +88,19 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Spec: snallo can be used in a terminal.
 
 * Feature: webClient helps Goal: easyToJoin
+
+## Configuration
+
+* Feature: configureServer has
+  * Spec: An admin can set the web address of snallo, the network address and port it listens on, and the directory where data is stored.
+  * Why: The same program can be used on a developer's computer and on any server.
+* Feature: configurePurge has
+  * Spec: An admin can set the number of days that deleted messages are kept. It is 30 if nothing else is set.
+* Feature: safeConfiguration has
+  * Spec: Everything has a default value that suits a developer. If a setting is unknown or has a value that is not allowed, the server does not start, and says which setting is wrong.
+  * Why: A misspelled setting should not pass unnoticed.
+
+* Feature: configureServer helps Goal: easyToMaintain
+* Feature: configurePurge helps Goal: trustedByUsers
+* Feature: safeConfiguration helps Goal: easyToMaintain
+* Feature: configurePurge requires Feature: safeConfiguration

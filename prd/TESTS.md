@@ -33,11 +33,22 @@ with the same names as here.
   * Spec: A member changes a message, and the others see the new text and that it has been changed.
   * Comment: Not possible in alpha.
 * Test: deleteOwnMessage has
-  * Spec: A member deletes a message, and the text can no longer be read by anyone, also after a restart.
+  * Spec: A member deletes a message, and the others see only that it has been deleted, also after a restart.
+  * Comment: Not possible in alpha.
+* Test: undoOwnDelete has
+  * Spec: A member restores a deleted message before it is purged, and the others see it again in its old place.
+  * Comment: Not possible in alpha.
+* Test: purgedIsGone has
+  * Spec: When the set number of days has passed, the text of a deleted message is not in any file of the server and cannot be restored. Other messages are unchanged.
   * Comment: Not possible in alpha.
 * Test: othersMessagesAreSafe has
   * Spec: An attempt to change or delete a message written by someone else is refused, and the message is unchanged.
   * Comment: Not possible in alpha.
+
+## Configuration
+
+* Test: wrongSetting has
+  * Spec: With a misspelled setting or a value that is not allowed, the server does not start, and the error message names the setting.
 
 ## What the tests verify
 
@@ -55,5 +66,12 @@ with the same names as here.
 * Test: sendAgainOnce verifies Feature: familyChannel
 * Test: addOwnDevice verifies Feature: addDevice
 * Test: updateOwnMessage verifies Feature: editMessage
-* Test: deleteOwnMessage verifies Feature: editMessage
-* Test: othersMessagesAreSafe verifies Feature: editMessage
+* Test: deleteOwnMessage verifies Feature: deleteMessage
+* Test: undoOwnDelete verifies Feature: undoDelete
+* Test: purgedIsGone verifies
+  * Feature: purgeDeleted
+  * Feature: configurePurge
+* Test: wrongSetting verifies Feature: safeConfiguration
+* Test: othersMessagesAreSafe verifies
+  * Feature: editMessage
+  * Feature: deleteMessage
