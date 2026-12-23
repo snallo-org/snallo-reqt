@@ -79,9 +79,10 @@ The steps are in order, and each one says who acts.
   * Spec: 2. snallo shows a link that works once.
   * Spec: 3. The inviter sends the link to the person, outside snallo.
   * Spec: 4. The person opens the link in a web browser.
-  * Spec: 5. snallo creates a key for the device and ties it to the new member.
-  * Spec: 6. snallo shows the channel with its messages.
-  * Comment: If the link has already been used, snallo says so at step 5, and the person has to ask for a new one.
+  * Spec: 5. snallo explains what joining means, and the person says yes.
+  * Spec: 6. snallo creates a key for the device and ties it to the new member.
+  * Spec: 7. snallo shows the channel with its messages.
+  * Comment: If the link has already been used, snallo says so at step 6, and the person has to ask for a new one.
 
 * UseCase: catchUpAfterBreak has
   * Gist: A member returns after the phone has been off.

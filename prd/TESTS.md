@@ -4,7 +4,9 @@ System tests, and what they verify. First draft.
 
 Tests of the server alone run automatically against a real server over the network, without the web client. They are in
 [SnalloServerSuite](https://github.com/snallo-org/snallo/blob/main/server/src/test/scala/snallo/server/SnalloServerSuite.scala),
-with the same names as here.
+with the same names as here. Tests of the web client run in a real web browser, in
+[WebClientSuite](https://github.com/snallo-org/snallo/blob/main/server/src/test/scala/snallo/server/WebClientSuite.scala) and
+[WebClientLayoutSuite](https://github.com/snallo-org/snallo/blob/main/server/src/test/scala/snallo/server/WebClientLayoutSuite.scala).
 
 ## Members and clients
 

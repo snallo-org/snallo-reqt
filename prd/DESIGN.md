@@ -31,6 +31,27 @@ Requirements and decisions at design level. First draft.
   * Why: Easy to inspect and back up. A database can replace it later behind the same interface.
 * Design: hashedInvites has
   * Spec: The server stores only a hash of the code of an invitation, so that stored data cannot be used to join.
+* Design: configFile has
+  * Spec: Settings are in a UTF-8 text file with one setting per line, written as group.name=value. Lines that start with # are comments. The file is read once, when the server starts.
+  * Why: Easy to read, edit and compare, and needs no library.
+  * Example: messages.keepDeletedDays=30
+  * Comment: There are no secrets in the file.
+* Design: keyInBrowser has
+  * Spec: The web client keeps the key of the device in the storage of the web browser, in a form that can be used but not read.
+  * Comment: Some browsers may delete the storage after a time without use. The member then needs a new invitation.
+* Design: askBeforeJoining has
+  * Spec: An invitation link is not used until the person who has opened it presses a button.
+  * Why: Links often open in a small web browser inside another app, and the key would then be saved there. The page explains this before the link is used.
+* Design: joinAgainSafely has
+  * Spec: If the connection is lost before a device knows that it has joined, it can use the same invitation again with the same key.
+  * Why: The invitation would otherwise be used up while the person is still outside.
+* Design: serverHandsOutClient has
+  * Spec: The web client is part of the server program, which hands it out from the same address as the WebSocket.
+  * Why: The client and the server are updated together, and web pages from other places can be refused.
+* Design: strictContentPolicy has
+  * Spec: The server tells web browsers to refuse scripts, styles and connections that do not belong to snallo.
+* Design: pureClientRules has
+  * Spec: The rules of the clients are pure functions that all clients share. Only the user interface differs between web and terminal.
 
 * Design: scalaOnBothSides helps Goal: easyToMaintain
 * Design: readableProtocol helps Goal: easyToMaintain
@@ -45,19 +66,10 @@ Requirements and decisions at design level. First draft.
 * Design: emojiNames has
   * Spec: snallo has its own approved emojis, written as names between colons. A name that is not approved is shown as ordinary text.
   * Comment: How this and other questions about characters are handled is to be investigated, see req/open.
-* Design: keyInBrowser has
-  * Spec: The web client keeps the key of the device in the storage of the web browser.
-  * Comment: Some browsers may delete the storage after a time without use. The member then needs a new invitation.
-
 * Design: nativeImage has
   * Spec: The server is compiled ahead of time with GraalVM Native Image, and runs without a JVM.
   * Why: It may start faster and use less memory.
   * Comment: An idea to try after alpha, if the measurements in Test: resourceProfile show a need. It makes building slower and more complicated.
-* Design: configFile has
-  * Spec: Settings are in a UTF-8 text file with one setting per line, written as group.name=value. Lines that start with # are comments. The file is read once, when the server starts.
-  * Why: Easy to read, edit and compare, and needs no library.
-  * Example: messages.keepDeletedDays=30
-  * Comment: Replaces the environment variables that the server uses now. There are no secrets in the file.
 * Design: purgeByRewrite has
   * Spec: Texts are purged by writing a new file without them, which then replaces the old one in a single step. Entries keep their numbers.
   * Comment: This is the only exception to the rule that files are only added to.
@@ -69,6 +81,11 @@ Requirements and decisions at design level. First draft.
 * Design: purgeByRewrite implements Feature: purgeDeleted
 * Design: hashedInvites helps Quality: serverLeakGivesNoLogin
 * Design: keyInBrowser implements Feature: deviceKey
+* Design: askBeforeJoining helps Goal: easyToJoin
+* Design: joinAgainSafely implements Feature: inviteLink
+* Design: serverHandsOutClient implements Feature: webClient
+* Design: strictContentPolicy helps Goal: privacy
+* Design: pureClientRules helps Goal: easyToMaintain
 * Design: eventLog implements Feature: savedHistory
 * Design: pureCommon helps Goal: easyToMaintain
 * Design: safeMode helps
