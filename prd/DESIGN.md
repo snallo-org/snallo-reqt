@@ -45,6 +45,9 @@ Requirements and decisions at design level. First draft.
 * Design: joinAgainSafely has
   * Spec: If the connection is lost before a device knows that it has joined, it can use the same invitation again with the same key.
   * Why: The invitation would otherwise be used up while the person is still outside.
+* Design: unsentIsKept has
+  * Spec: What a member has written, but the server has not confirmed, is kept on the device and sent the next time snallo is opened. This also goes for a message that is not finished.
+  * Why: Phones often close web pages that are not visible.
 * Design: serverHandsOutClient has
   * Spec: The web client is part of the server program, which hands it out from the same address as the WebSocket.
   * Why: The client and the server are updated together, and web pages from other places can be refused.
@@ -83,6 +86,7 @@ Requirements and decisions at design level. First draft.
 * Design: keyInBrowser implements Feature: deviceKey
 * Design: askBeforeJoining helps Goal: easyToJoin
 * Design: joinAgainSafely implements Feature: inviteLink
+* Design: unsentIsKept helps Goal: stayInTouch
 * Design: serverHandsOutClient implements Feature: webClient
 * Design: strictContentPolicy helps Goal: privacy
 * Design: pureClientRules helps Goal: easyToMaintain
