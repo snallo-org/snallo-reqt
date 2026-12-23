@@ -16,6 +16,7 @@ Messages are not end-to-end encrypted in alpha: whoever runs the server can read
   * Gist: Several channels, with control over who can do what. Tentative.
   * Feature: scrollHistory
   * Feature: editMessage
+  * Feature: inviteStatus
   * Feature: channelTree
   * Feature: pathRoles
   * Feature: privateChannels

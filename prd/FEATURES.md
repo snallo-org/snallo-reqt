@@ -33,6 +33,8 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 
 * Feature: inviteLink has
   * Spec: The first member can create an invitation link for a named person. The link works once.
+* Feature: inviteStatus has
+  * Spec: An inviter can see which invitation links have been used and by whom, and can withdraw a link that has not been used.
 * Feature: deviceKey has
   * Spec: Each device has its own key, which is tied to a member. There are no passwords.
 * Feature: channelTree has
@@ -45,12 +47,14 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: inviteLink helps
   * Goal: easyToJoin
   * Goal: kindness
+* Feature: inviteStatus helps Goal: kindness
 * Feature: deviceKey helps Goal: privacy
 * Feature: channelTree helps Goal: stayInTouch
 * Feature: privateChannels helps
   * Goal: privacy
   * Goal: trustedByUsers
 * Feature: deviceKey requires Feature: inviteLink
+* Feature: inviteStatus requires Feature: inviteLink
 * Feature: pathRoles requires Feature: channelTree
 * Feature: privateChannels requires Feature: pathRoles
 
