@@ -1,6 +1,33 @@
 # DOMAIN
 
-Terms and domain knowledge. First draft.
+How the world around snallo interacts with it, so that users reach their goals. First draft.
+
+The levels differ in how they look at the product:
+
+- **DOMAIN:** the product in use, seen from its surroundings.
+- [FEATURES](FEATURES.md): the product as a black box. What it does, and how output depends on input.
+- [DESIGN](DESIGN.md): the product as a white box. How it works inside.
+
+## Context diagram
+
+![Context diagram: snallo with the user roles member, inviter and maintainer, and the systems web browser and reverse proxy](img/context.svg)
+
+The box with a thick border is the product. Stick figures are user roles, and boxes with a thin border are other systems.
+The same content as a model, which is changed together with the picture:
+
+* User: member interactsWith Product: snallo
+* User: inviter interactsWith Product: snallo
+* User: maintainer interactsWith Product: snallo
+* System: webBrowser interactsWith Product: snallo
+* System: reverseProxy interactsWith Product: snallo
+
+* User: member has Gist: Reads and writes messages.
+* User: inviter has Gist: A member who creates invitation links. In alpha only the first member is an inviter.
+* User: maintainer has Gist: Runs the server, and updates it.
+* System: webBrowser has Gist: Runs the web client on the member's device, and keeps the key of the device.
+* System: reverseProxy has Gist: Receives all traffic from the internet over HTTPS and passes it on to the server.
+
+## Terms
 
 * Term: member has Spec: A person who has been invited and has joined.
 * Term: device has Spec: A browser or terminal with its own key. A member can have several devices.
@@ -9,3 +36,60 @@ Terms and domain knowledge. First draft.
 * Term: message has Spec: Something a member has written in a channel, with an author and a time.
 * Term: invitation has Spec: A link that lets one device join, given by a member.
 * Term: inviter has Spec: The member who gave the invitation, and who shares the responsibility for kindness.
+
+## User stories
+
+Written as: As a (role), I want (feature), so that (goal).
+
+* Story: writeToFamily has
+  * Spec: As a member, I want to write to everyone in my family at once, so that we can stay in touch.
+* Story: catchUp has
+  * Spec: As a member, I want to see what was written while my phone was off, so that I can stay in touch.
+* Story: inviteSomeone has
+  * Spec: As an inviter, I want to send a link to a person I know, so that it is easy for them to join.
+* Story: joinWithoutPassword has
+  * Spec: As an invited person, I want to join without choosing a password, so that it is easy to get started.
+
+* Story: writeToFamily relatesTo
+  * Feature: familyChannel
+  * Goal: stayInTouch
+* Story: catchUp relatesTo
+  * Feature: savedHistory
+  * Goal: stayInTouch
+* Story: inviteSomeone relatesTo
+  * Feature: inviteLink
+  * Goal: easyToJoin
+* Story: joinWithoutPassword relatesTo
+  * Feature: deviceKey
+  * Goal: easyToJoin
+
+## Use cases
+
+The steps are in order, and each one says who acts.
+
+* UseCase: joinByInvitation has
+  * Gist: An invited person joins from a phone.
+  * Spec: 1. The inviter asks for an invitation link for a named person.
+  * Spec: 2. snallo shows a link that works once.
+  * Spec: 3. The inviter sends the link to the person, outside snallo.
+  * Spec: 4. The person opens the link in a web browser.
+  * Spec: 5. snallo creates a key for the device and ties it to the new member.
+  * Spec: 6. snallo shows the channel with its messages.
+  * Comment: If the link has already been used, snallo says so at step 5, and the person has to ask for a new one.
+
+* UseCase: catchUpAfterBreak has
+  * Gist: A member returns after the phone has been off.
+  * Spec: 1. The member opens snallo.
+  * Spec: 2. snallo recognizes the device by its key.
+  * Spec: 3. snallo shows the messages that were written in the meantime.
+  * Spec: 4. The member writes a reply.
+  * Spec: 5. snallo shows the reply to all connected members.
+
+* UseCase: joinByInvitation relatesTo
+  * Feature: inviteLink
+  * Feature: deviceKey
+  * Test: linkWorksOnce
+* UseCase: catchUpAfterBreak relatesTo
+  * Feature: savedHistory
+  * Feature: familyChannel
+  * Test: comeBackLater
