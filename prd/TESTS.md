@@ -59,6 +59,15 @@ Ideas, not planned for a release.
 * Test: wrongSetting has
   * Spec: With a misspelled setting or a value that is not allowed, the server does not start, and the error message names the setting.
 
+## Robustness
+
+* Test: oneErrorStopsNoOne has
+  * Spec: A message that causes an unexpected error, or is broken or very deeply nested, at most disconnects the client that sent it. The others can go on writing and reading.
+* Test: fullDisk has
+  * Spec: When a message cannot be saved, nobody is shown the message, and the server stops and says why.
+* Test: crashAndRestart has
+  * Spec: After a crash in the middle of saving, the server starts again with everything that had been shown to anyone.
+
 ## Use of resources
 
 * Test: resourceProfile has
@@ -93,3 +102,10 @@ Ideas, not planned for a release.
 * Test: shareTodoList verifies Feature: todoList
 * Test: readBlog verifies Feature: blog
 * Test: resourceProfile verifies Quality: smallFootprint
+* Test: oneErrorStopsNoOne verifies
+  * Quality: recoverWhenPossible
+  * Quality: errorsAreReported
+* Test: fullDisk verifies
+  * Quality: savedMeansSaved
+  * Quality: errorsAreReported
+* Test: crashAndRestart verifies Quality: savedMeansSaved

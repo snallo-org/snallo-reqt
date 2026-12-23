@@ -48,6 +48,25 @@ The numbers are proposals, to be adjusted when there is something to measure.
 * Quality: quickDelivery helps Goal: stayInTouch
 * Quality: quickStart helps Goal: stayInTouch
 
+## Robustness
+
+* Quality: recoverWhenPossible has
+  * Spec: An unexpected error in the server affects only the client that caused it. The server goes on for all others.
+* Quality: savedMeansSaved has
+  * Spec: A message that has been shown to anyone is still there after a crash and a restart. If the server cannot save, it stops instead of going on.
+  * Why: Otherwise members could see messages that are gone later.
+* Quality: errorsAreReported has
+  * Spec: Every unexpected error is written to the log with what went wrong and where in the code, but without anything that a member has written.
+
+* Quality: recoverWhenPossible helps Goal: stayInTouch
+* Quality: savedMeansSaved helps
+  * Goal: stayInTouch
+  * Goal: trustedByUsers
+* Quality: savedMeansSaved relatesTo Feature: savedHistory
+* Quality: errorsAreReported helps
+  * Goal: easyToMaintain
+  * Goal: privacy
+
 ## Use of resources
 
 * Quality: smallFootprint has
