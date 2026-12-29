@@ -39,6 +39,7 @@ snallo, but may never use it. Goals of both are in [GOALS](GOALS.md).
 * Term: device has Spec: A browser or terminal with its own key. A member can have several devices.
 * Term: channel has Spec: A place where members write messages to each other.
 * Term: snalloTree has Spec: All folders and channels of snallo together, arranged as a tree. Also written the Snallo Tree.
+* Term: client has Spec: A place where someone uses snallo, such as a web browser or a terminal, with a key of its own. There can be several on the same computer. This word will replace device.
 * Term: message has Spec: Something a member has written in a channel, with an author and a time.
 * Term: invitation has Spec: A link that lets one device join, given by a member.
 * Term: owner has Spec: A member who decides over a channel: its roles, and who is invited.

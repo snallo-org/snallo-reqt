@@ -59,7 +59,8 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Spec: The member who creates a channel is its owner. An invitation belongs to a channel, and is given by an owner or by someone whose role has the right to invite.
 * Feature: channelKinds has
   * Spec: Each channel is either Open or Private. Only its members can see that a Private channel exists and read it. An Open channel can be found and read by everyone who has an account.
-  * Comment: To be decided: if an Open channel can also be read without an account, who can write in it, and if a channel can change from Private to Open when members have written in it.
+  * Why: Everyone who reads has accepted the end-user agreement, and it is harder for AI bots to train on what people write.
+  * Comment: The same goes for blogs and other places in the tree. To be decided: who can write in an Open channel, and if a channel can change from Private to Open when members have written in it.
 * Feature: namedRoles has
   * Spec: An owner can create roles for a channel, name them, and choose the rights of each role. A member has the rights of the roles that the member has been given.
   * Spec: A channel always has an owner, and the rights of an owner cannot be removed by changing a role.
@@ -100,8 +101,8 @@ What the end-user agreement needs, together with features in other sections. The
   * Comment: To be decided: who may ban from all of snallo, for how long, and what it means for the inviter.
 * Feature: askForReview has
   * Spec: A member who has been warned or banned can ask for it to be looked at again, by someone other than the one who decided.
-* Feature: withdrawDevice has
-  * Spec: Members can see their own devices, and withdraw the key of one that is lost, stolen or no longer used.
+* Feature: withdrawClient has
+  * Spec: Members can see their own clients, and withdraw the key of one that is lost, stolen or no longer used.
 
 * Feature: acceptAgreement helps
   * Goal: kindness
@@ -116,12 +117,12 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: askForReview helps
   * Goal: kindness
   * Goal: trustedByUsers
-* Feature: withdrawDevice helps Goal: privacy
+* Feature: withdrawClient helps Goal: privacy
 * Feature: warnMember requires Feature: flagMessage
 * Feature: banMember requires Feature: warnMember
 * Feature: askForReview requires Feature: warnMember
 * Feature: leaveSnallo requires Feature: configurePurge
-* Feature: withdrawDevice requires Feature: deviceKey
+* Feature: withdrawClient requires Feature: deviceKey
 
 ## Members and access
 

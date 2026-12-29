@@ -30,6 +30,9 @@ A quality often concerns several features, so the qualities are gathered here an
 
 * Quality: noAdsNoTracking has
   * Spec: snallo shows no advertisements, and neither the server nor the clients send anything about members to anyone else.
+* Quality: accountNeededToRead has
+  * Spec: Nothing that members have written can be read without an account, also when it is in an Open channel or a blog.
+  * Why: It is harder for AI bots to train on what people write. It cannot be promised that nobody copies it.
 * Quality: littleIsSaved has
   * Spec: snallo saves only what it needs to work. For each thing that is saved about a member, it is written down why and for how long.
 * Quality: backupsExpire has
@@ -39,6 +42,10 @@ A quality often concerns several features, so the qualities are gathered here an
 * Quality: noAdsNoTracking helps
   * Goal: privacy
   * Goal: trustedByUsers
+* Quality: accountNeededToRead helps
+  * Goal: privacy
+  * Goal: trustedByUsers
+* Quality: accountNeededToRead relatesTo Feature: channelKinds
 * Quality: littleIsSaved helps Goal: privacy
 * Quality: backupsExpire helps
   * Goal: privacy
