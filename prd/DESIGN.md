@@ -40,9 +40,12 @@ Requirements and decisions at design level. First draft.
   * Spec: The server sends mail through the mail server of a mail provider, over an encrypted connection, and refuses a mail server that cannot show who it is. The provider can be changed in the settings.
   * Why: Mail from a new server of our own easily ends up as spam, and such a server takes a lot of work to run.
   * Comment: The password is in a file of its own, which nobody else on the machine can read.
+* Design: mailAddressesApart has
+  * Spec: Mail addresses are in a file of their own, which is replaced when one of them is changed. They are never written to the log.
+  * Why: Everything else is only added to, and an address that has been removed would otherwise stay on the disk.
 * Design: keyInBrowser has
   * Spec: The web client keeps its key in the storage of the web browser, in a form that can be used but not read.
-  * Comment: Some browsers may delete the storage after a time without use. The Snallian then needs a new invitation.
+  * Comment: Some browsers may delete the storage after a time without use. The web client asks the web browser to keep it. If it is deleted anyway, the Snallian needs a new link.
 * Design: askBeforeJoining has
   * Spec: An invitation link is not used until the person who has opened it presses a button.
   * Why: Links often open in a small web browser inside another app, and the key would then be saved there. The page explains this before the link is used.

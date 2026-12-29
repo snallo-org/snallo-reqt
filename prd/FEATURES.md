@@ -75,6 +75,7 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: choosePlace has
   * Spec: The path of the leaf that is shown can be seen at the top. When it is clicked, the leaves where the Snallian is a member and those in /snallo are shown, and the Snallian can choose another.
   * Spec: The path is also the address in the web browser. A leaf that the Snallian may not see gets the same answer as one that does not exist.
+  * Comment: The first tester did not see that the path is a button for changing channel. Proposed: "Go to:" to the left of it.
 * Feature: unreadSnalls has
   * Spec: When there are unread snalls in another channel than the one that is shown, there is a dot at the path at the top. The same dot and the number of unread snalls are shown at each channel when the Snallian chooses where to go, and the title of the web page has the number of all unread snalls.
   * Spec: A snall is read when it has been shown in a window that the Snallian is using, on any client. What is read on one client is read on all of them.
@@ -201,7 +202,15 @@ What the end-user agreement needs, together with features in other sections. The
   * Spec: Each client has its own key, which is tied to a Snallian. There are no passwords.
 * Feature: addClient has
   * Spec: A Snallian can create an invitation link for one more client of their own. The person who runs the server can do it for someone who has lost the only client.
-  * Comment: There is no button for it, since the link gives access to the private channels of someone else. See Feature: privateChannels.
+  * Spec: All clients of a Snallian are told when one more has been added, also those that were closed then. The Snallian can see how many there are, and when the latest was added.
+  * Comment: There is no button for helping someone else, since the link gives access to the private channels of someone else. See Feature: privateChannels.
+* Feature: mailAddress has
+  * Spec: A Snallian can tell snallo a mail address, and shows that it is the right one with a code that is sent there. It is not required, and can be removed at any time.
+  * Spec: The address is only used for getting back in. Other Snallians cannot see it. The Snallian is told that whoever runs the server can see it, and that whoever can read the mail can get in.
+* Feature: wayBack has
+  * Spec: Someone who has lost all clients can write the address on the first page, and gets a link by mail that works once within an hour.
+  * Spec: The answer is the same whether snallo knows the address or not, and only a few mails are sent to the same address in a day.
+  * Why: Phones are lost, and web browsers can be emptied. The person who runs the server should not have to help every time.
 * Feature: todoList has
   * Spec: A place in the tree can be a shared to-do list, where Snallians add items and mark them as done.
   * Comment: An idea.
@@ -224,6 +233,11 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: inviteStatus helps Goal: kindness
 * Feature: clientKey helps Goal: privacy
 * Feature: addClient helps Goal: stayInTouch
+* Feature: mailAddress helps Goal: stayInTouch
+* Feature: mailAddress hurts Goal: privacy
+* Feature: wayBack helps
+  * Goal: stayInTouch
+  * Goal: easyToMaintain
 * Feature: todoList helps Goal: stayInTouch
 * Feature: blog helps Goal: stayInTouch
 * Feature: privateChannels helps
@@ -233,6 +247,9 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: userId requires Feature: inviteLink
 * Feature: clientKey requires Feature: inviteLink
 * Feature: addClient requires Feature: clientKey
+* Feature: wayBack requires
+  * Feature: mailAddress
+  * Feature: addClient
 * Feature: inviteStatus requires Feature: inviteLink
 * Feature: todoList requires Feature: channelTree
 * Feature: blog requires

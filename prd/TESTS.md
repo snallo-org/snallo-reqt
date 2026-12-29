@@ -25,6 +25,12 @@ with the same names as here. Tests of the web client run in a real web browser, 
   * Spec: A Snallian adds one more client, and new snalls are shown on both.
 * Test: newPhone has
   * Spec: A Snallian who has lost the only phone gets a link from the person who runs the server, and is the same Snallian as before on the new phone.
+* Test: mailAddress has
+  * Spec: A Snallian confirms a mail address with a code. A wrong or old code does not work, and nobody else is told the address. An address that is removed is gone from the disk.
+* Test: wayBack has
+  * Spec: A Snallian who has lost all clients gets a link by mail, and is the same Snallian as before. The link works once, for an hour, and not after the address has been removed. The other clients are told.
+* Test: mailLimits has
+  * Spec: Nobody can use snallo to send many mails to someone else, or find out if an address is known.
 * Test: chooseUserId has
   * Spec: A new person writes a name and gets a suggestion. When the userid is taken, the next free number is suggested. Two people never get the same one.
 * Test: noteToSelf has
@@ -103,6 +109,13 @@ Ideas, not planned for a release.
 * Test: comeBackLater verifies Feature: savedHistory
 * Test: linkWorksOnce verifies Feature: inviteLink
 * Test: newPhone verifies Feature: addClient
+* Test: mailAddress verifies Feature: mailAddress
+* Test: wayBack verifies
+  * Feature: wayBack
+  * Feature: addClient
+* Test: mailLimits verifies
+  * Feature: mailAddress
+  * Feature: wayBack
 * Test: chooseUserId verifies Feature: userId
 * Test: noteToSelf verifies Feature: meChannel
 * Test: inviteToChannel verifies
