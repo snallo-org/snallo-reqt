@@ -39,6 +39,8 @@ with the same names as here. Tests of the web client run in a real web browser, 
   * Spec: The path of a leaf works as an address in the web browser, also after the page has been loaded again, and going back shows the leaf before.
 * Test: unreadElsewhere has
   * Spec: Someone who looks at one channel gets a dot when there is something new in another, and it goes away when it has been read, also on another client of the same Snallian.
+* Test: friendsJoin has
+  * Spec: Someone who has been given a top branch creates a channel there and a link for a group. A new person and a Snallian join with the same link. When the link is closed or full nobody more gets in, and those who have joined stay.
 * Test: strangerIsRefused has
   * Spec: A client without an accepted key can neither read nor write.
 
@@ -112,6 +114,9 @@ Ideas, not planned for a release.
 * Test: askForHelp verifies Feature: helpChannel
 * Test: openByPath verifies Feature: choosePlace
 * Test: unreadElsewhere verifies Feature: unreadSnalls
+* Test: friendsJoin verifies
+  * Feature: inviteGroup
+  * Feature: topBranch
 * Test: strangerIsRefused verifies
   * Feature: clientKey
   * Quality: strangersKeptOut

@@ -76,7 +76,7 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Spec: The path is also the address in the web browser. A leaf that the Snallian may not see gets the same answer as one that does not exist.
 * Feature: unreadSnalls has
   * Spec: When there are unread snalls in another channel than the one that is shown, there is a dot at the path at the top. The same dot and the number of unread snalls are shown at each channel when the Snallian chooses where to go, and the title of the web page has the number of all unread snalls.
-  * Spec: A snall is read when it has been shown on the screen of any of the Snallian's clients. What is read on one client is read on all of them.
+  * Spec: A snall is read when it has been shown in a window that the Snallian is using, on any client. What is read on one client is read on all of them.
   * Spec: Nobody else can see how far a Snallian has read.
   * Spec: For someone who is new in a channel, what was written there before does not count as unread.
   * Why: With several channels it is easy to miss that someone has written. That others cannot see what has been read means that nobody has to feel hurried to answer.
@@ -182,6 +182,12 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: inviteLink has
   * Spec: An owner can create an invitation link to a channel for a named person. The link works once. Someone who is new to snallo joins both snallo and the channel, and someone who already is a Snallian joins the channel.
   * Spec: The person who runs the server can create a link for someone who joins without being invited to a channel, such as the first Snallian.
+* Feature: inviteGroup has
+  * Spec: An owner can create one link that many can use to join a channel. The owner chooses how many can join with it, at most 100, and it works for 7 days.
+  * Spec: The owner sees how many have joined with the link, and can close it at any time. There is at most one such link for each channel.
+  * Spec: A member who opens the link again does not count as one more.
+  * Why: To invite a group of friends with one mail.
+  * Comment: Whoever gets hold of the link can join, so the owner is told not to put it on a web page.
 * Feature: userId has
   * Spec: A person who joins snallo chooses a userid that nobody else has or has had, and a name that is shown. The userid is written with the letters a-z, digits and underscores.
   * Spec: snallo suggests a userid from the name, such as firstnamelastname. If it is taken, the next free number is added to it.
@@ -209,6 +215,8 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: inviteLink helps
   * Goal: easyToJoin
   * Goal: kindness
+* Feature: inviteGroup helps Goal: easyToJoin
+* Feature: inviteGroup hurts Goal: kindness
 * Feature: userId helps
   * Goal: easyToJoin
   * Goal: kindness
@@ -220,6 +228,7 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: privateChannels helps
   * Goal: privacy
   * Goal: trustedByUsers
+* Feature: inviteGroup requires Feature: channelOwner
 * Feature: userId requires Feature: inviteLink
 * Feature: clientKey requires Feature: inviteLink
 * Feature: addClient requires Feature: clientKey
