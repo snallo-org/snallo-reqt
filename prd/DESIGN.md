@@ -35,7 +35,11 @@ Requirements and decisions at design level. First draft.
   * Spec: Settings are in a UTF-8 text file with one setting per line, written as group.name=value. Lines that start with # are comments. The file is read once, when the server starts.
   * Why: Easy to read, edit and compare, and needs no library.
   * Example: messages.keepDeletedDays=30
-  * Comment: There are no secrets in the file.
+  * Comment: There are no secrets in the file. It can point to a file that has one.
+* Design: mailThroughProvider has
+  * Spec: The server sends mail through the mail server of a mail provider, over an encrypted connection, and refuses a mail server that cannot show who it is. The provider can be changed in the settings.
+  * Why: Mail from a new server of our own easily ends up as spam, and such a server takes a lot of work to run.
+  * Comment: The password is in a file of its own, which nobody else on the machine can read.
 * Design: keyInBrowser has
   * Spec: The web client keeps the key of the device in the storage of the web browser, in a form that can be used but not read.
   * Comment: Some browsers may delete the storage after a time without use. The member then needs a new invitation.
