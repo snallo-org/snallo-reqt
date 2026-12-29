@@ -24,7 +24,19 @@ with the same names as here. Tests of the web client run in a real web browser, 
 * Test: addOwnClient has
   * Spec: A Snallian adds one more client, and new snalls are shown on both.
 * Test: newPhone has
-  * Spec: A Snallian who has lost the only phone gets a link from an admin, and is the same Snallian as before on the new phone.
+  * Spec: A Snallian who has lost the only phone gets a link from the person who runs the server, and is the same Snallian as before on the new phone.
+* Test: chooseUserId has
+  * Spec: A new person writes a name and gets a suggestion. When the userid is taken, the next free number is suggested. Two people never get the same one.
+* Test: noteToSelf has
+  * Spec: A new Snallian writes a snall in /snallian/userid/me and it is still there after a restart. Nobody else can read it or be invited to it.
+* Test: inviteToChannel has
+  * Spec: An owner creates a channel and invites a new person and someone who already is a Snallian. Both can read and write in it, and see each other.
+* Test: othersCannotSee has
+  * Spec: Someone who is not a member of a channel gets the same answer as if it did not exist, and is never sent anything from it.
+* Test: askForHelp has
+  * Spec: What someone writes in /snallo/help is shown to all Snallians, with the name of the writer.
+* Test: openByPath has
+  * Spec: The path of a leaf works as an address in the web browser, also after the page has been loaded again, and going back shows the leaf before.
 * Test: strangerIsRefused has
   * Spec: A client without an accepted key can neither read nor write.
 
@@ -87,6 +99,16 @@ Ideas, not planned for a release.
 * Test: comeBackLater verifies Feature: savedHistory
 * Test: linkWorksOnce verifies Feature: inviteLink
 * Test: newPhone verifies Feature: addClient
+* Test: chooseUserId verifies Feature: userId
+* Test: noteToSelf verifies Feature: meChannel
+* Test: inviteToChannel verifies
+  * Feature: channelOwner
+  * Feature: inviteLink
+* Test: othersCannotSee verifies
+  * Feature: channelTree
+  * Goal: privacy
+* Test: askForHelp verifies Feature: helpChannel
+* Test: openByPath verifies Feature: choosePlace
 * Test: strangerIsRefused verifies
   * Feature: clientKey
   * Quality: strangersKeptOut

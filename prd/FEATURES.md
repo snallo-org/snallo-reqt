@@ -5,7 +5,7 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 ## Snalls
 
 * Feature: familyChannel has
-  * Spec: All Snallians can write snalls in one shared channel, and see new snalls from others without reloading.
+  * Spec: The members of a channel can write snalls in it, and see new snalls from others without reloading.
 * Feature: savedHistory has
   * Spec: A Snallian who has been away sees the snalls that were written in the meantime.
   * Why: Phones disconnect when the screen is turned off.
@@ -55,25 +55,53 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 
 ## Channels and roles
 
+* Feature: channelTree has
+  * Spec: Channels are leaves in a tree, the Snallo Tree. Each leaf has a path, such as /snallian/alma/family, where the names before the last one are branches. A leaf has nothing below it.
+  * Spec: The names in a path are written with the letters a-z, digits and underscores, so that a path works as a link in a web browser.
+  * Spec: The top branches are /snallian for what belongs to a Snallian, /open for what everyone can read, and /snallo for talking about snallo itself.
+  * Spec: The path of a branch opens a leaf in it. For the branch of a Snallian that is the leaf called me.
 * Feature: channelOwner has
-  * Spec: The Snallian who creates a channel is its owner. An invitation belongs to a channel, and is given by an owner or by someone whose role has the right to invite.
+  * Spec: Snallians can create channels in their own branch, /snallian/userid, and own what they create. An invitation belongs to a channel, and is given by an owner or by someone whose role has the right to invite.
+* Feature: meChannel has
+  * Spec: Every Snallian has a channel of their own from the start, /snallian/userid/me, to write notes to themselves in. Nobody else can be invited to it, not even later.
+  * Why: There is somewhere to write before anyone else has been invited, and a mistake cannot show old notes to someone else.
+* Feature: helpChannel has
+  * Spec: In /snallo/help all Snallians can read and write, to ask for help and to help each other.
+* Feature: choosePlace has
+  * Spec: The path of the leaf that is shown can be seen at the top. When it is clicked, the leaves where the Snallian is a member and those in /snallo are shown, and the Snallian can choose another.
+  * Spec: The path is also the address in the web browser. A leaf that the Snallian may not see gets the same answer as one that does not exist.
 * Feature: channelKinds has
-  * Spec: Each channel is either Open or Private. Only its members can see that a Private channel exists and read it. An Open channel can be found and read by everyone who has an account.
+  * Spec: The path tells if a channel is Open or Private: everything in /open is Open and everything in /snallian is Private. Only its members can see that a Private channel exists and read it. An Open channel can be found and read by everyone who has an account.
+  * Spec: A Private channel can never be moved to /open, since people have written in it for its members only.
+  * Spec: Each Snallian has a channel /open/userid/snalls, where only that Snallian can write. Where someone writes in an Open channel, it says that everyone can read it.
   * Why: Everyone who reads has accepted the end-user agreement, and it is harder for AI bots to train on what people write.
-  * Comment: The same goes for blogs and other places in the tree. To be decided: who can write in an Open channel, and if a channel can change from Private to Open when members have written in it.
+  * Comment: The same goes for blogs and other leaves. To be decided: who can write in other Open channels.
 * Feature: namedRoles has
   * Spec: An owner can create roles for a channel, name them, and choose the rights of each role. A member has the rights of the roles that the member has been given.
   * Spec: A channel always has an owner, and the rights of an owner cannot be removed by changing a role.
   * Example: Rights can be to read, write, invite, see flagged snalls, remove members and change roles.
 
+* Feature: channelTree helps Goal: stayInTouch
 * Feature: channelOwner helps Goal: kindness
+* Feature: meChannel helps Goal: easyToJoin
+* Feature: helpChannel helps
+  * Goal: easyToJoin
+  * Goal: kindness
+* Feature: choosePlace helps Goal: stayInTouch
 * Feature: channelKinds helps
   * Goal: stayInTouch
   * Goal: privacy
 * Feature: namedRoles helps
   * Goal: kindness
   * Goal: privacy
-* Feature: channelOwner requires Feature: inviteLink
+* Feature: channelTree requires Feature: userId
+* Feature: channelOwner requires
+  * Feature: inviteLink
+  * Feature: channelTree
+* Feature: meChannel requires Feature: channelTree
+* Feature: helpChannel requires Feature: channelTree
+* Feature: choosePlace requires Feature: channelTree
+* Feature: channelKinds requires Feature: channelTree
 * Feature: namedRoles requires
   * Feature: channelOwner
   * Feature: pathRoles
@@ -127,15 +155,21 @@ What the end-user agreement needs, together with features in other sections. The
 ## Snallians and access
 
 * Feature: inviteLink has
-  * Spec: The first Snallian can create an invitation link for a named person. The link works once.
+  * Spec: An owner can create an invitation link to a channel for a named person. The link works once. Someone who is new to snallo joins both snallo and the channel, and someone who already is a Snallian joins the channel.
+  * Spec: The person who runs the server can create a link for someone who joins without being invited to a channel, such as the first Snallian.
+* Feature: userId has
+  * Spec: A person who joins snallo chooses a userid that nobody else has or has had, and a name that is shown. The userid is written with the letters a-z, digits and underscores.
+  * Spec: snallo suggests a userid from the name, such as firstnamelastname. If it is taken, the next free number is added to it.
+  * Spec: The person is told that all Snallians can see both, that an invented name is fine, and that the userid cannot be changed.
+  * Spec: Some userids cannot be chosen, since they could be mistaken for snallo itself, such as admin and snallorator.
+  * Comment: Later the name can be changed.
 * Feature: inviteStatus has
   * Spec: An inviter can see which invitation links have been used and by whom, and can withdraw a link that has not been used.
 * Feature: clientKey has
   * Spec: Each client has its own key, which is tied to a Snallian. There are no passwords.
 * Feature: addClient has
-  * Spec: A Snallian can create an invitation link for one more client of their own. An admin can do it for any Snallian, for example when the only client has been lost.
-* Feature: channelTree has
-  * Spec: Channels are arranged in a tree of folders, the Snallo Tree, and each channel has a path.
+  * Spec: A Snallian can create an invitation link for one more client of their own. The person who runs the server can do it for someone who has lost the only client.
+  * Comment: There is no button for it, since the link gives access to the private channels of someone else. See Feature: privateChannels.
 * Feature: todoList has
   * Spec: A place in the tree can be a shared to-do list, where Snallians add items and mark them as done.
   * Comment: An idea.
@@ -150,15 +184,18 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: inviteLink helps
   * Goal: easyToJoin
   * Goal: kindness
+* Feature: userId helps
+  * Goal: easyToJoin
+  * Goal: kindness
 * Feature: inviteStatus helps Goal: kindness
 * Feature: clientKey helps Goal: privacy
 * Feature: addClient helps Goal: stayInTouch
-* Feature: channelTree helps Goal: stayInTouch
 * Feature: todoList helps Goal: stayInTouch
 * Feature: blog helps Goal: stayInTouch
 * Feature: privateChannels helps
   * Goal: privacy
   * Goal: trustedByUsers
+* Feature: userId requires Feature: inviteLink
 * Feature: clientKey requires Feature: inviteLink
 * Feature: addClient requires Feature: clientKey
 * Feature: inviteStatus requires Feature: inviteLink

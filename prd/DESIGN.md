@@ -74,7 +74,7 @@ Requirements and decisions at design level. First draft.
 * Design: pureCommon has
   * Spec: Shared code contains only data and pure functions, with no threads, files or network.
 * Design: stableIds has
-  * Spec: Snallians, clients, channels and snalls have identifiers that do not change when they are renamed.
+  * Spec: Snallians, clients, leaves and snalls have identifiers that do not change when they are renamed or moved.
 
 * Design: emojiNames has
   * Spec: snallo has its own approved emojis, written as names between colons. A name that is not approved is shown as ordinary text.

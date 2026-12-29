@@ -36,6 +36,9 @@ snallo, but may never use it. Goals of both are in [GOALS](GOALS.md).
 ## Terms
 
 * Term: snallian has Spec: Someone who has been invited to snallo and has joined.
+* Term: leaf has Spec: A place in the Snallo Tree with something in it, such as a channel. Each leaf has a path.
+* Term: branch has Spec: A place in the Snallo Tree where there can be leaves and other branches.
+* Term: userid has Spec: The unique name of a Snallian, which is part of paths and links.
 * Term: member has Spec: A Snallian who takes part in a channel.
 * Term: channel has Spec: A place where Snallians write snalls to each other.
 * Term: snalloTree has Spec: All folders and channels of snallo together, arranged as a tree. Also written the Snallo Tree.
@@ -78,11 +81,11 @@ The steps are in order, and each one says who acts.
 
 * UseCase: joinByInvitation has
   * Gist: An invited person joins from a phone.
-  * Spec: 1. The inviter asks for an invitation link for a named person.
+  * Spec: 1. The inviter asks for an invitation link to a channel, for a named person.
   * Spec: 2. snallo shows a link that works once.
   * Spec: 3. The inviter sends the link to the person, outside snallo.
   * Spec: 4. The person opens the link in a web browser.
-  * Spec: 5. snallo explains what joining means, and the person says yes.
+  * Spec: 5. snallo explains what joining means, and suggests a userid when the person writes a name. The person says yes.
   * Spec: 6. snallo creates a key for the client and ties it to the new Snallian.
   * Spec: 7. snallo shows the channel with its snalls.
   * Comment: If the link has already been used, snallo says so at step 6, and the person has to ask for a new one.
