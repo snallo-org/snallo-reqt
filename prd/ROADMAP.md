@@ -12,6 +12,7 @@ Messages are not end-to-end encrypted in alpha: whoever runs the server can read
   * Feature: deviceKey
   * Feature: addDevice
   * Feature: webClient
+  * Feature: chooseLanguage
   * Feature: configureServer
   * Feature: safeConfiguration
 

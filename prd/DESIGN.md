@@ -51,6 +51,12 @@ Requirements and decisions at design level. First draft.
 * Design: serverHandsOutClient has
   * Spec: The web client is part of the server program, which hands it out from the same address as the WebSocket.
   * Why: The client and the server are updated together, and web pages from other places can be refused.
+* Design: settingsButton has
+  * Spec: A button with a gear at the top right opens the settings, both in the chat and before the user has joined.
+* Design: textsPerLanguage has
+  * Spec: Each language is an object in Scala with all texts of the web client, and the compiler refuses a language where a text is missing.
+  * Why: More languages can be added without forgetting anything.
+  * Comment: Dates are written in the chosen language. The clock follows the web browser.
 * Design: strictContentPolicy has
   * Spec: The server tells web browsers to refuse scripts, styles and connections that do not belong to snallo.
 * Design: pureClientRules has
@@ -88,6 +94,8 @@ Requirements and decisions at design level. First draft.
 * Design: joinAgainSafely implements Feature: inviteLink
 * Design: unsentIsKept helps Goal: stayInTouch
 * Design: serverHandsOutClient implements Feature: webClient
+* Design: settingsButton implements Feature: chooseLanguage
+* Design: textsPerLanguage implements Feature: chooseLanguage
 * Design: strictContentPolicy helps Goal: privacy
 * Design: pureClientRules helps Goal: easyToMaintain
 * Design: eventLog implements Feature: savedHistory

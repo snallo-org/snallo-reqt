@@ -101,10 +101,16 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 
 * Feature: webClient has
   * Spec: snallo can be used in a web browser on phones, tablets and desktop computers. One client adapts to narrow and wide screens.
+* Feature: chooseLanguage has
+  * Spec: snallo can be used in English and Swedish. It follows the language of the web browser until the user chooses another, and uses English if the language of the web browser is missing.
+  * Spec: The user can choose language in the settings, also before joining, and can go back to following the web browser. The choice is kept on the device.
+  * Why: Members of a family may prefer different languages, and the web browser may be set to a language that its user did not choose.
 * Feature: terminalClient has
   * Spec: snallo can be used in a terminal.
 
 * Feature: webClient helps Goal: easyToJoin
+* Feature: chooseLanguage helps Goal: easyToJoin
+* Feature: chooseLanguage requires Feature: webClient
 
 ## Configuration
 

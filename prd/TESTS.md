@@ -5,8 +5,9 @@ System tests, and what they verify. First draft.
 Tests of the server alone run automatically against a real server over the network, without the web client. They are in
 [SnalloServerSuite](https://github.com/snallo-org/snallo/blob/main/server/src/test/scala/snallo/server/SnalloServerSuite.scala),
 with the same names as here. Tests of the web client run in a real web browser, in
-[WebClientSuite](https://github.com/snallo-org/snallo/blob/main/server/src/test/scala/snallo/server/WebClientSuite.scala) and
-[WebClientLayoutSuite](https://github.com/snallo-org/snallo/blob/main/server/src/test/scala/snallo/server/WebClientLayoutSuite.scala).
+[WebClientSuite](https://github.com/snallo-org/snallo/blob/main/server/src/test/scala/snallo/server/WebClientSuite.scala),
+[WebClientLayoutSuite](https://github.com/snallo-org/snallo/blob/main/server/src/test/scala/snallo/server/WebClientLayoutSuite.scala) and
+[WebClientLanguageSuite](https://github.com/snallo-org/snallo/blob/main/server/src/test/scala/snallo/server/WebClientLanguageSuite.scala).
 
 ## Members and clients
 
@@ -18,6 +19,8 @@ with the same names as here. Tests of the web client run in a real web browser, 
   * Spec: An invitation link that has been used cannot be used by another device.
 * Test: narrowAndWide has
   * Spec: The web client can be used on a phone, a tablet and a desktop computer, without scrolling sideways.
+* Test: chooseLanguage has
+  * Spec: The web client starts in the language of the web browser. When the user has chosen another it is still used after the page has been loaded again, and what the user was writing is not lost.
 * Test: addOwnDevice has
   * Spec: A member adds one more device, and new messages are shown on both.
 * Test: newPhone has
@@ -80,6 +83,7 @@ Ideas, not planned for a release.
 
 * Test: sendAndReceive verifies Feature: familyChannel
 * Test: narrowAndWide verifies Feature: webClient
+* Test: chooseLanguage verifies Feature: chooseLanguage
 * Test: comeBackLater verifies Feature: savedHistory
 * Test: linkWorksOnce verifies Feature: inviteLink
 * Test: newPhone verifies Feature: addDevice
