@@ -23,10 +23,11 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: purgeDeleted has
   * Spec: The text of a deleted message, and each earlier version of an edited message, is removed for good after a number of days, normally 30. What remains of a deleted message is who wrote it and when.
   * Spec: Members are told before they delete how long the text is kept, and that backups may keep it somewhat longer.
-  * Why: Members can change their minds and an unkind message can still be reported, but what people delete is not kept forever.
-  * Comment: Until then a moderator can see a deleted message or an earlier version only if it has been reported. A reported message is kept until the matter is closed.
-* Feature: reportMessage has
-  * Spec: A member can report an unkind message to a moderator.
+  * Why: Members can change their minds and an unkind message can still be flagged, but what people delete is not kept forever.
+  * Comment: Until then a snallorator can see a deleted message or an earlier version only if it has been flagged. A flagged message is kept until the matter is closed.
+* Feature: flagMessage has
+  * Spec: A member can flag an unkind message, and it is then shown to a snallorator.
+  * Spec: The right to see flagged messages does not give the right to see anything else in a channel.
 * Feature: endToEndEncryption has
   * Spec: The server cannot read the content of messages.
 
@@ -38,7 +39,7 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: purgeDeleted helps
   * Goal: privacy
   * Goal: trustedByUsers
-* Feature: reportMessage helps Goal: kindness
+* Feature: flagMessage helps Goal: kindness
 * Feature: endToEndEncryption helps
   * Goal: privacy
   * Goal: trustedByUsers
@@ -51,6 +52,76 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Feature: editMessage
   * Feature: deleteMessage
   * Feature: configurePurge
+
+## Channels and roles
+
+* Feature: channelOwner has
+  * Spec: The member who creates a channel is its owner. An invitation belongs to a channel, and is given by an owner or by someone whose role has the right to invite.
+* Feature: channelKinds has
+  * Spec: Each channel is either Open or Private. Only its members can see that a Private channel exists and read it. An Open channel can be found and read by everyone who has an account.
+  * Comment: To be decided: if an Open channel can also be read without an account, who can write in it, and if a channel can change from Private to Open when members have written in it.
+* Feature: namedRoles has
+  * Spec: An owner can create roles for a channel, name them, and choose the rights of each role. A member has the rights of the roles that the member has been given.
+  * Spec: A channel always has an owner, and the rights of an owner cannot be removed by changing a role.
+  * Example: Rights can be to read, write, invite, see flagged messages, remove members and change roles.
+
+* Feature: channelOwner helps Goal: kindness
+* Feature: channelKinds helps
+  * Goal: stayInTouch
+  * Goal: privacy
+* Feature: namedRoles helps
+  * Goal: kindness
+  * Goal: privacy
+* Feature: channelOwner requires Feature: inviteLink
+* Feature: namedRoles requires
+  * Feature: channelOwner
+  * Feature: pathRoles
+* Feature: privateChannels requires Feature: channelKinds
+
+## Agreement and consequences
+
+What the end-user agreement needs, together with features in other sections. The draft is at
+[snallo.org](https://snallo.org/#agreement), and [ROADMAP](ROADMAP.md) lists all features it depends on.
+
+* Feature: acceptAgreement has
+  * Spec: A person reads the end-user agreement and accepts it before joining, and confirms being at least 13 years old or having the consent of a parent. snallo saves which version was accepted and when.
+  * Spec: Members are shown a new version before it applies, and can leave if they do not accept it.
+* Feature: announceToAll has
+  * Spec: An admin can send an announcement to all members, for example that the agreement will change or that something has happened to their data.
+* Feature: exportOwnData has
+  * Spec: Members can get a copy of everything they have written and of what snallo has saved about them, in a format that both people and programs can read.
+* Feature: leaveSnallo has
+  * Spec: Members can leave snallo and have their account deleted. What identifies them is purged after the same number of days as deleted messages.
+  * Comment: To be decided: if the messages of someone who has left are deleted too, or stay without a name.
+* Feature: warnMember has
+  * Spec: A snallorator can give a warning to a member who has been unkind. The member is told why, and which message it is about.
+* Feature: banMember has
+  * Spec: A member who goes on being unkind can be banned from a channel, or from all of snallo. The member is told why, and can still get a copy of their data.
+  * Comment: To be decided: who may ban from all of snallo, for how long, and what it means for the inviter.
+* Feature: askForReview has
+  * Spec: A member who has been warned or banned can ask for it to be looked at again, by someone other than the one who decided.
+* Feature: withdrawDevice has
+  * Spec: Members can see their own devices, and withdraw the key of one that is lost, stolen or no longer used.
+
+* Feature: acceptAgreement helps
+  * Goal: kindness
+  * Goal: trustedByUsers
+* Feature: announceToAll helps Goal: trustedByUsers
+* Feature: exportOwnData helps Goal: trustedByUsers
+* Feature: leaveSnallo helps
+  * Goal: privacy
+  * Goal: trustedByUsers
+* Feature: warnMember helps Goal: kindness
+* Feature: banMember helps Goal: kindness
+* Feature: askForReview helps
+  * Goal: kindness
+  * Goal: trustedByUsers
+* Feature: withdrawDevice helps Goal: privacy
+* Feature: warnMember requires Feature: flagMessage
+* Feature: banMember requires Feature: warnMember
+* Feature: askForReview requires Feature: warnMember
+* Feature: leaveSnallo requires Feature: configurePurge
+* Feature: withdrawDevice requires Feature: deviceKey
 
 ## Members and access
 

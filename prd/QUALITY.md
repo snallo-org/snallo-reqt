@@ -26,6 +26,27 @@ A quality often concerns several features, so the qualities are gathered here an
 * Quality: serverLeakGivesNoLogin helps Goal: privacy
 * Quality: copiedLoginIsUseless helps Goal: privacy
 
+## Privacy
+
+* Quality: noAdsNoTracking has
+  * Spec: snallo shows no advertisements, and neither the server nor the clients send anything about members to anyone else.
+* Quality: littleIsSaved has
+  * Spec: snallo saves only what it needs to work. For each thing that is saved about a member, it is written down why and for how long.
+* Quality: backupsExpire has
+  * Spec: Every backup is deleted after a limited time, so that what has been purged is also gone from all backups in the end.
+  * Comment: The number of days is to be decided. The agreement says a little longer than 30 days.
+
+* Quality: noAdsNoTracking helps
+  * Goal: privacy
+  * Goal: trustedByUsers
+* Quality: littleIsSaved helps Goal: privacy
+* Quality: backupsExpire helps
+  * Goal: privacy
+  * Goal: trustedByUsers
+* Quality: backupsExpire relatesTo
+  * Feature: purgeDeleted
+  * Feature: leaveSnallo
+
 ## Performance
 
 The numbers are proposals, to be adjusted when there is something to measure.

@@ -41,6 +41,8 @@ snallo, but may never use it. Goals of both are in [GOALS](GOALS.md).
 * Term: snalloTree has Spec: All folders and channels of snallo together, arranged as a tree. Also written the Snallo Tree.
 * Term: message has Spec: Something a member has written in a channel, with an author and a time.
 * Term: invitation has Spec: A link that lets one device join, given by a member.
+* Term: owner has Spec: A member who decides over a channel: its roles, and who is invited.
+* Term: snallorator has Spec: A moderator: someone whose role gives the right to see messages that have been flagged.
 * Term: inviter has Spec: The member who gave the invitation, and who shares the responsibility for kindness.
 
 ## User stories

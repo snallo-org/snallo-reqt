@@ -26,15 +26,34 @@ Messages are not end-to-end encrypted in alpha: whoever runs the server can read
   * Feature: configurePurge
   * Feature: inviteStatus
   * Feature: channelTree
+  * Feature: channelOwner
+  * Feature: channelKinds
+  * Feature: namedRoles
   * Feature: pathRoles
   * Feature: privateChannels
 
 * Release: alpha precedes Release: beta
 
+## Needed before the end-user agreement can apply
+
+The agreement is a draft, see [snallo.org](https://snallo.org/#agreement). It promises more than snallo can do today. In beta it
+depends on deleteMessage, purgeDeleted, configurePurge, privateChannels and namedRoles. These are not planned for a release yet:
+
+* Feature: acceptAgreement
+* Feature: announceToAll
+* Feature: exportOwnData
+* Feature: leaveSnallo
+* Feature: flagMessage
+* Feature: warnMember
+* Feature: banMember
+* Feature: askForReview
+* Feature: withdrawDevice
+
+It also depends on these qualities, see [QUALITY.md](QUALITY.md): noAdsNoTracking, littleIsSaved and backupsExpire.
+
 ## Not planned for a release yet
 
 * Feature: earlierVersions
-* Feature: reportMessage
 * Feature: todoList
 * Feature: blog
 * Feature: terminalClient
