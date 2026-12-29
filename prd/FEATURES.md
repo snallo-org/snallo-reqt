@@ -62,6 +62,7 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Spec: The path of a branch opens a leaf in it. For the branch of a Snallian that is the leaf called me.
 * Feature: topBranch has
   * Spec: A Snallian can ask those who run snallo for a new top branch for a group, such as /friends, and becomes the owner of it if they say yes. What is in it is private.
+  * Spec: Those who run snallo can list the top branches and their owners, give a branch to a new owner, and take back a branch that has nothing in it.
   * Why: If the first one to ask always got a name, a few people could take all the good ones.
   * Comment: Asked for by mail for now. Later a snallord can also say yes.
 * Feature: channelOwner has
@@ -184,7 +185,7 @@ What the end-user agreement needs, together with features in other sections. The
   * Spec: The person who runs the server can create a link for someone who joins without being invited to a channel, such as the first Snallian.
 * Feature: inviteGroup has
   * Spec: An owner can create one link that many can use to join a channel. The owner chooses how many can join with it, at most 100, and it works for 7 days.
-  * Spec: The owner sees how many have joined with the link, and can close it at any time. There is at most one such link for each channel.
+  * Spec: The owner sees how many have joined with the link, and can see the link again and close it at any time. There is at most one such link for each channel.
   * Spec: A member who opens the link again does not count as one more.
   * Why: To invite a group of friends with one mail.
   * Comment: Whoever gets hold of the link can join, so the owner is told not to put it on a web page.
