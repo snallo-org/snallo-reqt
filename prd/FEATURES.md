@@ -60,6 +60,10 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Spec: The names in a path are written with the letters a-z, digits and underscores, so that a path works as a link in a web browser.
   * Spec: The top branches are /snallian for what belongs to a Snallian, /open for what everyone can read, and /snallo for talking about snallo itself.
   * Spec: The path of a branch opens a leaf in it. For the branch of a Snallian that is the leaf called me.
+* Feature: topBranch has
+  * Spec: A Snallian can ask those who run snallo for a new top branch for a group, such as /friends, and becomes the owner of it if they say yes. What is in it is private.
+  * Why: If the first one to ask always got a name, a few people could take all the good ones.
+  * Comment: Asked for by mail for now. Later a snallord can also say yes.
 * Feature: channelOwner has
   * Spec: Snallians can create channels in their own branch, /snallian/userid, and own what they create. An invitation belongs to a channel, and is given by an owner or by someone whose role has the right to invite.
 * Feature: meChannel has
@@ -93,6 +97,7 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Example: Rights can be to read, write, invite, see flagged snalls, remove members and change roles.
 
 * Feature: channelTree helps Goal: stayInTouch
+* Feature: topBranch helps Goal: kindness
 * Feature: channelOwner helps Goal: kindness
 * Feature: meChannel helps Goal: easyToJoin
 * Feature: helpChannel helps
@@ -111,6 +116,7 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Goal: kindness
   * Goal: privacy
 * Feature: channelTree requires Feature: userId
+* Feature: topBranch requires Feature: channelTree
 * Feature: channelOwner requires
   * Feature: inviteLink
   * Feature: channelTree

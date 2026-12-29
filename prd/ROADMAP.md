@@ -28,6 +28,7 @@ Snalls are not end-to-end encrypted in alpha: whoever runs the server can read t
   * Feature: configurePurge
   * Feature: inviteStatus
   * Feature: channelTree
+  * Feature: topBranch
   * Feature: channelOwner
   * Feature: meChannel
   * Feature: helpChannel
