@@ -185,6 +185,10 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: inviteLink has
   * Spec: An owner can create an invitation link to a channel for a named person. The link works once. Someone who is new to snallo joins both snallo and the channel, and someone who already is a Snallian joins the channel.
   * Spec: The person who runs the server can create a link for someone who joins without being invited to a channel, such as the first Snallian.
+* Feature: pasteLink has
+  * Spec: Someone who is not signed in can paste a link on the first page, also with other text around it. It then works as if it had been opened there.
+  * Spec: Someone who opens a link is told, before the button for joining, what to do if it opened inside another app, and can copy the link there without using it up.
+  * Why: The first tester tapped a link in a chat on an iPhone. It opened in the web browser of that app, and was used up there. A page on the home screen may have no address bar to paste a link in.
 * Feature: inviteGroup has
   * Spec: An owner can create one link that many can use to join a channel. The owner chooses how many can join with it, at most 100, and it works for 7 days.
   * Spec: The owner sees how many have joined with the link, and can see the link again and close it at any time. There is at most one such link for each channel.
@@ -226,6 +230,7 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: inviteLink helps
   * Goal: easyToJoin
   * Goal: kindness
+* Feature: pasteLink helps Goal: easyToJoin
 * Feature: inviteGroup helps Goal: easyToJoin
 * Feature: inviteGroup hurts Goal: kindness
 * Feature: userId helps
@@ -245,6 +250,7 @@ What the end-user agreement needs, together with features in other sections. The
   * Goal: privacy
   * Goal: trustedByUsers
 * Feature: inviteGroup requires Feature: channelOwner
+* Feature: pasteLink requires Feature: inviteLink
 * Feature: userId requires Feature: inviteLink
 * Feature: clientKey requires Feature: inviteLink
 * Feature: addClient requires Feature: clientKey

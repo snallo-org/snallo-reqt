@@ -29,6 +29,8 @@ with the same names as here. Tests of the web client run in a real web browser, 
   * Spec: A Snallian confirms a mail address with a code. A wrong or old code does not work, and nobody else is told the address. An address that is removed is gone from the disk.
 * Test: wayBack has
   * Spec: A Snallian who has lost all clients gets a link by mail, and is the same Snallian as before. The link works once, for an hour, and not after the address has been removed. The other clients are told.
+* Test: pasteLink has
+  * Spec: A link that was opened in one web browser is copied there without being used, and pasted in another, where the person joins. Text without a link is refused, with an explanation.
 * Test: mailLimits has
   * Spec: Nobody can use snallo to send many mails to someone else, or find out if an address is known.
 * Test: chooseUserId has
@@ -113,6 +115,7 @@ Ideas, not planned for a release.
 * Test: wayBack verifies
   * Feature: wayBack
   * Feature: addClient
+* Test: pasteLink verifies Feature: pasteLink
 * Test: mailLimits verifies
   * Feature: mailAddress
   * Feature: wayBack
