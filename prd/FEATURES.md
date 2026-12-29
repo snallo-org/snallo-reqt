@@ -198,7 +198,7 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: userId has
   * Spec: A person who joins snallo chooses a userid that nobody else has or has had, and a name that is shown. The userid is written with the letters a-z, digits and underscores.
   * Spec: snallo suggests a userid from the name, such as firstnamelastname. If it is taken, the next free number is added to it.
-  * Spec: The person is told that all Snallians can see both, that an invented name is fine, and that the userid cannot be changed.
+  * Spec: The person is told that all Snallians can see both, that the idea is to use real names but that an invented one is fine if there is a reason, and that the userid cannot be changed.
   * Spec: Some userids cannot be chosen, since they could be mistaken for snallo itself, such as admin and snallorator.
   * Comment: Later the name can be changed.
 * Feature: inviteStatus has
