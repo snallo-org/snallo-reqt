@@ -37,6 +37,8 @@ with the same names as here. Tests of the web client run in a real web browser, 
   * Spec: What someone writes in /snallo/help is shown to all Snallians, with the name of the writer.
 * Test: openByPath has
   * Spec: The path of a leaf works as an address in the web browser, also after the page has been loaded again, and going back shows the leaf before.
+* Test: unreadElsewhere has
+  * Spec: Someone who looks at one channel gets a dot when there is something new in another, and it goes away when it has been read, also on another client of the same Snallian.
 * Test: strangerIsRefused has
   * Spec: A client without an accepted key can neither read nor write.
 
@@ -109,6 +111,7 @@ Ideas, not planned for a release.
   * Goal: privacy
 * Test: askForHelp verifies Feature: helpChannel
 * Test: openByPath verifies Feature: choosePlace
+* Test: unreadElsewhere verifies Feature: unreadSnalls
 * Test: strangerIsRefused verifies
   * Feature: clientKey
   * Quality: strangersKeptOut

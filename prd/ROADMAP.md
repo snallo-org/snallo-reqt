@@ -18,7 +18,7 @@ Snalls are not end-to-end encrypted in alpha: whoever runs the server can read t
 
 * Release: beta has
   * Gist: Several channels, with control over who can do what. Tentative.
-  * Comment: Built first: userId, channelTree, channelOwner, meChannel, helpChannel and choosePlace. After that channelKinds, and then roles.
+  * Comment: Built first: userId, channelTree, channelOwner, meChannel, helpChannel, choosePlace and unreadSnalls. After that channelKinds, and then roles.
   * Feature: userId
   * Feature: scrollHistory
   * Feature: editSnall
@@ -32,6 +32,8 @@ Snalls are not end-to-end encrypted in alpha: whoever runs the server can read t
   * Feature: meChannel
   * Feature: helpChannel
   * Feature: choosePlace
+  * Feature: unreadSnalls
+  * Feature: markUnread
   * Feature: channelKinds
   * Feature: namedRoles
   * Feature: pathRoles
@@ -59,6 +61,7 @@ It also depends on these qualities, see [QUALITY.md](QUALITY.md): noAdsNoTrackin
 ## Not planned for a release yet
 
 * Feature: earlierVersions
+* Feature: notifyWhenClosed
 * Feature: todoList
 * Feature: blog
 * Feature: terminalClient

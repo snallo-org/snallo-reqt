@@ -70,6 +70,17 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: choosePlace has
   * Spec: The path of the leaf that is shown can be seen at the top. When it is clicked, the leaves where the Snallian is a member and those in /snallo are shown, and the Snallian can choose another.
   * Spec: The path is also the address in the web browser. A leaf that the Snallian may not see gets the same answer as one that does not exist.
+* Feature: unreadSnalls has
+  * Spec: When there are unread snalls in another channel than the one that is shown, there is a dot at the path at the top. The same dot and the number of unread snalls are shown at each channel when the Snallian chooses where to go, and the title of the web page has the number of all unread snalls.
+  * Spec: A snall is read when it has been shown on the screen of any of the Snallian's clients. What is read on one client is read on all of them.
+  * Spec: Nobody else can see how far a Snallian has read.
+  * Spec: For someone who is new in a channel, what was written there before does not count as unread.
+  * Why: With several channels it is easy to miss that someone has written. That others cannot see what has been read means that nobody has to feel hurried to answer.
+* Feature: markUnread has
+  * Spec: A Snallian can choose "mark as unread" in a menu at a snall. That snall and those after it are then unread, on all the Snallian's clients.
+* Feature: notifyWhenClosed has
+  * Spec: A Snallian can choose to get notifications on a client also when snallo is not open there.
+  * Comment: Web browsers get them by way of servers of Apple, Google, Mozilla and others. To be decided: what a notification may say, such as only that there is a new snall.
 * Feature: channelKinds has
   * Spec: The path tells if a channel is Open or Private: everything in /open is Open and everything in /snallian is Private. Only its members can see that a Private channel exists and read it. An Open channel can be found and read by everyone who has an account.
   * Spec: A Private channel can never be moved to /open, since people have written in it for its members only.
@@ -88,6 +99,11 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Goal: easyToJoin
   * Goal: kindness
 * Feature: choosePlace helps Goal: stayInTouch
+* Feature: unreadSnalls helps
+  * Goal: stayInTouch
+  * Goal: kindness
+* Feature: markUnread helps Goal: stayInTouch
+* Feature: notifyWhenClosed helps Goal: stayInTouch
 * Feature: channelKinds helps
   * Goal: stayInTouch
   * Goal: privacy
@@ -101,6 +117,9 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: meChannel requires Feature: channelTree
 * Feature: helpChannel requires Feature: channelTree
 * Feature: choosePlace requires Feature: channelTree
+* Feature: unreadSnalls requires Feature: choosePlace
+* Feature: markUnread requires Feature: unreadSnalls
+* Feature: notifyWhenClosed requires Feature: unreadSnalls
 * Feature: channelKinds requires Feature: channelTree
 * Feature: namedRoles requires
   * Feature: channelOwner
