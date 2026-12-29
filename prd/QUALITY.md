@@ -36,8 +36,9 @@ A quality often concerns several features, so the qualities are gathered here an
 * Quality: littleIsSaved has
   * Spec: snallo saves only what it needs to work. For each thing that is saved about a member, it is written down why and for how long.
 * Quality: backupsExpire has
-  * Spec: Every backup is deleted after a limited time, so that what has been purged is also gone from all backups in the end.
-  * Comment: The number of days is to be decided. The agreement says a little longer than 30 days.
+  * Spec: What a member has deleted is gone from all backups within 90 days after it was deleted.
+  * Why: The end-user agreement promises it.
+  * Comment: Since a deleted message is kept for 30 days before it is purged, no copy of a backup may be older than 60 days. If the 30 days are changed, this has to change too.
 
 * Quality: noAdsNoTracking helps
   * Goal: privacy

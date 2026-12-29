@@ -22,7 +22,7 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Spec: Members can restore a message they have deleted, until it is purged.
 * Feature: purgeDeleted has
   * Spec: The text of a deleted message, and each earlier version of an edited message, is removed for good after a number of days, normally 30. What remains of a deleted message is who wrote it and when.
-  * Spec: Members are told before they delete how long the text is kept, and that backups may keep it somewhat longer.
+  * Spec: Members are told before they delete how long the text is kept, and that it is gone from the backups within 90 days.
   * Why: Members can change their minds and an unkind message can still be flagged, but what people delete is not kept forever.
   * Comment: Until then a snallorator can see a deleted message or an earlier version only if it has been flagged. A flagged message is kept until the matter is closed.
 * Feature: flagMessage has
