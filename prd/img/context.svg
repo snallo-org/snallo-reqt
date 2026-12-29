@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 350" role="img" aria-labelledby="t d">
   <title id="t">Context diagram for snallo</title>
-  <desc id="d">The product snallo in the middle. The user roles member, inviter and admin interact with it through the interfaces chat, invite and administer.</desc>
+  <desc id="d">The product snallo in the middle. The user roles Snallian, inviter and admin interact with it through the interfaces chat, invite and administer.</desc>
   <style>
     text { font-family: Helvetica, Arial, sans-serif; fill: #1a1a1a; text-anchor: middle; }
     .name { font-size: 16px; }
@@ -18,7 +18,7 @@
     <circle cx="75" cy="50" r="13"/>
     <path d="M75 63 V100 M53 77 H97 M75 100 L57 130 M75 100 L93 130"/>
   </g>
-  <text class="name" x="75" y="152">member</text>
+  <text class="name" x="75" y="152">Snallian</text>
   <g class="man">
     <circle cx="75" cy="220" r="13"/>
     <path d="M75 233 V270 M53 247 H97 M75 270 L57 300 M75 270 L93 300"/>

@@ -10,7 +10,7 @@ The levels differ in how they look at the product:
 
 ## Context diagram
 
-![Context diagram: snallo with the user roles member, inviter and admin](img/context.svg)
+![Context diagram: snallo with the user roles Snallian, inviter and admin](img/context.svg)
 
 The box with a thick border is the product: server and clients together. Stick figures are user roles. Each line is an
 interface, and how the traffic flows is described in [DESIGN](DESIGN.md). Other systems that snallo interacts with would
@@ -22,12 +22,12 @@ The same content as a model, which is changed together with the picture:
   * Interface: chat
   * Interface: invite
   * Interface: administer
-* User: member interactsWith Interface: chat
+* User: snallian interactsWith Interface: chat
 * User: inviter interactsWith Interface: invite
 * User: admin interactsWith Interface: administer
 
-* User: member has Gist: Reads and writes messages.
-* User: inviter has Gist: A member who creates invitation links. In alpha only the first member is an inviter.
+* User: snallian has Gist: Reads and writes snalls.
+* User: inviter has Gist: A Snallian who creates invitation links. In alpha only the first Snallian is an inviter.
 * User: admin has Gist: Runs the server, and updates it.
 
 A **user** is a role that interacts with snallo, and is always also a stakeholder. A **stakeholder** has an interest in
@@ -35,25 +35,25 @@ snallo, but may never use it. Goals of both are in [GOALS](GOALS.md).
 
 ## Terms
 
-* Term: member has Spec: A person who has been invited and has joined.
-* Term: device has Spec: A browser or terminal with its own key. A member can have several devices.
-* Term: channel has Spec: A place where members write messages to each other.
+* Term: snallian has Spec: Someone who has been invited to snallo and has joined.
+* Term: member has Spec: A Snallian who takes part in a channel.
+* Term: channel has Spec: A place where Snallians write snalls to each other.
 * Term: snalloTree has Spec: All folders and channels of snallo together, arranged as a tree. Also written the Snallo Tree.
-* Term: client has Spec: A place where someone uses snallo, such as a web browser or a terminal, with a key of its own. There can be several on the same computer. This word will replace device.
-* Term: message has Spec: Something a member has written in a channel, with an author and a time.
-* Term: invitation has Spec: A link that lets one device join, given by a member.
-* Term: owner has Spec: A member who decides over a channel: its roles, and who is invited.
-* Term: snallorator has Spec: A moderator: someone whose role gives the right to see messages that have been flagged.
-* Term: inviter has Spec: The member who gave the invitation, and who shares the responsibility for kindness.
+* Term: client has Spec: A place where someone uses snallo, such as a web browser or a terminal, with a key of its own. There can be several on the same computer. A Snallian can have several clients.
+* Term: snall has Spec: A message on snallo: something a Snallian has written in a channel, with an author and a time.
+* Term: invitation has Spec: A link that lets one client join, given by a Snallian.
+* Term: owner has Spec: A Snallian who decides over a channel: its roles, and who is invited.
+* Term: snallorator has Spec: A moderator: someone whose role gives the right to see snalls that have been flagged.
+* Term: inviter has Spec: The Snallian who gave the invitation, and who shares the responsibility for kindness.
 
 ## User stories
 
 Written as: As a (role), I want (feature), so that (goal).
 
 * Story: writeToFamily has
-  * Spec: As a member, I want to write to everyone in my family at once, so that we can stay in touch.
+  * Spec: As a Snallian, I want to write to everyone in my family at once, so that we can stay in touch.
 * Story: catchUp has
-  * Spec: As a member, I want to see what was written while my phone was off, so that I can stay in touch.
+  * Spec: As a Snallian, I want to see what was written while my phone was off, so that I can stay in touch.
 * Story: inviteSomeone has
   * Spec: As an inviter, I want to send a link to a person I know, so that it is easy for them to join.
 * Story: joinWithoutPassword has
@@ -69,7 +69,7 @@ Written as: As a (role), I want (feature), so that (goal).
   * Feature: inviteLink
   * Goal: easyToJoin
 * Story: joinWithoutPassword relatesTo
-  * Feature: deviceKey
+  * Feature: clientKey
   * Goal: easyToJoin
 
 ## Use cases
@@ -83,21 +83,21 @@ The steps are in order, and each one says who acts.
   * Spec: 3. The inviter sends the link to the person, outside snallo.
   * Spec: 4. The person opens the link in a web browser.
   * Spec: 5. snallo explains what joining means, and the person says yes.
-  * Spec: 6. snallo creates a key for the device and ties it to the new member.
-  * Spec: 7. snallo shows the channel with its messages.
+  * Spec: 6. snallo creates a key for the client and ties it to the new Snallian.
+  * Spec: 7. snallo shows the channel with its snalls.
   * Comment: If the link has already been used, snallo says so at step 6, and the person has to ask for a new one.
 
 * UseCase: catchUpAfterBreak has
-  * Gist: A member returns after the phone has been off.
-  * Spec: 1. The member opens snallo.
-  * Spec: 2. snallo recognizes the device by its key.
-  * Spec: 3. snallo shows the messages that were written in the meantime.
-  * Spec: 4. The member writes a reply.
-  * Spec: 5. snallo shows the reply to all connected members.
+  * Gist: A Snallian returns after the phone has been off.
+  * Spec: 1. The Snallian opens snallo.
+  * Spec: 2. snallo recognizes the client by its key.
+  * Spec: 3. snallo shows the snalls that were written in the meantime.
+  * Spec: 4. The Snallian writes a reply.
+  * Spec: 5. snallo shows the reply to all connected Snallians.
 
 * UseCase: joinByInvitation relatesTo
   * Feature: inviteLink
-  * Feature: deviceKey
+  * Feature: clientKey
   * Test: linkWorksOnce
 * UseCase: catchUpAfterBreak relatesTo
   * Feature: savedHistory

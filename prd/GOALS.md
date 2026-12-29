@@ -6,7 +6,7 @@ Users and other stakeholders, and their goals. First draft.
 
 Users are also stakeholders. The roles are described in [DOMAIN](DOMAIN.md).
 
-* User: member has
+* User: snallian has
   * Goal: stayInTouch
   * Goal: easyToJoin
   * Goal: kindness
@@ -26,14 +26,14 @@ To be described later: authorities that supervise data protection (GDPR), and th
 ## Goals
 
 * Goal: stayInTouch has
-  * Spec: Members can follow and take part in a conversation, also when they have been away.
+  * Spec: Snallians can follow and take part in a conversation, also when they have been away.
 * Goal: easyToJoin has
   * Spec: An invited person can take part from a phone without installing anything.
 * Goal: kindness has
-  * Spec: Members are kind to each other, and unkindness has consequences.
+  * Spec: Snallians are kind to each other, and unkindness has consequences.
   * Why: People stay where they feel safe.
 * Goal: privacy has
-  * Spec: Messages are read only by those they are meant for.
+  * Spec: Snalls are read only by those they are meant for.
 * Goal: easyToMaintain has
   * Spec: A few people can understand, change and run the whole system.
 * Goal: trustedByUsers has

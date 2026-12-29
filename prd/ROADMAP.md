@@ -2,15 +2,15 @@
 
 Features per future release. They are defined in [FEATURES.md](FEATURES.md).
 
-Messages are not end-to-end encrypted in alpha: whoever runs the server can read them. Testers must be told.
+Snalls are not end-to-end encrypted in alpha: whoever runs the server can read them. Testers must be told.
 
 * Release: alpha has
   * Gist: A family can chat in one channel from their phones.
   * Feature: familyChannel
   * Feature: savedHistory
   * Feature: inviteLink
-  * Feature: deviceKey
-  * Feature: addDevice
+  * Feature: clientKey
+  * Feature: addClient
   * Feature: webClient
   * Feature: chooseLanguage
   * Feature: configureServer
@@ -19,8 +19,8 @@ Messages are not end-to-end encrypted in alpha: whoever runs the server can read
 * Release: beta has
   * Gist: Several channels, with control over who can do what. Tentative.
   * Feature: scrollHistory
-  * Feature: editMessage
-  * Feature: deleteMessage
+  * Feature: editSnall
+  * Feature: deleteSnall
   * Feature: undoDelete
   * Feature: purgeDeleted
   * Feature: configurePurge
@@ -37,15 +37,15 @@ Messages are not end-to-end encrypted in alpha: whoever runs the server can read
 ## Needed before the end-user agreement can apply
 
 The agreement is a draft, see [snallo.org](https://snallo.org/#agreement). It promises more than snallo can do today. In beta it
-depends on deleteMessage, purgeDeleted, configurePurge, privateChannels and namedRoles. These are not planned for a release yet:
+depends on deleteSnall, purgeDeleted, configurePurge, privateChannels and namedRoles. These are not planned for a release yet:
 
 * Feature: acceptAgreement
 * Feature: announceToAll
 * Feature: exportOwnData
 * Feature: leaveSnallo
-* Feature: flagMessage
-* Feature: warnMember
-* Feature: banMember
+* Feature: flagSnall
+* Feature: warnSnallian
+* Feature: banSnallian
 * Feature: askForReview
 * Feature: withdrawClient
 

@@ -34,23 +34,23 @@ Requirements and decisions at design level. First draft.
 * Design: configFile has
   * Spec: Settings are in a UTF-8 text file with one setting per line, written as group.name=value. Lines that start with # are comments. The file is read once, when the server starts.
   * Why: Easy to read, edit and compare, and needs no library.
-  * Example: messages.keepDeletedDays=30
+  * Example: snalls.keepDeletedDays=30
   * Comment: There are no secrets in the file. It can point to a file that has one.
 * Design: mailThroughProvider has
   * Spec: The server sends mail through the mail server of a mail provider, over an encrypted connection, and refuses a mail server that cannot show who it is. The provider can be changed in the settings.
   * Why: Mail from a new server of our own easily ends up as spam, and such a server takes a lot of work to run.
   * Comment: The password is in a file of its own, which nobody else on the machine can read.
 * Design: keyInBrowser has
-  * Spec: The web client keeps the key of the device in the storage of the web browser, in a form that can be used but not read.
-  * Comment: Some browsers may delete the storage after a time without use. The member then needs a new invitation.
+  * Spec: The web client keeps its key in the storage of the web browser, in a form that can be used but not read.
+  * Comment: Some browsers may delete the storage after a time without use. The Snallian then needs a new invitation.
 * Design: askBeforeJoining has
   * Spec: An invitation link is not used until the person who has opened it presses a button.
   * Why: Links often open in a small web browser inside another app, and the key would then be saved there. The page explains this before the link is used.
 * Design: joinAgainSafely has
-  * Spec: If the connection is lost before a device knows that it has joined, it can use the same invitation again with the same key.
+  * Spec: If the connection is lost before a client knows that it has joined, it can use the same invitation again with the same key.
   * Why: The invitation would otherwise be used up while the person is still outside.
 * Design: unsentIsKept has
-  * Spec: What a member has written, but the server has not confirmed, is kept on the device and sent the next time snallo is opened. This also goes for a message that is not finished.
+  * Spec: What a Snallian has written, but the server has not confirmed, is kept by the client and sent the next time snallo is opened. This also goes for a snall that is not finished.
   * Why: Phones often close web pages that are not visible.
 * Design: serverHandsOutClient has
   * Spec: The web client is part of the server program, which hands it out from the same address as the WebSocket.
@@ -74,7 +74,7 @@ Requirements and decisions at design level. First draft.
 * Design: pureCommon has
   * Spec: Shared code contains only data and pure functions, with no threads, files or network.
 * Design: stableIds has
-  * Spec: Members, devices, channels and messages have identifiers that do not change when they are renamed.
+  * Spec: Snallians, clients, channels and snalls have identifiers that do not change when they are renamed.
 
 * Design: emojiNames has
   * Spec: snallo has its own approved emojis, written as names between colons. A name that is not approved is shown as ordinary text.
@@ -93,7 +93,7 @@ Requirements and decisions at design level. First draft.
   * Feature: safeConfiguration
 * Design: purgeByRewrite implements Feature: purgeDeleted
 * Design: hashedInvites helps Quality: serverLeakGivesNoLogin
-* Design: keyInBrowser implements Feature: deviceKey
+* Design: keyInBrowser implements Feature: clientKey
 * Design: askBeforeJoining helps Goal: easyToJoin
 * Design: joinAgainSafely implements Feature: inviteLink
 * Design: unsentIsKept helps Goal: stayInTouch
@@ -118,12 +118,12 @@ it. There, tests check that the description and the code agree. Requirements on 
 * Design: protocolVersion has
   * Spec: Client and server tell each other their protocol version first of all, so that the protocol can change.
 * Design: sendAgainSafely has
-  * Spec: A client can send a message again when it is unsure whether it arrived, without giving a duplicate.
+  * Spec: A client can send a snall again when it is unsure whether it arrived, without giving a duplicate.
 * Design: signedChallenge has
-  * Spec: A device shows that it has its key by signing a random text from the server. The private key never leaves the device.
+  * Spec: A client shows that it has its key by signing a random text from the server. The private key never leaves the client.
 
 * Design: sendAgainSafely implements Feature: familyChannel
-* Design: signedChallenge implements Feature: deviceKey
+* Design: signedChallenge implements Feature: clientKey
 * Design: signedChallenge helps
   * Quality: strangersKeptOut
   * Quality: serverLeakGivesNoLogin

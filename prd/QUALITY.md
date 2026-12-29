@@ -8,20 +8,20 @@ A quality often concerns several features, so the qualities are gathered here an
 ## Security
 
 * Quality: strangersKeptOut has
-  * Spec: Only a device with an accepted key can read or write anything.
+  * Spec: Only a client with an accepted key can read or write anything.
 * Quality: serverLeakGivesNoLogin has
-  * Spec: Someone who gets hold of everything that is stored on the server still cannot sign in as a member, or join with an invitation that has not been used.
+  * Spec: Someone who gets hold of everything that is stored on the server still cannot sign in as a Snallian, or join with an invitation that has not been used.
 * Quality: copiedLoginIsUseless has
   * Spec: Someone who has copied an earlier sign-in cannot use it to sign in again.
 
 * Quality: strangersKeptOut relatesTo
-  * Feature: deviceKey
+  * Feature: clientKey
   * Feature: familyChannel
   * Feature: savedHistory
 * Quality: serverLeakGivesNoLogin relatesTo
-  * Feature: deviceKey
+  * Feature: clientKey
   * Feature: inviteLink
-* Quality: copiedLoginIsUseless relatesTo Feature: deviceKey
+* Quality: copiedLoginIsUseless relatesTo Feature: clientKey
 * Quality: strangersKeptOut helps Goal: privacy
 * Quality: serverLeakGivesNoLogin helps Goal: privacy
 * Quality: copiedLoginIsUseless helps Goal: privacy
@@ -29,16 +29,16 @@ A quality often concerns several features, so the qualities are gathered here an
 ## Privacy
 
 * Quality: noAdsNoTracking has
-  * Spec: snallo shows no advertisements, and neither the server nor the clients send anything about members to anyone else.
+  * Spec: snallo shows no advertisements, and neither the server nor the clients send anything about Snallians to anyone else.
 * Quality: accountNeededToRead has
-  * Spec: Nothing that members have written can be read without an account, also when it is in an Open channel or a blog.
+  * Spec: Nothing that Snallians have written can be read without an account, also when it is in an Open channel or a blog.
   * Why: It is harder for AI bots to train on what people write. It cannot be promised that nobody copies it.
 * Quality: littleIsSaved has
-  * Spec: snallo saves only what it needs to work. For each thing that is saved about a member, it is written down why and for how long.
+  * Spec: snallo saves only what it needs to work. For each thing that is saved about a Snallian, it is written down why and for how long.
 * Quality: backupsExpire has
-  * Spec: What a member has deleted is gone from all backups within 90 days after it was deleted.
+  * Spec: What a Snallian has deleted is gone from all backups within 90 days after it was deleted.
   * Why: The end-user agreement promises it.
-  * Comment: Since a deleted message is kept for 30 days before it is purged, no copy of a backup may be older than 60 days. If the 30 days are changed, this has to change too.
+  * Comment: Since a deleted snall is kept for 30 days before it is purged, no copy of a backup may be older than 60 days. If the 30 days are changed, this has to change too.
 
 * Quality: noAdsNoTracking helps
   * Goal: privacy
@@ -60,12 +60,12 @@ A quality often concerns several features, so the qualities are gathered here an
 The numbers are proposals, to be adjusted when there is something to measure.
 
 * Quality: quickDelivery has
-  * Spec: The time from when a member sends a message until it is shown to other connected members.
+  * Spec: The time from when a Snallian sends a snall until it is shown to other connected Snallians.
   * Target: deliverySeconds has
     * Max: 1
-    * Comment: Seconds, for 95 of 100 messages on an ordinary mobile network.
+    * Comment: Seconds, for 95 of 100 snalls on an ordinary mobile network.
 * Quality: quickStart has
-  * Spec: The time from when a member opens snallo until the latest messages are shown.
+  * Spec: The time from when a Snallian opens snallo until the latest snalls are shown.
   * Target: startSeconds has
     * Max: 3
     * Comment: Seconds, for 95 of 100 times on an ordinary mobile network.
@@ -82,10 +82,10 @@ The numbers are proposals, to be adjusted when there is something to measure.
 * Quality: recoverWhenPossible has
   * Spec: An unexpected error in the server affects only the client that caused it. The server goes on for all others.
 * Quality: savedMeansSaved has
-  * Spec: A message that has been shown to anyone is still there after a crash and a restart. If the server cannot save, it stops instead of going on.
-  * Why: Otherwise members could see messages that are gone later.
+  * Spec: A snall that has been shown to anyone is still there after a crash and a restart. If the server cannot save, it stops instead of going on.
+  * Why: Otherwise Snallians could see snalls that are gone later.
 * Quality: errorsAreReported has
-  * Spec: Every unexpected error is written to the log with what went wrong and where in the code, but without anything that a member has written.
+  * Spec: Every unexpected error is written to the log with what went wrong and where in the code, but without anything that a Snallian has written.
 
 * Quality: recoverWhenPossible helps Goal: stayInTouch
 * Quality: savedMeansSaved helps
