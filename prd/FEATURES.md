@@ -67,6 +67,12 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Comment: Asked for by mail for now. Later a snallord can also say yes.
 * Feature: channelOwner has
   * Spec: Snallians can create channels in their own branch, /snallian/userid, and own what they create. An invitation belongs to a channel, and is given by an owner or by someone whose role has the right to invite.
+* Feature: renameChannel has
+  * Spec: An owner can change the name of a channel, within the same branch. Snalls, members and invitations stay with it.
+  * Spec: Earlier paths of a channel still lead to it, and nothing else can be created there. The channel can get an earlier name back.
+  * Spec: It is written in the channel who changed the name, and from what to what.
+  * Why: Someone who has saved a link or a bookmark should never come to another channel than before.
+  * Comment: Later a channel could also be moved to another branch, but never from a Private place to an Open one. See Feature: channelKinds.
 * Feature: meChannel has
   * Spec: Every Snallian has a channel of their own from the start, /snallian/userid/me, to write notes to themselves in. Nobody else can be invited to it, not even later.
   * Why: There is somewhere to write before anyone else has been invited, and a mistake cannot show old notes to someone else.
@@ -112,6 +118,7 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: channelTree helps Goal: stayInTouch
 * Feature: topBranch helps Goal: kindness
 * Feature: channelOwner helps Goal: kindness
+* Feature: renameChannel helps Goal: stayInTouch
 * Feature: meChannel helps Goal: easyToJoin
 * Feature: helpChannel helps
   * Goal: easyToJoin
@@ -136,6 +143,7 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: channelOwner requires
   * Feature: inviteLink
   * Feature: channelTree
+* Feature: renameChannel requires Feature: channelOwner
 * Feature: meChannel requires Feature: channelTree
 * Feature: helpChannel requires Feature: channelTree
 * Feature: choosePlace requires Feature: channelTree
