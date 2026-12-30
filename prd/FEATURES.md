@@ -114,7 +114,8 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Spec: A Snallian can ask by choosing a name in the list of members, without knowing the userid.
   * Spec: Until there is end-to-end encryption, snallo tells the one who is asked that whoever runs the server can read direct messages too.
   * Why: A stranger could otherwise write something unkind in the question, or ask again and again. And it must be easy to say no.
-  * Comment: Asked for by the founder. To be decided: how to stop a direct channel that has become unkind, and what then happens to what has been written.
+  * Spec: Either of the two can close the channel. Both can then still read it, but nobody can write. Each of them can only undo their own closing.
+  * Comment: Asked for by the founder, who also decided how a direct channel is closed.
 
 * Feature: channelTree helps Goal: stayInTouch
 * Feature: topBranch helps Goal: kindness
