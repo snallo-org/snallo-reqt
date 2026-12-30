@@ -57,7 +57,7 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 
 * Feature: channelTree has
   * Spec: Channels are leaves in a tree, the Snallo Tree. Each leaf has a path, such as /snallian/alma/family, where the names before the last one are branches. A leaf has nothing below it.
-  * Spec: The names in a path are written with the letters a-z, digits and underscores, so that a path works as a link in a web browser.
+  * Spec: The names in a path are written with the letters a-z, digits, underscores and hyphens, so that a path works as a link in a web browser. A name does not begin or end with a hyphen.
   * Spec: The top branches are /snallian for what belongs to a Snallian, /open for what everyone can read, and /snallo for talking about snallo itself.
   * Spec: The path of a branch opens a leaf in it. For the branch of a Snallian that is the leaf called me.
 * Feature: topBranch has
@@ -210,7 +210,7 @@ What the end-user agreement needs, together with features in other sections. The
   * Why: To invite a group of friends with one mail.
   * Comment: Whoever gets hold of the link can join, so the owner is told not to put it on a web page.
 * Feature: userId has
-  * Spec: A person who joins snallo chooses a userid that nobody else has or has had, and a name that is shown. The userid is written with the letters a-z, digits and underscores.
+  * Spec: A person who joins snallo chooses a userid that nobody else has or has had, and a name that is shown. The userid is written with the letters a-z, digits and underscores. It cannot have hyphens, since two userids could then be mistaken for each other.
   * Spec: snallo suggests a userid from the name, such as firstnamelastname. If it is taken, the next free number is added to it.
   * Spec: The person is told that all Snallians can see both, that the idea is to use real names but that an invented one is fine if there is a reason, and that the userid cannot be changed.
   * Spec: Some userids cannot be chosen, since they could be mistaken for snallo itself, such as admin and snallorator.
