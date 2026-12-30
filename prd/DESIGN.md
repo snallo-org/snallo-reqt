@@ -31,6 +31,7 @@ Requirements and decisions at design level. First draft.
   * Why: Easy to inspect and back up. A database can replace it later behind the same interface.
 * Design: hashedInvites has
   * Spec: The server stores only a hash of the code of an invitation, so that stored data cannot be used to join.
+  * Spec: The link for a group is an exception: its code is stored, so that the owner of the channel can see the link again.
 * Design: configFile has
   * Spec: Settings are in a UTF-8 text file with one setting per line, written as group.name=value. Lines that start with # are comments. The file is read once, when the server starts.
   * Why: Easy to read, edit and compare, and needs no library.

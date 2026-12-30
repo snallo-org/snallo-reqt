@@ -10,7 +10,7 @@ A quality often concerns several features, so the qualities are gathered here an
 * Quality: strangersKeptOut has
   * Spec: Only a client with an accepted key can read or write anything.
 * Quality: serverLeakGivesNoLogin has
-  * Spec: Someone who gets hold of everything that is stored on the server still cannot sign in as a Snallian, or join with an invitation that has not been used.
+  * Spec: Someone who gets hold of everything that is stored on the server still cannot sign in as a Snallian, or join with an invitation for one person that has not been used. A link for a group can be used until it is full, closed or 7 days old.
 * Quality: copiedLoginIsUseless has
   * Spec: Someone who has copied an earlier sign-in cannot use it to sign in again.
 

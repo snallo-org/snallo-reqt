@@ -18,7 +18,7 @@ Snalls are not end-to-end encrypted in alpha: whoever runs the server can read t
 
 * Release: beta has
   * Gist: Several channels, with control over who can do what. Tentative.
-  * Comment: Built first: userId, channelTree, channelOwner, renameChannel, meChannel, helpChannel, choosePlace, unreadSnalls, inviteGroup, topBranch, mailAddress, wayBack and pasteLink. After that channelKinds, and then roles.
+  * Comment: Built first: userId, channelTree, channelOwner, renameChannel, meChannel, helpChannel, choosePlace, unreadSnalls, inviteGroup, topBranch, mailAddress, wayBack, pasteLink and directMessage. After that channelKinds, and then roles.
   * Feature: userId
   * Feature: scrollHistory
   * Feature: editSnall
