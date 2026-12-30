@@ -98,6 +98,16 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Spec: An owner can create roles for a channel, name them, and choose the rights of each role. A member has the rights of the roles that the member has been given.
   * Spec: A channel always has an owner, and the rights of an owner cannot be removed by changing a role.
   * Example: Rights can be to read, write, invite, see flagged snalls, remove members and change roles.
+* Feature: directMessage has
+  * Spec: Two Snallians can snall each other directly, in a linked channel: one single leaf that each of them sees under their own branch. For Alma it is /snallian/alma/dm/bo, and for Bo it is /snallian/bo/dm/alma.
+  * Spec: One of them asks, and the other answers yes or no. Nobody can write before the answer is yes. The question has no text of its own, only the name of the one who asks.
+  * Spec: The one who gets a no is not told, and sees only that there is no answer yet. The one who said no can ask later, but the other cannot ask again.
+  * Spec: There is a limit for how many questions without an answer a Snallian can have at the same time.
+  * Spec: Both own the channel, and nobody else can ever be invited to it.
+  * Spec: A Snallian can ask by choosing a name in the list of members, without knowing the userid.
+  * Spec: Until there is end-to-end encryption, snallo tells the one who is asked that whoever runs the server can read direct messages too.
+  * Why: A stranger could otherwise write something unkind in the question, or ask again and again. And it must be easy to say no.
+  * Comment: Asked for by the founder. To be decided: how to stop a direct channel that has become unkind, and what then happens to what has been written.
 
 * Feature: channelTree helps Goal: stayInTouch
 * Feature: topBranch helps Goal: kindness
@@ -115,6 +125,9 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: channelKinds helps
   * Goal: stayInTouch
   * Goal: privacy
+* Feature: directMessage helps
+  * Goal: stayInTouch
+  * Goal: kindness
 * Feature: namedRoles helps
   * Goal: kindness
   * Goal: privacy
@@ -130,6 +143,7 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: markUnread requires Feature: unreadSnalls
 * Feature: notifyWhenClosed requires Feature: unreadSnalls
 * Feature: channelKinds requires Feature: channelTree
+* Feature: directMessage requires Feature: channelTree
 * Feature: namedRoles requires
   * Feature: channelOwner
   * Feature: pathRoles

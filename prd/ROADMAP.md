@@ -39,6 +39,7 @@ Snalls are not end-to-end encrypted in alpha: whoever runs the server can read t
   * Feature: choosePlace
   * Feature: unreadSnalls
   * Feature: markUnread
+  * Feature: directMessage
   * Feature: channelKinds
   * Feature: namedRoles
   * Feature: pathRoles
