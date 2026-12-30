@@ -108,6 +108,7 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Spec: Two Snallians can snall each other directly, in a linked channel: one single leaf that each of them sees under their own branch. For Alma it is /snallian/alma/dm/bo, and for Bo it is /snallian/bo/dm/alma.
   * Spec: One of them asks, and the other answers yes or no. Nobody can write before the answer is yes. The question has no text of its own, only the name of the one who asks.
   * Spec: The one who gets a no is not told, and sees only that there is no answer yet. The one who said no can ask later, but the other cannot ask again.
+  * Spec: If both have asked, it is a yes, also if one of them has said no before. Otherwise the other could see that there was a no.
   * Spec: There is a limit for how many questions without an answer a Snallian can have at the same time.
   * Spec: Both own the channel, and nobody else can ever be invited to it.
   * Spec: A Snallian can ask by choosing a name in the list of members, without knowing the userid.
