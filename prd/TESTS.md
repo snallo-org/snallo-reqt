@@ -47,6 +47,8 @@ with the same names as here. Tests of the web client run in a real web browser, 
   * Spec: The path of a leaf works as an address in the web browser, also after the page has been loaded again, and going back shows the leaf before.
 * Test: unreadElsewhere has
   * Spec: Someone who looks at one channel gets a dot when there is something new in another, and it goes away when it has been read, also on another client of the same Snallian.
+* Test: newVersion has
+  * Spec: The server gets a new version while two people use snallo. The clients load themselves again, only once, and what is being written is still there. A client with an open dialog waits until it is closed.
 * Test: friendsJoin has
   * Spec: Someone who has been given a top branch creates a channel there and a link for a group. A new person and a Snallian join with the same link. When the link is closed or full nobody more gets in, and those who have joined stay.
 * Test: strangerIsRefused has
@@ -127,6 +129,7 @@ Ideas, not planned for a release.
 * Test: askForHelp verifies Feature: helpChannel
 * Test: openByPath verifies Feature: choosePlace
 * Test: unreadElsewhere verifies Feature: unreadSnalls
+* Test: newVersion verifies Feature: newVersion
 * Test: friendsJoin verifies
   * Feature: inviteGroup
   * Feature: topBranch
