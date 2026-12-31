@@ -18,6 +18,8 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Comment: Nice to have.
 * Feature: deleteSnall has
   * Spec: Snallians can delete their own snalls. Others then see only that a snall has been deleted.
+* Feature: copySnall has
+  * Spec: Snallians can copy the text of their own snalls.
 * Feature: undoDelete has
   * Spec: Snallians can restore a snall they have deleted, until it is purged.
 * Feature: purgeDeleted has
@@ -34,6 +36,7 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: familyChannel helps Goal: stayInTouch
 * Feature: savedHistory helps Goal: stayInTouch
 * Feature: scrollHistory helps Goal: stayInTouch
+* Feature: copySnall helps Goal: stayInTouch
 * Feature: undoDelete helps Goal: kindness
 * Feature: earlierVersions helps Goal: kindness
 * Feature: purgeDeleted helps

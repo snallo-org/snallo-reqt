@@ -60,10 +60,8 @@ with the same names as here. Tests of the web client run in a real web browser, 
   * Spec: A snall that is sent again after an interruption is saved only once.
 * Test: updateOwnSnall has
   * Spec: A Snallian changes a snall, and the others see the new text and that it has been changed.
-  * Comment: Not possible in alpha.
 * Test: deleteOwnSnall has
   * Spec: A Snallian deletes a snall, and the others see only that it has been deleted, also after a restart.
-  * Comment: Not possible in alpha.
 * Test: undoOwnDelete has
   * Spec: A Snallian restores a deleted snall before it is purged, and the others see it again in its old place.
   * Comment: Not possible in alpha.
@@ -72,7 +70,6 @@ with the same names as here. Tests of the web client run in a real web browser, 
   * Comment: Not possible in alpha.
 * Test: othersSnallsAreSafe has
   * Spec: An attempt to change or delete a snall written by someone else is refused, and the snall is unchanged.
-  * Comment: Not possible in alpha.
 
 ## Other things in the tree
 
@@ -141,7 +138,9 @@ Ideas, not planned for a release.
   * Feature: savedHistory
 * Test: sendAgainOnce verifies Feature: familyChannel
 * Test: addOwnClient verifies Feature: addClient
-* Test: updateOwnSnall verifies Feature: editSnall
+* Test: updateOwnSnall verifies
+  * Feature: editSnall
+  * Feature: copySnall
 * Test: deleteOwnSnall verifies Feature: deleteSnall
 * Test: undoOwnDelete verifies Feature: undoDelete
 * Test: purgedIsGone verifies
