@@ -16,7 +16,7 @@ macOS, Linux and phones. Investigate and decide:
    from different alphabets look the same. They can be used to pretend to be someone else. Proposed: stricter rules
    for names than for messages.
 5. **File names.** They differ between platforms. Proposed: the server uses only its own identifiers in file names,
-   never text from members.
+   never text from Snallians. (Built: a channel is stored in a file named after its identifier.)
 6. **Emojis.** Idea: snallo has its own approved emojis, written as names between colons, for example `:snallo:`, to limit
    the work with emojis. To decide: what happens with the ordinary emojis that people type on their phones?
    They are ordinary characters in Unicode. Letting them through takes no work, while stopping them requires a list that is
@@ -25,7 +25,7 @@ macOS, Linux and phones. Investigate and decide:
 
 ## Why
 
-Members should be able to write their names and their language, and trust that others see the same thing.
+Snallians should be able to write their names and their language, and trust that others see the same thing.
 Helps `Goal: stayInTouch` and `Goal: easyToJoin`.
 
 ## Discussion

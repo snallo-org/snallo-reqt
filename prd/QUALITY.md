@@ -60,7 +60,7 @@ A quality often concerns several features, so the qualities are gathered here an
 The numbers are proposals, to be adjusted when there is something to measure.
 
 * Quality: quickDelivery has
-  * Spec: The time from when a Snallian sends a snall until it is shown to other connected Snallians.
+  * Spec: The time from when a Snallian sends a snall until it is shown to the other members of the channel who are connected.
   * Target: deliverySeconds has
     * Max: 1
     * Comment: Seconds, for 95 of 100 snalls on an ordinary mobile network.

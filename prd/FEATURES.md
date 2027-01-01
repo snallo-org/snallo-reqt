@@ -61,7 +61,7 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: channelTree has
   * Spec: Channels are leaves in a tree, the Snallo Tree. Each leaf has a path, such as /snallian/alma/family, where the names before the last one are branches. A leaf has nothing below it.
   * Spec: The names in a path are written with the letters a-z, digits, underscores and hyphens, so that a path works as a link in a web browser. A name does not begin or end with a hyphen.
-  * Spec: The top branches are /snallian for what belongs to a Snallian, /open for what everyone can read, and /snallo for talking about snallo itself.
+  * Spec: The top branches are /snallian for what belongs to a Snallian, /open for what everyone can read, and /snallo for talking about snallo itself. There are also top branches for groups, see Feature: topBranch.
   * Spec: The path of a branch opens a leaf in it. For the branch of a Snallian that is the leaf called me.
 * Feature: topBranch has
   * Spec: A Snallian can ask those who run snallo for a new top branch for a group, such as /friends, and becomes the owner of it if they say yes. What is in it is private.
@@ -69,7 +69,7 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Why: If the first one to ask always got a name, a few people could take all the good ones.
   * Comment: Asked for by mail for now. Later a snallord can also say yes.
 * Feature: channelOwner has
-  * Spec: Snallians can create channels in their own branch, /snallian/userid, and own what they create. An invitation belongs to a channel, and is given by an owner or by someone whose role has the right to invite.
+  * Spec: Snallians can create channels in their own branch, /snallian/userid, and in top branches that they have been given, and own what they create. An invitation belongs to a channel, and is given by an owner or by someone whose role has the right to invite.
 * Feature: renameChannel has
   * Spec: An owner can change the name of a channel, within the same branch. Snalls, members and invitations stay with it.
   * Spec: Earlier paths of a channel still lead to it, and nothing else can be created there. The channel can get an earlier name back.
@@ -98,7 +98,7 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Spec: A Snallian can choose to get notifications on a client also when snallo is not open there.
   * Comment: Web browsers get them by way of servers of Apple, Google, Mozilla and others. To be decided: what a notification may say, such as only that there is a new snall.
 * Feature: channelKinds has
-  * Spec: The path tells if a channel is Open or Private: everything in /open is Open and everything in /snallian is Private. Only its members can see that a Private channel exists and read it. An Open channel can be found and read by everyone who has an account.
+  * Spec: The path tells if a channel is Open or Private: everything in /open is Open, and everything in /snallian and in the top branches of groups is Private. Only its members can see that a Private channel exists and read it. An Open channel can be found and read by everyone who has an account.
   * Spec: A Private channel can never be moved to /open, since people have written in it for its members only.
   * Spec: Each Snallian has a channel /open/userid/snalls, where only that Snallian can write. Where someone writes in an Open channel, it says that everyone can read it.
   * Why: Everyone who reads has accepted the end-user agreement, and it is harder for AI bots to train on what people write.
@@ -117,7 +117,7 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Spec: A Snallian can ask by choosing a name in the list of members, without knowing the userid.
   * Spec: Until there is end-to-end encryption, snallo tells the one who is asked that whoever runs the server can read direct messages too.
   * Why: A stranger could otherwise write something unkind in the question, or ask again and again. And it must be easy to say no.
-  * Spec: Either of the two can close the channel. Both can then still read it, but nobody can write. Each of them can only undo their own closing.
+  * Spec: Either of the two can close the channel. Both can then still read it, but nobody can write. Each of them can only undo their own closing. In a closed channel Snallians can still delete their own snalls, but not edit them.
   * Comment: Asked for by the founder, who also decided how a direct channel is closed.
 
 * Feature: channelTree helps Goal: stayInTouch
@@ -210,7 +210,7 @@ What the end-user agreement needs, together with features in other sections. The
 ## Snallians and access
 
 * Feature: inviteLink has
-  * Spec: An owner can create an invitation link to a channel for a named person. The link works once. Someone who is new to snallo joins both snallo and the channel, and someone who already is a Snallian joins the channel.
+  * Spec: An owner can create an invitation link to a channel for a named person. The link works once, within 7 days. Someone who is new to snallo joins both snallo and the channel, and someone who already is a Snallian joins the channel.
   * Spec: The person who runs the server can create a link for someone who joins without being invited to a channel, such as the first Snallian.
 * Feature: pasteLink has
   * Spec: Someone who is not signed in can paste a link on the first page, also with other text around it. It then works as if it had been opened there.
@@ -317,6 +317,7 @@ What the end-user agreement needs, together with features in other sections. The
 
 * Feature: configureServer has
   * Spec: An admin can set the web address of snallo, the network address and port it listens on, and the directory where data is stored.
+  * Spec: An admin can set how snallo sends mail, and if everyone comes through a proxy. Without a mail server snallo works, but cannot send mail.
   * Why: The same program can be used on a developer's computer and on any server.
 * Feature: configurePurge has
   * Spec: An admin can set the number of days that deleted snalls and earlier versions are kept. It is 30 if nothing else is set.

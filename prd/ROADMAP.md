@@ -2,7 +2,7 @@
 
 Features per future release. They are defined in [FEATURES.md](FEATURES.md).
 
-Snalls are not end-to-end encrypted in alpha: whoever runs the server can read them. Testers must be told.
+Snalls are not end-to-end encrypted in alpha or beta: whoever runs the server can read them. Testers must be told.
 
 * Release: alpha has
   * Gist: A family can chat in one channel from their phones.

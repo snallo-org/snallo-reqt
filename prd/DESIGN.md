@@ -35,7 +35,7 @@ Requirements and decisions at design level. First draft.
 * Design: configFile has
   * Spec: Settings are in a UTF-8 text file with one setting per line, written as group.name=value. Lines that start with # are comments. The file is read once, when the server starts.
   * Why: Easy to read, edit and compare, and needs no library.
-  * Example: snalls.keepDeletedDays=30
+  * Example: server.port=8080
   * Comment: There are no secrets in the file. It can point to a file that has one.
 * Design: mailThroughProvider has
   * Spec: The server sends mail through the mail server of a mail provider, over an encrypted connection, and refuses a mail server that cannot show who it is. The provider can be changed in the settings.
@@ -69,16 +69,15 @@ Requirements and decisions at design level. First draft.
   * Spec: The server tells web browsers to refuse scripts, styles and connections that do not belong to snallo.
 * Design: pureClientRules has
   * Spec: The rules of the clients are pure functions that all clients share. Only the user interface differs between web and terminal.
+* Design: pureCommon has
+  * Spec: Shared code contains only data and pure functions, with no threads, files or network.
+* Design: stableIds has
+  * Spec: Snallians, clients, leaves and snalls have identifiers that do not change when they are renamed or moved.
 
 * Design: scalaOnBothSides helps Goal: easyToMaintain
 * Design: readableProtocol helps Goal: easyToMaintain
 
 ## Proposed
-
-* Design: pureCommon has
-  * Spec: Shared code contains only data and pure functions, with no threads, files or network.
-* Design: stableIds has
-  * Spec: Snallians, clients, leaves and snalls have identifiers that do not change when they are renamed or moved.
 
 * Design: emojiNames has
   * Spec: snallo has its own approved emojis, written as names between colons. A name that is not approved is shown as ordinary text.
@@ -89,7 +88,7 @@ Requirements and decisions at design level. First draft.
   * Comment: An idea to try after alpha, if the measurements in Test: resourceProfile show a need. It makes building slower and more complicated.
 * Design: purgeByRewrite has
   * Spec: Texts are purged by writing a new file without them, which then replaces the old one in a single step. Entries keep their numbers.
-  * Comment: This is the only exception to the rule that files are only added to.
+  * Comment: Files are otherwise only added to, except for the one in Design: mailAddressesApart.
 
 * Design: configFile implements
   * Feature: configureServer

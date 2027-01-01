@@ -2,9 +2,11 @@
 
 System tests, and what they verify. First draft.
 
-Tests of the server alone run automatically against a real server over the network, without the web client. They are in
-[SnalloServerSuite](https://github.com/snallo-org/snallo/blob/main/server/src/test/scala/snallo/server/SnalloServerSuite.scala),
-with the same names as here. Tests of the web client run in a real web browser, in
+Most of the tests run automatically, and their names in the code usually start with the name of the test here, or of the feature or quality that they verify.
+Tests of the server alone run against a real server over the network, without the web client. They are in
+[SnalloServerSuite](https://github.com/snallo-org/snallo/blob/main/server/src/test/scala/snallo/server/SnalloServerSuite.scala).
+The rules of the server are tested without a network, in
+[CoreSuite](https://github.com/snallo-org/snallo/blob/main/server/src/test/scala/snallo/server/CoreSuite.scala). Tests of the web client run in a real web browser, in
 [WebClientSuite](https://github.com/snallo-org/snallo/blob/main/server/src/test/scala/snallo/server/WebClientSuite.scala),
 [WebClientLayoutSuite](https://github.com/snallo-org/snallo/blob/main/server/src/test/scala/snallo/server/WebClientLayoutSuite.scala) and
 [WebClientLanguageSuite](https://github.com/snallo-org/snallo/blob/main/server/src/test/scala/snallo/server/WebClientLanguageSuite.scala).
@@ -51,6 +53,10 @@ with the same names as here. Tests of the web client run in a real web browser, 
   * Spec: The server gets a new version while two people use snallo. The clients load themselves again, only once, and what is being written is still there. A client with an open dialog waits until it is closed.
 * Test: friendsJoin has
   * Spec: Someone who has been given a top branch creates a channel there and a link for a group. A new person and a Snallian join with the same link. When the link is closed or full nobody more gets in, and those who have joined stay.
+* Test: renameChannel has
+  * Spec: An owner changes the name of a channel. The members stay in it and see who changed the name, and the old path still leads there. Nobody else can change the name.
+* Test: directMessage has
+  * Spec: A Snallian asks two others about direct messages. The one who says yes gets a channel with the one who asked, which nobody else can see. The other says no, and the one who asked cannot see that. Either of the two in the channel can close it, and both can still read it.
 * Test: strangerIsRefused has
   * Spec: A client without an accepted key can neither read nor write.
 
@@ -66,10 +72,10 @@ with the same names as here. Tests of the web client run in a real web browser, 
   * Spec: A Snallian deletes a snall, and the others see only that it has been deleted, also after a restart.
 * Test: undoOwnDelete has
   * Spec: A Snallian restores a deleted snall before it is purged, and the others see it again in its old place.
-  * Comment: Not possible in alpha.
+  * Comment: Not built yet.
 * Test: purgedIsGone has
   * Spec: When the set number of days has passed, the text of a deleted snall, or an earlier version of an edited one, is not in any file of the server and cannot be restored. Other snalls are unchanged.
-  * Comment: Not possible in alpha.
+  * Comment: Not built yet.
 * Test: othersSnallsAreSafe has
   * Spec: An attempt to change or delete a snall written by someone else is refused, and the snall is unchanged.
 
@@ -133,6 +139,8 @@ Ideas, not planned for a release.
 * Test: friendsJoin verifies
   * Feature: inviteGroup
   * Feature: topBranch
+* Test: renameChannel verifies Feature: renameChannel
+* Test: directMessage verifies Feature: directMessage
 * Test: strangerIsRefused verifies
   * Feature: clientKey
   * Quality: strangersKeptOut

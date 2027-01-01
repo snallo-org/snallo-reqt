@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 350" role="img" aria-labelledby="t d">
   <title id="t">Context diagram for snallo</title>
-  <desc id="d">The product snallo in the middle. The user roles Snallian, inviter and admin interact with it through the interfaces chat, invite and administer.</desc>
+  <desc id="d">The product snallo in the middle. The user roles Snallian, inviter and admin interact with it through the interfaces chat, invite and administer. The mail provider, which is another system, delivers the mails that snallo sends.</desc>
   <style>
     text { font-family: Helvetica, Arial, sans-serif; fill: #1a1a1a; text-anchor: middle; }
     .name { font-size: 16px; }
@@ -8,10 +8,11 @@
     .label { font-size: 14px; font-style: italic; fill: #444; }
     .man { fill: none; stroke: #1a1a1a; stroke-width: 2; stroke-linecap: round; }
     .box { fill: #fff; stroke: #1a1a1a; stroke-width: 6; }
+    .system { fill: #fff; stroke: #1a1a1a; stroke-width: 1.5; }
     .line { stroke: #666; stroke-width: 1.5; }
   </style>
   <rect width="700" height="350" fill="#fff"/>
-  <path class="line" d="M115 90 H260 M115 260 H260 M440 175 H585"/>
+  <path class="line" d="M115 90 H260 M115 260 H260 M440 175 H585 M440 279 H550"/>
   <rect class="box" x="260" y="55" width="180" height="240"/>
   <text class="product" x="350" y="183">snallo</text>
   <g class="man">
@@ -29,7 +30,10 @@
     <path d="M625 148 V185 M603 162 H647 M625 185 L607 215 M625 185 L643 215"/>
   </g>
   <text class="name" x="625" y="237">admin</text>
+  <rect class="system" x="550" y="256" width="140" height="46"/>
+  <text class="name" x="620" y="284">mail provider</text>
   <text class="label" x="187" y="82">chat</text>
   <text class="label" x="187" y="252">invite</text>
   <text class="label" x="512" y="167">administer</text>
+  <text class="label" x="495" y="271">send mail</text>
 </svg>
