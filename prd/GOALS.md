@@ -9,6 +9,7 @@ Users are also stakeholders. The roles are described in [DOMAIN](DOMAIN.md).
 * User: snallian has
   * Goal: stayInTouch
   * Goal: easyToJoin
+  * Goal: easyToUse
   * Goal: kindness
   * Goal: privacy
   * Goal: decideOverOwnWords
@@ -37,8 +38,11 @@ decide over ourselves and what is not in conflict with another goal.
   * Spec: Snallians can follow and take part in a conversation, also when they have been away.
 * Goal: easyToJoin has
   * Spec: An invited person can take part from a phone without installing anything.
+* Goal: easyToUse has
+  * Spec: Snallians can do what they want without having to learn how snallo is built.
 * Goal: kindness has
-  * Spec: Snallians are kind to each other, and unkindness has consequences.
+  * Spec: Snallians behave kindly to each other, and unkind behaviour has consequences.
+  * Comment: It is about what people do, and not about what they are. See Quality: behaviourNotPeople.
   * Why: People stay where they feel safe.
 * Goal: privacy has
   * Spec: Snalls are read only by those they are meant for.

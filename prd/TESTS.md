@@ -21,6 +21,9 @@ The rules of the server are tested without a network, in
   * Spec: An invitation link that has been used cannot be used by another client.
 * Test: narrowAndWide has
   * Spec: The web client can be used on a phone, a tablet and a desktop computer, without scrolling sideways.
+* Test: commonThingsNear has
+  * Spec: On a small phone, each of the common things can be reached from a channel with at most two taps, and without scrolling.
+  * Comment: Not built yet.
 * Test: chooseLanguage has
   * Spec: The web client starts in the language of the web browser. When the user has chosen another it is still used after the page has been loaded again, and what the user was writing is not lost.
 * Test: addOwnClient has
@@ -116,6 +119,7 @@ Ideas, not planned for a release.
 
 * Test: sendAndReceive verifies Feature: familyChannel
 * Test: narrowAndWide verifies Feature: webClient
+* Test: commonThingsNear verifies Quality: commonThingsNear
 * Test: chooseLanguage verifies Feature: chooseLanguage
 * Test: comeBackLater verifies Feature: savedHistory
 * Test: linkWorksOnce verifies Feature: inviteLink

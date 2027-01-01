@@ -79,6 +79,19 @@ Requirements and decisions at design level. First draft.
 
 ## Proposed
 
+* Screen: topRow has
+  * Spec: The row at the top is the same on narrow and wide screens: the button for the menu, the field Go to, and the gear, which is a short cut to Settings in the menu.
+  * Spec: There is a green dot at Go to for unread snalls, and another kind of dot at the menu for Feature: remindWayBack. There are no more dots than that.
+  * Spec: The state of the connection is only shown when something is wrong.
+* Screen: mainMenu has
+  * Spec: The menu has these parts, in this order:
+  * Spec: 1. This channel (Den här kanalen): members, invite someone, link for a group, change the name.
+  * Spec: 2. New channel (Ny kanal).
+  * Spec: 3. You (Du): name, userid and identifier, clients, mail address and recovery code, change user, log out.
+  * Spec: 4. Settings (Inställningar): language, and later notifications.
+  * Spec: 5. Help (Hjälp): /snallo/help, putting snallo on the home screen, and how to speak snallo.
+  * Spec: 6. About snallo (Om snallo): version, end-user agreement and security model.
+  * Comment: On a wide screen the members can still be shown beside the channel.
 * Design: tagsById has
   * Spec: A tag in a snall is saved with the identifier of the Snallian, and not with the name or the userid.
   * Why: The tag is then right also after someone has changed name or userid.
@@ -100,6 +113,10 @@ Requirements and decisions at design level. First draft.
   * Feature: safeConfiguration
 * Design: purgeByRewrite implements Feature: purgeDeleted
 * Design: tagsById implements Feature: tagSnallian
+* Screen: topRow implements
+  * Feature: goToField
+  * Feature: mainMenu
+* Screen: mainMenu implements Feature: mainMenu
 * Design: hashedInvites helps Quality: serverLeakGivesNoLogin
 * Design: keyInBrowser implements Feature: clientKey
 * Design: askBeforeJoining helps Goal: easyToJoin

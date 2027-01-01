@@ -71,6 +71,43 @@ A quality often concerns several features, so the qualities are gathered here an
   * Feature: purgeDeleted
   * Feature: leaveSnallo
 
+## Kindness
+
+* Quality: behaviourNotPeople has
+  * Spec: Flags, warnings and bans are about something that someone has written or done, and say what it was. snallo never calls a person kind or unkind, and has no score, label or list that sorts people.
+  * Why: Everyone can behave both kindly and unkindly, and can change. Someone who is called unkind has less reason to try.
+  * Comment: To be decided: how long a warning is remembered. See req-20270101-1534-kindnessOrPrivacy.md in req/open.
+
+* Quality: behaviourNotPeople helps
+  * Goal: kindness
+  * Goal: trustedByUsers
+* Quality: behaviourNotPeople relatesTo
+  * Feature: flagSnall
+  * Feature: warnSnallian
+  * Feature: banSnallian
+
+## Usability
+
+* Quality: commonThingsNear has
+  * Spec: What Snallians do often is reached with few taps from a channel, and without scrolling on a small phone.
+  * Why: Testers said that there were many buttons, and that they had to scroll on a phone to add a client or invite someone.
+  * Example: Change channel, see the members, invite someone, add a client.
+  * Target: tapsFromChannel has
+    * Max: 2
+    * Comment: Taps until the right page is open, on a screen of 360 x 640 pixels.
+* Quality: oneThingAtATime has
+  * Spec: Each page, menu or dialog is about one thing, and has at most one main button.
+
+* Quality: commonThingsNear helps Goal: easyToUse
+* Quality: oneThingAtATime helps
+  * Goal: easyToUse
+  * Goal: easyToJoin
+* Quality: commonThingsNear relatesTo
+  * Feature: mainMenu
+  * Feature: goToField
+  * Feature: channelOwner
+  * Feature: addClient
+
 ## Performance
 
 The numbers are proposals, to be adjusted when there is something to measure.

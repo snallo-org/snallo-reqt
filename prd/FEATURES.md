@@ -116,6 +116,16 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Spec: The path is also the address in the web browser. A leaf that the Snallian may not see gets the same answer as one that does not exist.
   * Spec: It says "Go to:" to the left of the path.
   * Why: The first tester did not see that the path is a button for changing channel.
+* Feature: goToField has
+  * Spec: The path at the top is a field, where a Snallian can write where to go. A list shows what matches, and what was written is completed from it.
+  * Spec: It matches any part of a path, and also the names and userids of Snallians one can snall directly.
+  * Spec: Before anything is written, the list has the channels with unread snalls first. On a phone the first tap shows the list, without the keyboard covering it.
+  * Spec: If nothing has that path, and the Snallian may create a channel there, the last choice is to create it.
+  * Why: It is quick also when there are many channels. It takes the place of the list in Feature: choosePlace.
+* Feature: mainMenu has
+  * Spec: Everything that can be done in snallo is found in one menu with submenus, and never more than two levels.
+  * Why: There will be more and more functions, and they need a place without making the rest crowded.
+  * Comment: What is hidden in a menu is used less. See Quality: commonThingsNear.
 * Feature: unreadSnalls has
   * Spec: When there are unread snalls in another channel than the one that is shown, there is a dot at the path at the top. The same dot and the number of unread snalls are shown at each channel when the Snallian chooses where to go, and the title of the web page has the number of all unread snalls.
   * Spec: A snall is read when it has been shown in a window that the Snallian is using, on any client. What is read on one client is read on all of them.
@@ -159,6 +169,10 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Goal: easyToJoin
   * Goal: kindness
 * Feature: choosePlace helps Goal: stayInTouch
+* Feature: goToField helps
+  * Goal: easyToUse
+  * Goal: stayInTouch
+* Feature: mainMenu helps Goal: easyToUse
 * Feature: unreadSnalls helps
   * Goal: stayInTouch
   * Goal: kindness
@@ -182,6 +196,8 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: meChannel requires Feature: channelTree
 * Feature: helpChannel requires Feature: channelTree
 * Feature: choosePlace requires Feature: channelTree
+* Feature: goToField requires Feature: choosePlace
+* Feature: mainMenu requires Feature: webClient
 * Feature: unreadSnalls requires Feature: choosePlace
 * Feature: markUnread requires Feature: unreadSnalls
 * Feature: notifyWhenClosed requires Feature: unreadSnalls
@@ -208,9 +224,9 @@ What the end-user agreement needs, together with features in other sections. The
   * Spec: Snallians can leave snallo and have their account deleted. What identifies them is purged after the same number of days as deleted snalls.
   * Comment: To be decided: if the snalls of someone who has left are deleted too, or stay without a name.
 * Feature: warnSnallian has
-  * Spec: A snallorator can give a warning to a Snallian who has been unkind. The Snallian is told why, and which snall it is about.
+  * Spec: A snallorator can give a Snallian a warning for unkind behaviour. The Snallian is told why, and which snall it is about.
 * Feature: banSnallian has
-  * Spec: A Snallian who goes on being unkind can be banned from a channel, or from all of snallo. The Snallian is told why, and can still get a copy of their data.
+  * Spec: A Snallian who goes on with unkind behaviour can be banned from a channel, or from all of snallo. The Snallian is told why, and can still get a copy of their data.
   * Comment: To be decided: who may ban from all of snallo, for how long, and what it means for the inviter.
 * Feature: askForReview has
   * Spec: A Snallian who has been warned or banned can ask for it to be looked at again, by someone other than the one who decided.
@@ -253,10 +269,33 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: avoidDoubleAccounts has
   * Spec: The page for someone who is new asks if the person already is on snallo, and then shows how to add a client instead. The link is not used up by that, and can be used afterwards to join the channel.
   * Why: Someone who uses snallo on a phone and opens a link for a group on a computer could otherwise become one more Snallian by mistake, which is confusing for everyone.
-  * Comment: It is about mistakes. Someone can have a good reason for wanting more than one.
+  * Comment: It is about mistakes. Someone who wants to be more than one Snallian does it with Feature: switchUser.
+* Feature: warnInsideApp has
+  * Spec: When snallo can tell that a link has opened inside another app, such as a chat, it says so clearly before the button for joining, and how to open the link in the usual web browser.
+  * Spec: Otherwise there is only a short line about it, at the bottom of the page.
+  * Why: Most people cannot answer a question about which web browser they are in, and it was the first thing they met.
+  * Comment: Not all such web browsers can be recognized. It has to be tried on real phones. Until it is built, everyone gets the longer text.
+* Feature: greetNewSnallian has
+  * Spec: Someone who has just joined sees a short greeting in the channel, about putting snallo on the home screen and using it in more clients. Nobody else sees it, and it can be closed.
+* Feature: homeScreenHelp has
+  * Spec: The help tells how to put snallo on the home screen of a phone, with advice for the web browser that is used. Where the web browser allows it, there is a button that does it.
+  * Comment: An iPhone never lets a page ask. An icon there may open without the key, and the advice then has to say how to get in.
+* Feature: switchUser has
+  * Spec: A person can be more than one Snallian, for example one for studies, one for work and one for gaming, and change between them in the same client. Each of them has its own userid, channels and memberships, like any other Snallian.
+  * Spec: It is done on purpose: a Snallian chooses to create one more user, and does not need an invitation from anyone else for that. There is a limit, to begin with 5 for each person.
+  * Spec: Other Snallians are not told that it is the same person. snallo knows it, and says so when the user is created.
+  * Spec: The consequences of unkind behaviour are for the person, so someone who is banned cannot go on as another user.
+  * Spec: The person can see if there is something unread for another of the users.
+  * Why: People do not want to mix their identities. Students have said that they do not want to use the one they have for gaming in their studies. It is also useful for testing.
+  * Comment: The client has one key for each user.
+  * Comment: To be balanced: privacy towards others, and that it must be possible to act on unkind behaviour. What a snallorator may know is a question in req-20270101-1534-kindnessOrPrivacy.md in req/open.
+* Feature: logOut has
+  * Spec: A Snallian can log out from a client. Its key is then removed, both from the client and from the server, and nothing that was written is left in the client.
+  * Spec: Someone who has no other client, mail address or recovery code is warned before logging out, since there is then no way back in on their own.
+  * Why: Someone may have used a computer that belongs to someone else.
 * Feature: pasteLink has
   * Spec: Someone who is not signed in can paste a link on the first page, also with other text around it. It then works as if it had been opened there.
-  * Spec: Someone who opens a link is told, before the button for joining, what to do if it opened inside another app, and can copy the link there without using it up.
+  * Spec: Someone who opens a link can copy it there without using it up, in case it opened inside another app. See Feature: warnInsideApp.
   * Why: The first tester tapped a link in a chat on an iPhone. It opened in the web browser of that app, and was used up there. A page on the home screen may have no address bar to paste a link in.
 * Feature: inviteGroup has
   * Spec: An owner can create one link that many can use to join a channel. The owner chooses how many can join with it, at most 100, and it works for 7 days.
@@ -281,7 +320,7 @@ What the end-user agreement needs, together with features in other sections. The
   * Comment: To be decided: how often it can be changed, and how others are told.
   * Comment: To be balanced: someone who has been unkind could use it to avoid being recognized.
 * Feature: showOwnId has
-  * Spec: Snallians can see their own identifier in the settings, and copy it. It is random, never changes, and cannot be edited.
+  * Spec: Snallians can see their own identifier, and copy it. It is random, never changes, and cannot be edited.
   * Why: It shows for certain which Snallian it is, for example when someone asks for help after having changed both name and userid.
 * Feature: inviteStatus has
   * Spec: An inviter can see which invitation links have been used and by whom, and can withdraw a link that has not been used.
@@ -314,7 +353,7 @@ What the end-user agreement needs, together with features in other sections. The
   * Comment: To be decided: if a code has to be replaced after a time, such as 100 days. It is then harder to use an old one that somebody has found, but one that is printed may have stopped working when it is needed.
   * Comment: To be balanced: whoever finds the code can get in as the Snallian, who has to be told that.
 * Feature: remindWayBack has
-  * Spec: A Snallian who has neither a mail address nor a recovery code sees a dot at the button for settings, and at the empty field for the mail address. It does not look like the dot for unread snalls.
+  * Spec: A Snallian who has neither a mail address nor a recovery code sees a dot at the button for the menu, and then at the empty field for the mail address. It does not look like the dot for unread snalls.
   * Spec: There it says that someone who loses all clients cannot get in again on their own, and that a mail address or a recovery code helps.
   * Spec: The dot goes away when the Snallian has one of them, or has answered that it is fine without.
   * Why: Joining should be easy, so this is not asked then. But it should not come as a surprise when a phone is lost.
@@ -335,6 +374,20 @@ What the end-user agreement needs, together with features in other sections. The
   * Goal: kindness
 * Feature: simpleJoin helps Goal: easyToJoin
 * Feature: avoidDoubleAccounts helps Goal: easyToJoin
+* Feature: warnInsideApp helps Goal: easyToJoin
+* Feature: greetNewSnallian helps
+  * Goal: easyToJoin
+  * Goal: easyToUse
+* Feature: homeScreenHelp helps
+  * Goal: easyToUse
+  * Goal: stayInTouch
+* Feature: switchUser helps
+  * Goal: useItYourWay
+  * Goal: privacy
+* Feature: switchUser hurts Goal: kindness
+* Feature: logOut helps
+  * Goal: privacy
+  * Goal: useItYourWay
 * Feature: pasteLink helps Goal: easyToJoin
 * Feature: inviteGroup helps Goal: easyToJoin
 * Feature: inviteGroup hurts Goal: kindness
@@ -378,6 +431,15 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: avoidDoubleAccounts requires
   * Feature: inviteLink
   * Feature: addClient
+* Feature: warnInsideApp requires Feature: pasteLink
+* Feature: greetNewSnallian requires
+  * Feature: inviteLink
+  * Feature: homeScreenHelp
+* Feature: homeScreenHelp requires Feature: webClient
+* Feature: switchUser requires
+  * Feature: clientKey
+  * Feature: userId
+* Feature: logOut requires Feature: clientKey
 * Feature: pasteLink requires Feature: inviteLink
 * Feature: userId requires Feature: inviteLink
 * Feature: clientKey requires Feature: inviteLink
