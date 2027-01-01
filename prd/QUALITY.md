@@ -44,12 +44,18 @@ A quality often concerns several features, so the qualities are gathered here an
   * Spec: snallo never shows advertisements.
 * Quality: dataOnlyForSnallo has
   * Spec: What snallo knows about Snallians is only used for running snallo and for keeping it kind, and not for advertisements or for making profiles of people.
-  * Spec: Neither the server nor the clients send anything about Snallians to anyone else, with one exception: the mail provider. When snallo sends a mail with a code or a link, the provider gets the mail address and the userid. It only happens to those who have chosen to write a mail address.
+  * Spec: Neither the server nor the clients send anything about Snallians to anyone else, with one exception: the mail provider, apart from the companies that store the data of snallo, see Quality: personalDataExplained. When snallo sends a mail with a code or a link, the provider gets the mail address and the userid. It only happens to those who have chosen to write a mail address.
 * Quality: accountNeededToRead has
   * Spec: Nothing that Snallians have written can be read without an account, also when it is in an Open channel or a blog.
   * Why: It is harder for AI bots to train on what people write. It cannot be promised that nobody copies it.
 * Quality: littleIsSaved has
   * Spec: snallo saves only what it needs to work. For each thing that is saved about a Snallian, it is written down why and for how long.
+* Quality: personalDataExplained has
+  * Spec: What snallo does with personal data is explained in a few short points that anyone can understand. Each point can be opened to show the details.
+  * Spec: It says who is responsible and how to reach them, what is saved and why, on what legal ground, for how long, who else handles it, what rights one has, and that one can complain to IMY.
+  * Spec: The companies that handle data for snallo are named as plain information, without advertising them, and it says that they can change.
+  * Spec: It can be read before joining, in all the languages of the web client.
+  * Why: GDPR says what people have to be told, and that it has to be easy to understand. A long text is not read.
 * Quality: backupsExpire has
   * Spec: What a Snallian has deleted is gone from all backups within 90 days after it was deleted.
   * Why: The end-user agreement promises it.
@@ -63,9 +69,15 @@ A quality often concerns several features, so the qualities are gathered here an
   * Goal: privacy
   * Goal: trustedByUsers
 * Quality: accountNeededToRead relatesTo Feature: channelKinds
-* Quality: littleIsSaved helps Goal: privacy
+* Quality: littleIsSaved helps
+  * Goal: privacy
+  * Goal: lawfulPersonalData
+* Quality: personalDataExplained helps
+  * Goal: lawfulPersonalData
+  * Goal: trustedByUsers
 * Quality: backupsExpire helps
   * Goal: privacy
+  * Goal: lawfulPersonalData
   * Goal: trustedByUsers
 * Quality: backupsExpire relatesTo
   * Feature: purgeDeleted

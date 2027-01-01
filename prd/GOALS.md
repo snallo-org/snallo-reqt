@@ -24,7 +24,12 @@ Users are also stakeholders. The roles are described in [DOMAIN](DOMAIN.md).
   * Goal: easyToMaintain
   * Goal: trustedByUsers
 
-To be described later: authorities that supervise data protection (GDPR), and the hosting provider.
+* Stakeholder: imy has
+  * Gist: The Swedish Authority for Privacy Protection (Integritetsskyddsmyndigheten, IMY). It supervises that the General Data Protection Regulation (GDPR) is followed in Sweden.
+  * Goal: lawfulPersonalData
+  * Comment: We assume that GDPR applies to snallo. Web page: https://www.imy.se/en/
+
+To be described later: the hosting provider.
 
 ## Conflicts between goals
 
@@ -50,6 +55,8 @@ decide over ourselves and what is not in conflict with another goal.
   * Spec: Snallians decide over what they have written.
 * Goal: useItYourWay has
   * Spec: Snallians can use snallo in the way that suits them.
+* Goal: lawfulPersonalData has
+  * Spec: Personal data is handled as GDPR says, and those it is about can easily understand how.
 * Goal: easyToMaintain has
   * Spec: A few people can understand, change and run the whole system.
 * Goal: trustedByUsers has

@@ -79,6 +79,7 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: editSnall helps Goal: decideOverOwnWords
 * Feature: deleteSnall helps Goal: decideOverOwnWords
 * Feature: purgeDeleted helps
+  * Goal: lawfulPersonalData
   * Goal: decideOverOwnWords
   * Goal: privacy
   * Goal: trustedByUsers
@@ -234,8 +235,14 @@ What the end-user agreement needs, together with features in other sections. The
 [snallo.org](https://snallo.org/#agreement), and [ROADMAP](ROADMAP.md) lists all features it depends on.
 
 * Feature: acceptAgreement has
-  * Spec: A person reads the end-user agreement and accepts it before joining, and confirms being at least 13 years old or having the consent of a parent. snallo saves which version was accepted and when.
+  * Spec: A person reads the end-user agreement and accepts it before joining. snallo saves which version was accepted and when.
   * Spec: Snallians are shown a new version before it applies, and can leave if they do not accept it.
+* Feature: confirmAge has
+  * Spec: Someone who joins has to tick a box that says: I am at least 13 years old. It is not ticked from the beginning. snallo saves only that it was ticked and when, and not the age.
+  * Why: In Sweden, children can consent to online services themselves from the age of 13. A simple statement can be enough when the risk is low, and checking identity documents would mean that more personal data is handled.
+  * Comment: If there is reason to doubt the answer, an admin has to look into it.
+  * Comment: To be decided: if someone younger can join with the consent of a parent, which then has to be checked in some way.
+  * Comment: A Swedish law with an age limit for some online platforms has been proposed, from 2028. See SOU 2026:35. To be followed.
 * Feature: announceToAll has
   * Spec: An admin can send an announcement to all Snallians, for example that the agreement will change or that something has happened to their data.
 * Feature: exportOwnData has
@@ -256,11 +263,16 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: acceptAgreement helps
   * Goal: kindness
   * Goal: trustedByUsers
-* Feature: announceToAll helps Goal: trustedByUsers
+* Feature: confirmAge helps Goal: lawfulPersonalData
+* Feature: announceToAll helps
+  * Goal: trustedByUsers
+  * Goal: lawfulPersonalData
 * Feature: exportOwnData helps
+  * Goal: lawfulPersonalData
   * Goal: trustedByUsers
   * Goal: decideOverOwnWords
 * Feature: leaveSnallo helps
+  * Goal: lawfulPersonalData
   * Goal: privacy
   * Goal: trustedByUsers
 * Feature: warnSnallian helps Goal: kindness
@@ -273,6 +285,7 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: banSnallian requires Feature: warnSnallian
 * Feature: askForReview requires Feature: warnSnallian
 * Feature: leaveSnallo requires Feature: configurePurge
+* Feature: confirmAge requires Feature: inviteLink
 * Feature: withdrawClient requires Feature: clientKey
 
 ## Snallians and access

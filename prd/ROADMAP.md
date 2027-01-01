@@ -30,6 +30,7 @@ Snalls are not end-to-end encrypted in alpha or beta: whoever runs the server ca
   * Feature: remindWayBack
   * Feature: adminLinkSeen
   * Feature: simpleJoin
+  * Feature: confirmAge
   * Feature: avoidDoubleAccounts
   * Feature: warnInsideApp
   * Feature: greetNewSnallian
@@ -72,7 +73,7 @@ depends on deleteSnall, purgeDeleted, configurePurge, privateChannels and namedR
 * Feature: askForReview
 * Feature: withdrawClient
 
-It also depends on these qualities, see [QUALITY.md](QUALITY.md): noAds, dataOnlyForSnallo, accountNeededToRead, littleIsSaved, backupsExpire and behaviourNotPeople.
+It also depends on these qualities, see [QUALITY.md](QUALITY.md): noAds, dataOnlyForSnallo, accountNeededToRead, littleIsSaved, backupsExpire, personalDataExplained and behaviourNotPeople.
 
 ## Not planned for a release yet
 
