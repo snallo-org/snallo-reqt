@@ -27,3 +27,9 @@ above the keyboard, and then both the text and Save are visible.
   changes its size (`resize`), and not when it is moved afterwards (`scroll`, and `offsetTop` of `visualViewport`).
 - Other boxes with a field have the same arrangement, such as the one for a mail address, and so may have the same problem.
 - Chrome without a window has no keyboard, so a test there can only imitate it. The correction has to be tried on an iPhone.
+
+## Decision
+
+Fixed in v0.2.3, 2027-01-01. Boxes now follow `offsetTop` of `visualViewport`. Tried by the founder on a real iPhone: the whole box is visible when a snall is
+edited, the field for writing in a channel is above the keyboard, and the page fills the screen when the keyboard is closed. In the settings the field for the mail
+address had to be scrolled to on a small phone. From v0.2.4 it is moved into view when the keyboard opens.
