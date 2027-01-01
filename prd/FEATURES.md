@@ -10,7 +10,9 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Spec: A Snallian who has been away sees the snalls that were written in the meantime.
   * Why: Phones disconnect when the screen is turned off.
 * Feature: scrollHistory has
-  * Spec: A Snallian can scroll back to older snalls, and jump to a chosen date.
+  * Spec: A Snallian can scroll back to older snalls.
+* Feature: jumpToDate has
+  * Spec: A Snallian can jump to the snalls from a chosen date.
 * Feature: editSnall has
   * Spec: Snallians can edit their own snalls, any number of times. Others see the latest version, and that the snall has been edited.
 * Feature: earlierVersions has
@@ -30,12 +32,14 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: flagSnall has
   * Spec: A Snallian can flag an unkind snall, and it is then shown to a snallorator.
   * Spec: The right to see flagged snalls does not give the right to see anything else in a channel.
+  * Comment: A flagged snall can be kept longer than other deleted snalls, see Feature: purgeDeleted. When this is built, the text that is shown before deleting and the end-user agreement have to say so.
 * Feature: endToEndEncryption has
   * Spec: The server cannot read the content of snalls.
 
 * Feature: familyChannel helps Goal: stayInTouch
 * Feature: savedHistory helps Goal: stayInTouch
 * Feature: scrollHistory helps Goal: stayInTouch
+* Feature: jumpToDate helps Goal: stayInTouch
 * Feature: copySnall helps Goal: stayInTouch
 * Feature: undoDelete helps Goal: kindness
 * Feature: earlierVersions helps Goal: kindness
@@ -49,6 +53,7 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: familyChannel requires Feature: clientKey
 * Feature: savedHistory requires Feature: familyChannel
 * Feature: scrollHistory requires Feature: savedHistory
+* Feature: jumpToDate requires Feature: scrollHistory
 * Feature: undoDelete requires Feature: deleteSnall
 * Feature: earlierVersions requires Feature: editSnall
 * Feature: purgeDeleted requires

@@ -14,6 +14,10 @@ A quality often concerns several features, so the qualities are gathered here an
 * Quality: copiedLoginIsUseless has
   * Spec: Someone who has copied an earlier sign-in cannot use it to sign in again.
 
+* Quality: limitsAgainstMisuse has
+  * Spec: There are limits for how much one Snallian, one network address or a stranger can use, so that nobody can fill the server, guess their way in, or use snallo to send many mails to someone else. Ordinary use never comes near them.
+  * Comment: The limits are listed under "Limits" in [PROTOCOL.md](https://github.com/snallo-org/snallo/blob/main/PROTOCOL.md#limits), such as 4000 characters in a snall, 100 channels for each owner and 30 failed attempts in a minute from one address.
+
 * Quality: strangersKeptOut relatesTo
   * Feature: clientKey
   * Feature: familyChannel
@@ -22,6 +26,14 @@ A quality often concerns several features, so the qualities are gathered here an
   * Feature: clientKey
   * Feature: inviteLink
 * Quality: copiedLoginIsUseless relatesTo Feature: clientKey
+* Quality: limitsAgainstMisuse relatesTo
+  * Feature: familyChannel
+  * Feature: channelOwner
+  * Feature: mailAddress
+  * Feature: wayBack
+* Quality: limitsAgainstMisuse helps
+  * Goal: kindness
+  * Goal: easyToMaintain
 * Quality: strangersKeptOut helps Goal: privacy
 * Quality: serverLeakGivesNoLogin helps Goal: privacy
 * Quality: copiedLoginIsUseless helps Goal: privacy
@@ -29,7 +41,8 @@ A quality often concerns several features, so the qualities are gathered here an
 ## Privacy
 
 * Quality: noAdsNoTracking has
-  * Spec: snallo shows no advertisements, and neither the server nor the clients send anything about Snallians to anyone else.
+  * Spec: snallo shows no advertisements, and neither the server nor the clients send anything about Snallians to anyone else, with one exception.
+  * Spec: The exception is the mail provider. When snallo sends a mail with a code or a link, the provider gets the mail address and the userid. It only happens to those who have chosen to write a mail address.
 * Quality: accountNeededToRead has
   * Spec: Nothing that Snallians have written can be read without an account, also when it is in an Open channel or a blog.
   * Why: It is harder for AI bots to train on what people write. It cannot be promised that nobody copies it.

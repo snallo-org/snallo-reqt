@@ -1,26 +1,15 @@
 # ROADMAP
 
-Features per future release. They are defined in [FEATURES.md](FEATURES.md).
+Features per future release. They are defined in [FEATURES.md](FEATURES.md). Finished releases are in [DONE.md](DONE.md).
 
 Snalls are not end-to-end encrypted in alpha or beta: whoever runs the server can read them. Testers must be told.
 
-* Release: alpha has
-  * Gist: A family can chat in one channel from their phones.
-  * Feature: familyChannel
-  * Feature: savedHistory
-  * Feature: inviteLink
-  * Feature: clientKey
-  * Feature: addClient
-  * Feature: webClient
-  * Feature: chooseLanguage
-  * Feature: configureServer
-  * Feature: safeConfiguration
-
 * Release: beta has
   * Gist: Several channels, with control over who can do what. Tentative.
-  * Comment: Built first: userId, channelTree, channelOwner, renameChannel, meChannel, helpChannel, choosePlace, unreadSnalls, inviteGroup, topBranch, mailAddress, wayBack, pasteLink, directMessage, editSnall, deleteSnall, copySnall and newVersion. After that channelKinds, and then roles.
+  * Comment: Built first: userId, channelTree, channelOwner, renameChannel, meChannel, helpChannel, choosePlace, unreadSnalls, inviteGroup, topBranch, mailAddress, wayBack, pasteLink, directMessage, editSnall, deleteSnall, copySnall, scrollHistory and newVersion. After that channelKinds, and then roles.
   * Feature: userId
   * Feature: scrollHistory
+  * Feature: jumpToDate
   * Feature: editSnall
   * Feature: deleteSnall
   * Feature: copySnall

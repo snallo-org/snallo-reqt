@@ -33,6 +33,10 @@ The rules of the server are tested without a network, in
   * Spec: A Snallian who has lost all clients gets a link by mail, and is the same Snallian as before. The link works once, for an hour, and not after the address has been removed. The other clients are told.
 * Test: pasteLink has
   * Spec: A link that was opened in one web browser is copied there without being used, and pasted in another, where the person joins. Text without a link is refused, with an explanation.
+* Test: tooManyConnections has
+  * Spec: One network address cannot use up the connections of the server, and others are not affected.
+* Test: tooManyAttempts has
+  * Spec: Someone who guesses has to wait after a number of failed attempts, and others are not affected.
 * Test: mailLimits has
   * Spec: Nobody can use snallo to send many mails to someone else, or find out if an address is known.
 * Test: chooseUserId has
@@ -121,7 +125,10 @@ Ideas, not planned for a release.
   * Feature: wayBack
   * Feature: addClient
 * Test: pasteLink verifies Feature: pasteLink
+* Test: tooManyConnections verifies Quality: limitsAgainstMisuse
+* Test: tooManyAttempts verifies Quality: limitsAgainstMisuse
 * Test: mailLimits verifies
+  * Quality: limitsAgainstMisuse
   * Feature: mailAddress
   * Feature: wayBack
 * Test: chooseUserId verifies Feature: userId
@@ -147,6 +154,7 @@ Ideas, not planned for a release.
 * Test: createAndRead verifies
   * Feature: familyChannel
   * Feature: savedHistory
+  * Feature: scrollHistory
 * Test: sendAgainOnce verifies Feature: familyChannel
 * Test: addOwnClient verifies Feature: addClient
 * Test: updateOwnSnall verifies
