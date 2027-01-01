@@ -7,10 +7,8 @@ Snalls are not end-to-end encrypted in any of these releases: whoever runs the s
 The order was decided by the founder on 2027-01-01. It may change.
 
 * Release: v030 has
-  * Gist: v0.3: what is deleted is purged, and it is easier to join.
-  * Comment: purgeDeleted has to be in use on 2027-01-30, together with backups that are kept for a shorter time (Quality: backupsExpire).
-  * Feature: purgeDeleted
-  * Feature: configurePurge
+  * Gist: v0.3: it is easier to join.
+  * Comment: purgeDeleted was planned for this release, but is in use since v0.2.5. Backups that are kept for a shorter time (Quality: backupsExpire) are not ready. What was deleted first, on 2026-12-31, has to be gone from them on 2027-03-31.
   * Feature: simpleJoin
   * Feature: confirmAge
   * Feature: avoidDoubleAccounts
@@ -54,7 +52,7 @@ The order was decided by the founder on 2027-01-01. It may change.
   * Feature: pathRoles
   * Feature: privateChannels
 
-* Release: v021 precedes Release: v030
+* Release: v025 precedes Release: v030
 * Release: v030 precedes Release: v040
 * Release: v040 precedes Release: v050
 * Release: v050 precedes Release: v060
