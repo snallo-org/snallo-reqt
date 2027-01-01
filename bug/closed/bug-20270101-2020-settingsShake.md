@@ -23,5 +23,5 @@ All of the settings fit on the screen. If the user tries to scroll anyway, the b
   and moves the page back by itself, so then both of them move it at the same time.
 - Correction, built for v0.2.5: the box only follows when the focus is in a field where the user writes. The test `settingsShake` imitates it in Chrome.
 - It has to be tried on an iPhone: drag in the settings, and also edit a snall, write in a channel and write a mail address, which should work as in v0.2.4.
-- Tried by the founder on an iPhone with v0.2.5, 2027-01-01: the box does not shake any more. Writing with the keyboard is not tried yet in that version.
+- Tried by the founder on an iPhone with v0.2.5, 2027-01-01: the box does not shake any more. Editing a snall and writing in a channel work as before. Writing a mail address is not tried, but it uses the same code.
 - What is behind the box could still be scrolled, see bug-20270101-2125-scrollBehindBox.md.

@@ -39,8 +39,8 @@ Features per finished release. They are defined in [FEATURES.md](FEATURES.md).
   * Gist: v0.2.1 to v0.2.4: corrections. In use since 2027-01-01.
   * Comment: The bugs emptyUserid, editAboveKeyboard and loadsManyTimes, the text at the top of the channel for notes (Feature: meChannel), and a link to https://snallo.org/#gdpr from the page for joining (Quality: personalDataExplained).
 * Release: v025 has
-  * Gist: v0.2.5: what is deleted is purged. In use since 2027-01-01.
-  * Comment: Also a correction for the bug settingsShake, which is not yet tried on an iPhone.
+  * Gist: v0.2.5 and v0.2.6: what is deleted is purged. In use since 2027-01-01.
+  * Comment: Also corrections for the bugs settingsShake and scrollBehindBox. The second one is not yet tried on an iPhone.
   * Feature: purgeDeleted
   * Feature: configurePurge
 

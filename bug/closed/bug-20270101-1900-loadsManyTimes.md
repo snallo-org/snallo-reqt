@@ -24,3 +24,4 @@ When the server gets a new version, the client starts to load the page again, an
 - Corrected in v0.2.4: it asks once. The test `newVersion` counts how many times.
 - It is the old client that loads the page. When v0.2.4 was deployed, v0.2.3 happened to load it only once. Whether the correction works on an iPhone is seen at
   the deploy after that.
+- Tried by the founder on an iPhone when v0.2.6 was deployed, 2027-01-01: the page was loaded again without any problem.
