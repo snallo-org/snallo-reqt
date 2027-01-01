@@ -245,10 +245,17 @@ What the end-user agreement needs, together with features in other sections. The
   * Comment: To be balanced: it is easier to invite many, but the inviter knows less about who joins. That is why there are limits for how many and for how long.
 * Feature: userId has
   * Spec: A person who joins snallo chooses a userid that nobody else has or has had, and a name that is shown. The userid is written with the letters a-z, digits and underscores. It cannot have hyphens, since two userids could then be mistaken for each other.
-  * Spec: snallo suggests a userid from the name, such as firstnamelastname. If it is taken, the next free number is added to it.
+  * Spec: snallo suggests a userid from the name, such as firstnamelastname. If it is taken, the next free number is added to it. The suggestion follows the name until the person changes the userid, and can be brought back with a button.
   * Spec: The person is told that all Snallians can see both, that the idea is to use real names but that an invented one is fine if there is a reason, and that the userid cannot be changed.
   * Spec: Some userids cannot be chosen, since they could be mistaken for snallo itself, such as admin and snallorator.
-  * Comment: Later the name can be changed.
+  * Comment: Later the name can be changed, and also the userid, see Feature: changeUserId.
+* Feature: changeUserId has
+  * Spec: Snallians can change their userid to another one that nobody else has or has had. The rules are the same as when joining.
+  * Spec: Channels, members, snalls and clients stay as they are. Paths with the earlier userid still lead to the same places.
+  * Spec: The earlier userid is never given to anyone else, but the Snallian can take it back.
+  * Why: It is not easy to choose the right one when joining, before having seen how it is used. People may also change their name.
+  * Comment: To be decided: how often it can be changed, and how others are told.
+  * Comment: To be balanced: someone who has been unkind could use it to avoid being recognized.
 * Feature: inviteStatus has
   * Spec: An inviter can see which invitation links have been used and by whom, and can withdraw a link that has not been used.
 * Feature: clientKey has
@@ -305,6 +312,8 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: userId helps
   * Goal: easyToJoin
   * Goal: kindness
+* Feature: changeUserId helps Goal: easyToJoin
+* Feature: changeUserId hurts Goal: kindness
 * Feature: inviteStatus helps Goal: kindness
 * Feature: clientKey helps Goal: privacy
 * Feature: addClient helps Goal: stayInTouch
@@ -344,6 +353,7 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: wayBack requires
   * Feature: mailAddress
   * Feature: addClient
+* Feature: changeUserId requires Feature: userId
 * Feature: inviteStatus requires Feature: inviteLink
 * Feature: todoList requires Feature: channelTree
 * Feature: blog requires

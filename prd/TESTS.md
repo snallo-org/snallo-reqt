@@ -40,7 +40,7 @@ The rules of the server are tested without a network, in
 * Test: mailLimits has
   * Spec: Nobody can use snallo to send many mails to someone else, or find out if an address is known.
 * Test: chooseUserId has
-  * Spec: A new person writes a name and gets a suggestion. When the userid is taken, the next free number is suggested. Two people never get the same one.
+  * Spec: A new person writes a name and gets a suggestion. When the userid is taken, the next free number is suggested. Two people never get the same one. The person can also empty the field and write another userid.
 * Test: noteToSelf has
   * Spec: A new Snallian writes a snall in /snallian/userid/me and it is still there after a restart. Nobody else can read it or be invited to it.
 * Test: inviteToChannel has
