@@ -26,6 +26,8 @@ Snalls are not end-to-end encrypted in alpha or beta: whoever runs the server ca
   * Feature: recoveryCode
   * Feature: remindWayBack
   * Feature: adminLinkSeen
+  * Feature: simpleJoin
+  * Feature: avoidDoubleAccounts
   * Feature: pasteLink
   * Feature: newVersion
   * Feature: channelTree

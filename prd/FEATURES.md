@@ -244,6 +244,16 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: inviteLink has
   * Spec: An owner can create an invitation link to a channel for a named person. The link works once, within 7 days. Someone who is new to snallo joins both snallo and the channel, and someone who already is a Snallian joins the channel.
   * Spec: The person who runs the server can create a link for someone who joins without being invited to a channel, such as the first Snallian.
+* Feature: simpleJoin has
+  * Spec: The page for someone who is new says in one sentence what snallo is, who the inviter is, and the name of the channel instead of its path.
+  * Spec: It asks for one thing at a time. First only the name, and the suggested userid is shown on a line of its own with a button for changing it.
+  * Spec: It says that the userid can be changed later, so that nobody has to worry about finding a perfect one.
+  * Why: Testers found it a bit difficult to join. They met a technical question, a path and a choice that could not be undone before they knew what snallo is.
+  * Comment: The text about changing later can only be there when Feature: changeUserId is built.
+* Feature: avoidDoubleAccounts has
+  * Spec: The page for someone who is new asks if the person already is on snallo, and then shows how to add a client instead. The link is not used up by that, and can be used afterwards to join the channel.
+  * Why: Someone who uses snallo on a phone and opens a link for a group on a computer could otherwise become one more Snallian by mistake, which is confusing for everyone.
+  * Comment: It is about mistakes. Someone can have a good reason for wanting more than one.
 * Feature: pasteLink has
   * Spec: Someone who is not signed in can paste a link on the first page, also with other text around it. It then works as if it had been opened there.
   * Spec: Someone who opens a link is told, before the button for joining, what to do if it opened inside another app, and can copy the link there without using it up.
@@ -259,7 +269,7 @@ What the end-user agreement needs, together with features in other sections. The
   * Spec: A person who joins snallo chooses a userid that nobody else has or has had, and a name that is shown. The userid is written with the letters a-z, digits and underscores. It cannot have hyphens, since two userids could then be mistaken for each other.
   * Spec: snallo suggests a userid from the name, such as firstnamelastname. If it is taken, the next free number is added to it. The suggestion follows the name until the person changes the userid, and can be brought back with a button.
   * Spec: snallo also suggests a short one, with the first letter of the first and the last name and two digits, such as br01. When there are no more of them, it has two letters of each name and three digits, such as bjre001.
-  * Spec: The person is told that all Snallians can see both, that the idea is to use real names but that an invented one is fine if there is a reason, and that the userid cannot be changed.
+  * Spec: The person is told that all Snallians can see both, that the idea is to use real names but that an invented one is fine if there is a reason, and if the userid can be changed later. It cannot until Feature: changeUserId is built.
   * Spec: Some userids cannot be chosen, since they could be mistaken for snallo itself, such as admin and snallorator.
   * Comment: Later the name can be changed, and also the userid, see Feature: changeUserId.
   * Comment: The founder has decided that there is no separate short name or nickname. A name and a userid are enough, and more would make it harder to join.
@@ -323,6 +333,8 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: inviteLink helps
   * Goal: easyToJoin
   * Goal: kindness
+* Feature: simpleJoin helps Goal: easyToJoin
+* Feature: avoidDoubleAccounts helps Goal: easyToJoin
 * Feature: pasteLink helps Goal: easyToJoin
 * Feature: inviteGroup helps Goal: easyToJoin
 * Feature: inviteGroup hurts Goal: kindness
@@ -359,6 +371,13 @@ What the end-user agreement needs, together with features in other sections. The
   * Goal: privacy
   * Goal: trustedByUsers
 * Feature: inviteGroup requires Feature: channelOwner
+* Feature: simpleJoin requires
+  * Feature: inviteLink
+  * Feature: userId
+  * Feature: changeUserId
+* Feature: avoidDoubleAccounts requires
+  * Feature: inviteLink
+  * Feature: addClient
 * Feature: pasteLink requires Feature: inviteLink
 * Feature: userId requires Feature: inviteLink
 * Feature: clientKey requires Feature: inviteLink
