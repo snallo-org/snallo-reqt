@@ -6,10 +6,6 @@ Snalls are not end-to-end encrypted in any of these releases: whoever runs the s
 
 The order was decided by the founder on 2027-01-01. It may change.
 
-* Release: v021 has
-  * Gist: v0.2.1: corrections.
-  * Comment: Built 2027-01-01, but not in use yet. The bug emptyUserid in bug/closed, the text at the top of the channel for notes (Feature: meChannel), and a link to https://snallo.org/#gdpr from the page for joining (Quality: personalDataExplained).
-
 * Release: v030 has
   * Gist: v0.3: what is deleted is purged, and it is easier to join.
   * Comment: purgeDeleted has to be in use on 2027-01-30, together with backups that are kept for a shorter time (Quality: backupsExpire).
@@ -57,7 +53,6 @@ The order was decided by the founder on 2027-01-01. It may change.
   * Feature: pathRoles
   * Feature: privateChannels
 
-* Release: v020 precedes Release: v021
 * Release: v021 precedes Release: v030
 * Release: v030 precedes Release: v040
 * Release: v040 precedes Release: v050
