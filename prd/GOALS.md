@@ -25,6 +25,12 @@ Users are also stakeholders. The roles are described in [DOMAIN](DOMAIN.md).
 
 To be described later: authorities that supervise data protection (GDPR), and the hosting provider.
 
+## Conflicts between goals
+
+Goals can be in conflict, and that is fine as long as we know about it. A feature that helps one goal and harms another has the relation
+`hurts` to the other one, and a comment that says what has to be balanced. Words such as always, never and must are only used for what we
+decide over ourselves and what is not in conflict with another goal.
+
 ## Goals
 
 * Goal: stayInTouch has

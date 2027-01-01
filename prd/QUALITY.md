@@ -40,9 +40,11 @@ A quality often concerns several features, so the qualities are gathered here an
 
 ## Privacy
 
-* Quality: noAdsNoTracking has
-  * Spec: snallo shows no advertisements, and neither the server nor the clients send anything about Snallians to anyone else, with one exception.
-  * Spec: The exception is the mail provider. When snallo sends a mail with a code or a link, the provider gets the mail address and the userid. It only happens to those who have chosen to write a mail address.
+* Quality: noAds has
+  * Spec: snallo never shows advertisements.
+* Quality: dataOnlyForSnallo has
+  * Spec: What snallo knows about Snallians is only used for running snallo and for keeping it kind, and not for advertisements or for making profiles of people.
+  * Spec: Neither the server nor the clients send anything about Snallians to anyone else, with one exception: the mail provider. When snallo sends a mail with a code or a link, the provider gets the mail address and the userid. It only happens to those who have chosen to write a mail address.
 * Quality: accountNeededToRead has
   * Spec: Nothing that Snallians have written can be read without an account, also when it is in an Open channel or a blog.
   * Why: It is harder for AI bots to train on what people write. It cannot be promised that nobody copies it.
@@ -53,7 +55,8 @@ A quality often concerns several features, so the qualities are gathered here an
   * Why: The end-user agreement promises it.
   * Comment: Since a deleted snall is kept for 30 days before it is purged, no copy of a backup may be older than 60 days. If the 30 days are changed, this has to change too.
 
-* Quality: noAdsNoTracking helps
+* Quality: noAds helps Goal: trustedByUsers
+* Quality: dataOnlyForSnallo helps
   * Goal: privacy
   * Goal: trustedByUsers
 * Quality: accountNeededToRead helps

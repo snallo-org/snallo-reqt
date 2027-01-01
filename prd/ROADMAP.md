@@ -20,6 +20,8 @@ Snalls are not end-to-end encrypted in alpha or beta: whoever runs the server ca
   * Feature: inviteStatus
   * Feature: mailAddress
   * Feature: wayBack
+  * Feature: recoveryCode
+  * Feature: remindWayBack
   * Feature: adminLinkSeen
   * Feature: pasteLink
   * Feature: newVersion
@@ -55,7 +57,7 @@ depends on deleteSnall, purgeDeleted, configurePurge, privateChannels and namedR
 * Feature: askForReview
 * Feature: withdrawClient
 
-It also depends on these qualities, see [QUALITY.md](QUALITY.md): noAdsNoTracking, accountNeededToRead, littleIsSaved and backupsExpire.
+It also depends on these qualities, see [QUALITY.md](QUALITY.md): noAds, dataOnlyForSnallo, accountNeededToRead, littleIsSaved and backupsExpire.
 
 ## Not planned for a release yet
 

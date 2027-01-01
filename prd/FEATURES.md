@@ -33,8 +33,10 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Spec: A Snallian can flag an unkind snall, and it is then shown to a snallorator.
   * Spec: The right to see flagged snalls does not give the right to see anything else in a channel.
   * Comment: A flagged snall can be kept longer than other deleted snalls, see Feature: purgeDeleted. When this is built, the text that is shown before deleting and the end-user agreement have to say so.
+  * Comment: To be balanced: a snallorator has to see enough to help, but as little as possible of what was meant for others. See req-20270101-1534-kindnessOrPrivacy.md in req/open.
 * Feature: endToEndEncryption has
   * Spec: The server cannot read the content of snalls.
+  * Comment: To be balanced: it becomes harder to help when someone is unkind, since only the members can show what was written. See req-20270101-1534-kindnessOrPrivacy.md in req/open.
 
 * Feature: familyChannel helps Goal: stayInTouch
 * Feature: savedHistory helps Goal: stayInTouch
@@ -56,9 +58,11 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Goal: privacy
   * Goal: trustedByUsers
 * Feature: flagSnall helps Goal: kindness
+* Feature: flagSnall hurts Goal: privacy
 * Feature: endToEndEncryption helps
   * Goal: privacy
   * Goal: trustedByUsers
+* Feature: endToEndEncryption hurts Goal: kindness
 * Feature: familyChannel requires Feature: clientKey
 * Feature: savedHistory requires Feature: familyChannel
 * Feature: scrollHistory requires Feature: savedHistory
@@ -238,6 +242,7 @@ What the end-user agreement needs, together with features in other sections. The
   * Spec: A member who opens the link again does not count as one more.
   * Why: To invite a group of friends with one mail.
   * Comment: Whoever gets hold of the link can join, so the owner is told not to put it on a web page.
+  * Comment: To be balanced: it is easier to invite many, but the inviter knows less about who joins. That is why there are limits for how many and for how long.
 * Feature: userId has
   * Spec: A person who joins snallo chooses a userid that nobody else has or has had, and a name that is shown. The userid is written with the letters a-z, digits and underscores. It cannot have hyphens, since two userids could then be mistaken for each other.
   * Spec: snallo suggests a userid from the name, such as firstnamelastname. If it is taken, the next free number is added to it.
@@ -260,10 +265,25 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: mailAddress has
   * Spec: A Snallian can tell snallo a mail address, and shows that it is the right one with a code that is sent there. It is not required, and can be removed at any time.
   * Spec: The address is only used for getting back in. Other Snallians cannot see it. The Snallian is told that whoever runs the server can see it, and that whoever can read the mail can get in.
+  * Spec: Nobody is asked for a mail address when joining. See Feature: remindWayBack.
+  * Comment: To be balanced: the address makes it possible to get back in, but it is also something more that snallo knows. That is why it is not required.
 * Feature: wayBack has
   * Spec: Someone who has lost all clients can write the address on the first page, and gets a link by mail that works once within an hour.
   * Spec: The answer is the same whether snallo knows the address or not, and only a few mails are sent to the same address in a day.
   * Why: Phones are lost, and web browsers can be emptied. The person who runs the server should not have to help every time.
+* Feature: recoveryCode has
+  * Spec: A Snallian can create a recovery code, to print or keep in a safe place. Someone who has lost all clients writes it on the first page of snallo and gets in again.
+  * Spec: There is one code at a time, so long that it cannot be guessed. It works once, and then the Snallian is offered a new one. When a new one is created, the one before stops working.
+  * Spec: The server saves only a hash of the code. All clients of the Snallian are told when a code is created or used.
+  * Spec: A Snallian can have a mail address, a recovery code, both or none of them.
+  * Why: It works without giving snallo a mail address, and without a mail provider.
+  * Comment: To be decided: if a code has to be replaced after a time, such as 100 days. It is then harder to use an old one that somebody has found, but one that is printed may have stopped working when it is needed.
+  * Comment: To be balanced: whoever finds the code can get in as the Snallian, who has to be told that.
+* Feature: remindWayBack has
+  * Spec: A Snallian who has neither a mail address nor a recovery code sees a dot at the button for settings, and at the empty field for the mail address. It does not look like the dot for unread snalls.
+  * Spec: There it says that someone who loses all clients cannot get in again on their own, and that a mail address or a recovery code helps.
+  * Spec: The dot goes away when the Snallian has one of them, or has answered that it is fine without.
+  * Why: Joining should be easy, so this is not asked then. But it should not come as a surprise when a phone is lost.
 * Feature: todoList has
   * Spec: A place in the tree can be a shared to-do list, where Snallians add items and mark them as done.
   * Comment: An idea.
@@ -295,6 +315,13 @@ What the end-user agreement needs, together with features in other sections. The
   * Goal: easyToMaintain
 * Feature: todoList helps Goal: stayInTouch
 * Feature: blog helps Goal: stayInTouch
+* Feature: recoveryCode helps
+  * Goal: stayInTouch
+  * Goal: easyToMaintain
+* Feature: recoveryCode hurts Goal: privacy
+* Feature: remindWayBack helps
+  * Goal: stayInTouch
+  * Goal: easyToJoin
 * Feature: adminLinkSeen helps
   * Goal: privacy
   * Goal: trustedByUsers
@@ -309,6 +336,10 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: userId requires Feature: inviteLink
 * Feature: clientKey requires Feature: inviteLink
 * Feature: addClient requires Feature: clientKey
+* Feature: recoveryCode requires Feature: addClient
+* Feature: remindWayBack requires
+  * Feature: mailAddress
+  * Feature: recoveryCode
 * Feature: adminLinkSeen requires Feature: addClient
 * Feature: wayBack requires
   * Feature: mailAddress
