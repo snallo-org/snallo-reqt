@@ -36,7 +36,7 @@ Features per finished release. They are defined in [FEATURES.md](FEATURES.md).
   * Feature: scrollHistory
   * Feature: newVersion
 * Release: v021 has
-  * Gist: v0.2.1: corrections. In use since 2027-01-01.
+  * Gist: v0.2.1 and v0.2.2: corrections. In use since 2027-01-01.
   * Comment: The bug emptyUserid in bug/closed, the text at the top of the channel for notes (Feature: meChannel), and a link to https://snallo.org/#gdpr from the page for joining (Quality: personalDataExplained).
 
 * Release: alpha precedes Release: v020
