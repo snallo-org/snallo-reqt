@@ -24,3 +24,8 @@ suggestion without ever emptying the field. A tester said that it was difficult 
   the name, so there is no difference between a field that has been emptied and one that has not been touched.
 - A test in a web browser should empty the field, write another userid and join with it.
 - It matters more since a userid cannot be changed afterwards. See `Feature: changeUserId`.
+
+## Decision
+
+Fixed in v0.2.1, 2027-01-01. A test in Chrome first failed in the way described above, and now passes. The field stays empty when the name is
+changed, and "Use the suggestion" is shown when the userid is another one than what the name gives.

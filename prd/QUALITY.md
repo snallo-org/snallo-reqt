@@ -56,7 +56,7 @@ A quality often concerns several features, so the qualities are gathered here an
   * Spec: The companies that handle data for snallo are named as plain information, without advertising them, and it says that they can change.
   * Spec: It can be read before joining, in all the languages of the web client.
   * Example: https://snallo.org/#gdpr
-  * Comment: It has to be changed when something new is saved, or when another company handles the data. The web client does not have a link to it yet.
+  * Comment: It has to be changed when something new is saved, or when another company handles the data. From v0.2.1 the page for joining has a link to it.
   * Why: GDPR says what people have to be told, and that it has to be easy to understand. A long text is not read.
 * Quality: backupsExpire has
   * Spec: What a Snallian has deleted is gone from all backups within 90 days after it was deleted.

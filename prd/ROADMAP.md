@@ -8,7 +8,7 @@ The order was decided by the founder on 2027-01-01. It may change.
 
 * Release: v021 has
   * Gist: v0.2.1: corrections.
-  * Comment: The bug emptyUserid in bug/open, the text at the top of the channel for notes (Feature: meChannel), and a link to https://snallo.org/#gdpr from the page for joining (Quality: personalDataExplained).
+  * Comment: Built 2027-01-01, but not in use yet. The bug emptyUserid in bug/closed, the text at the top of the channel for notes (Feature: meChannel), and a link to https://snallo.org/#gdpr from the page for joining (Quality: personalDataExplained).
 
 * Release: v030 has
   * Gist: v0.3: what is deleted is purged, and it is easier to join.

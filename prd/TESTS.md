@@ -45,7 +45,9 @@ The rules of the server are tested without a network, in
 * Test: chooseUserId has
   * Spec: A new person writes a name and gets a suggestion. When the userid is taken, the next free number is suggested. Two people never get the same one. The person can also empty the field and write another userid.
 * Test: noteToSelf has
-  * Spec: A new Snallian writes a snall in /snallian/userid/me and it is still there after a restart. Nobody else can read it or be invited to it.
+  * Spec: A new Snallian writes a snall in /snallian/userid/me and it is still there after a restart. Nobody else can read it or be invited to it. What the channel is for is written at the top, also when there are snalls in it.
+* Test: personalDataExplained has
+  * Spec: The page for joining has a link to what snallo does with personal data, in the language that is shown. It opens in a new tab, so that what has been written is not lost.
 * Test: inviteToChannel has
   * Spec: An owner creates a channel and invites a new person and someone who already is a Snallian. Both can read and write in it, and see each other.
 * Test: othersCannotSee has
@@ -137,6 +139,7 @@ Ideas, not planned for a release.
   * Feature: wayBack
 * Test: chooseUserId verifies Feature: userId
 * Test: noteToSelf verifies Feature: meChannel
+* Test: personalDataExplained verifies Quality: personalDataExplained
 * Test: inviteToChannel verifies
   * Feature: channelOwner
   * Feature: inviteLink
