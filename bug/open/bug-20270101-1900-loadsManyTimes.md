@@ -22,5 +22,5 @@ When the server gets a new version, the client starts to load the page again, an
   come, it was asked for again. In a test with Chrome and a slow network it was asked for 4 times. Chrome managed anyway, but Safari
   probably starts from the beginning each time.
 - Corrected in v0.2.4: it asks once. The test `newVersion` counts how many times.
-- It is the old client that loads the page, so it can happen once more when v0.2.4 is deployed. Whether the correction works on an iPhone is seen at
+- It is the old client that loads the page. When v0.2.4 was deployed, v0.2.3 happened to load it only once. Whether the correction works on an iPhone is seen at
   the deploy after that.

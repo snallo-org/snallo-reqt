@@ -27,3 +27,8 @@ Change `Feature: mailAddress`:
 - It should be possible to see that no code has been sent yet, if the limit for mails in a day was reached.
 - Related: `Feature: recoveryCode`, which also removes the single point of failure, and without giving snallo an address. `Feature: remindWayBack`.
 - On a small phone the field for the address is below the choice of language, and has to be scrolled to. `Feature: mainMenu` gives it a place of its own.
+
+## Decision
+
+Accepted by the founder on 2027-01-01, as `Feature: severalMailAddresses` in v0.4, after the purging in v0.3: at most 3 addresses, and one that is not confirmed is
+removed after 30 days.

@@ -375,6 +375,12 @@ What the end-user agreement needs, together with features in other sections. The
   * Spec: The address is only used for getting back in. Other Snallians cannot see it. The Snallian is told that whoever runs the server can see it, and that whoever can read the mail can get in.
   * Spec: Nobody is asked for a mail address when joining. See Feature: remindWayBack.
   * Comment: To be balanced: the address makes it possible to get back in, but it is also something more that snallo knows. That is why it is not required.
+* Feature: severalMailAddresses has
+  * Spec: A Snallian can have up to 3 mail addresses. A link for getting back in can be sent to any of the confirmed ones.
+  * Spec: An address is saved as soon as the Snallian has added it, and is marked as not confirmed until the code has been written. It is still there when the settings have been closed, and a new code can be asked for.
+  * Spec: An address that is not confirmed is never used for getting back in, and only codes are sent to it. It is removed after 30 days.
+  * Spec: All clients of the Snallian are told when an address is added, confirmed or removed.
+  * Why: With only one address, someone who loses both the clients and the mail account cannot get back in. An address that is not confirmed may have a typing error and belong to someone else, so it is not kept for long.
 * Feature: wayBack has
   * Spec: Someone who has lost all clients can write the address on the first page, and gets a link by mail that works once within an hour.
   * Spec: The answer is the same whether snallo knows the address or not, and only a few mails are sent to the same address in a day.
@@ -437,6 +443,8 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: addClient helps Goal: stayInTouch
 * Feature: mailAddress helps Goal: stayInTouch
 * Feature: mailAddress hurts Goal: privacy
+* Feature: severalMailAddresses helps Goal: stayInTouch
+* Feature: severalMailAddresses hurts Goal: privacy
 * Feature: wayBack helps
   * Goal: stayInTouch
   * Goal: easyToMaintain
@@ -480,6 +488,9 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: clientKey requires Feature: inviteLink
 * Feature: addClient requires Feature: clientKey
 * Feature: recoveryCode requires Feature: addClient
+* Feature: severalMailAddresses requires
+  * Feature: mailAddress
+  * Feature: wayBack
 * Feature: remindWayBack requires
   * Feature: mailAddress
   * Feature: recoveryCode
