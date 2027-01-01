@@ -20,6 +20,7 @@ Snalls are not end-to-end encrypted in alpha or beta: whoever runs the server ca
   * Feature: inviteStatus
   * Feature: mailAddress
   * Feature: wayBack
+  * Feature: adminLinkSeen
   * Feature: pasteLink
   * Feature: newVersion
   * Feature: channelTree

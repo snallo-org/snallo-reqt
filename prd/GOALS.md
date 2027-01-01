@@ -11,6 +11,8 @@ Users are also stakeholders. The roles are described in [DOMAIN](DOMAIN.md).
   * Goal: easyToJoin
   * Goal: kindness
   * Goal: privacy
+  * Goal: decideOverOwnWords
+  * Goal: useItYourWay
 * User: admin has
   * Goal: easyToMaintain
 
@@ -34,6 +36,10 @@ To be described later: authorities that supervise data protection (GDPR), and th
   * Why: People stay where they feel safe.
 * Goal: privacy has
   * Spec: Snalls are read only by those they are meant for.
+* Goal: decideOverOwnWords has
+  * Spec: Snallians decide over what they have written.
+* Goal: useItYourWay has
+  * Spec: Snallians can use snallo in the way that suits them.
 * Goal: easyToMaintain has
   * Spec: A few people can understand, change and run the whole system.
 * Goal: trustedByUsers has

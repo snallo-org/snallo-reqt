@@ -40,10 +40,19 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: savedHistory helps Goal: stayInTouch
 * Feature: scrollHistory helps Goal: stayInTouch
 * Feature: jumpToDate helps Goal: stayInTouch
-* Feature: copySnall helps Goal: stayInTouch
-* Feature: undoDelete helps Goal: kindness
-* Feature: earlierVersions helps Goal: kindness
+* Feature: copySnall helps
+  * Goal: stayInTouch
+  * Goal: decideOverOwnWords
+* Feature: undoDelete helps
+  * Goal: kindness
+  * Goal: decideOverOwnWords
+* Feature: earlierVersions helps
+  * Goal: kindness
+  * Goal: decideOverOwnWords
+* Feature: editSnall helps Goal: decideOverOwnWords
+* Feature: deleteSnall helps Goal: decideOverOwnWords
 * Feature: purgeDeleted helps
+  * Goal: decideOverOwnWords
   * Goal: privacy
   * Goal: trustedByUsers
 * Feature: flagSnall helps Goal: kindness
@@ -196,7 +205,9 @@ What the end-user agreement needs, together with features in other sections. The
   * Goal: kindness
   * Goal: trustedByUsers
 * Feature: announceToAll helps Goal: trustedByUsers
-* Feature: exportOwnData helps Goal: trustedByUsers
+* Feature: exportOwnData helps
+  * Goal: trustedByUsers
+  * Goal: decideOverOwnWords
 * Feature: leaveSnallo helps
   * Goal: privacy
   * Goal: trustedByUsers
@@ -241,6 +252,11 @@ What the end-user agreement needs, together with features in other sections. The
   * Spec: A Snallian can create an invitation link for one more client of their own. The person who runs the server can do it for someone who has lost the only client.
   * Spec: All clients of a Snallian are told when one more has been added, also those that were closed then. The Snallian can see how many there are, and when the latest was added.
   * Comment: There is no button for helping someone else, since the link gives access to the private channels of someone else. See Feature: privateChannels.
+* Feature: adminLinkSeen has
+  * Spec: When the person who runs the server creates a link for one more client of a Snallian, all clients of that Snallian are told right away that snallo has done it, also those that are closed then.
+  * Spec: Such a link works once, within an hour. It is saved that it was created by the person who runs the server, and when.
+  * Why: Whoever has the link gets in as the Snallian. It should not be possible to do that by mistake, or without the Snallian knowing.
+  * Comment: Not built yet. Today the link works for 7 days, and the Snallian is told only when it has been used.
 * Feature: mailAddress has
   * Spec: A Snallian can tell snallo a mail address, and shows that it is the right one with a code that is sent there. It is not required, and can be removed at any time.
   * Spec: The address is only used for getting back in. Other Snallians cannot see it. The Snallian is told that whoever runs the server can see it, and that whoever can read the mail can get in.
@@ -258,6 +274,7 @@ What the end-user agreement needs, together with features in other sections. The
   * Spec: A Snallian has a role at a path. The role also applies further down, unless another role is given there.
 * Feature: privateChannels has
   * Spec: The person who runs snallo has no role that gives access to the private channels of others.
+  * Comment: Until there is end-to-end encryption, whoever runs the server can still get in by technical means: by reading the files, or with a link for one more client. See Feature: adminLinkSeen.
 
 * Feature: inviteLink helps
   * Goal: easyToJoin
@@ -278,6 +295,12 @@ What the end-user agreement needs, together with features in other sections. The
   * Goal: easyToMaintain
 * Feature: todoList helps Goal: stayInTouch
 * Feature: blog helps Goal: stayInTouch
+* Feature: adminLinkSeen helps
+  * Goal: privacy
+  * Goal: trustedByUsers
+* Feature: pathRoles helps
+  * Goal: kindness
+  * Goal: privacy
 * Feature: privateChannels helps
   * Goal: privacy
   * Goal: trustedByUsers
@@ -286,6 +309,7 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: userId requires Feature: inviteLink
 * Feature: clientKey requires Feature: inviteLink
 * Feature: addClient requires Feature: clientKey
+* Feature: adminLinkSeen requires Feature: addClient
 * Feature: wayBack requires
   * Feature: mailAddress
   * Feature: addClient
@@ -312,8 +336,13 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: terminalClient has
   * Spec: snallo can be used in a terminal.
 
-* Feature: webClient helps Goal: easyToJoin
-* Feature: chooseLanguage helps Goal: easyToJoin
+* Feature: webClient helps
+  * Goal: easyToJoin
+  * Goal: useItYourWay
+* Feature: chooseLanguage helps
+  * Goal: easyToJoin
+  * Goal: useItYourWay
+* Feature: terminalClient helps Goal: useItYourWay
 * Feature: chooseLanguage requires Feature: webClient
 * Feature: newVersion helps Goal: easyToMaintain
 * Feature: newVersion requires Feature: webClient
