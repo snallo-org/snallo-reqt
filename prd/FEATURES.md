@@ -48,6 +48,8 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: flagSnall has
   * Spec: A Snallian can flag an unkind snall, and it is then shown to a snallorator.
   * Spec: The right to see flagged snalls does not give the right to see anything else in a channel.
+  * Spec: Someone who has a flagged snall cannot change their userid or name until the matter is closed, but for at most 14 days if no snallorator has looked at it. They are told why, but not who flagged it.
+  * Why: The others in the channel should recognize the person while the matter is open. The limit is there so that nobody can lock the userid of someone else by flagging again and again.
   * Comment: A flagged snall can be kept longer than other deleted snalls, see Feature: purgeDeleted. When this is built, the text that is shown before deleting and the end-user agreement have to say so.
   * Comment: To be balanced: a snallorator has to see enough to help, but as little as possible of what was meant for others. See req-20270101-1534-kindnessOrPrivacy.md in req/open.
 * Feature: endToEndEncryption has
@@ -354,6 +356,7 @@ What the end-user agreement needs, together with features in other sections. The
   * Spec: There has to be some time between two changes, see Feature: configureUserIdChange. The first one can be made right after joining.
   * Spec: It is written in the channels where the Snallian is a member who changed userid, and from what to what.
   * Comment: To be balanced: someone who has been unkind could use it to avoid being recognized.
+  * Comment: The founder has decided that someone who has a flagged snall has to wait, see Feature: flagSnall. It is built together with flagging. Until then, the change is written in the channels, and there has to be some time between two changes.
 * Feature: showOwnId has
   * Spec: Snallians can see their own identifier, and copy it. It is random, never changes, and cannot be edited.
   * Why: It shows for certain which Snallian it is, for example when someone asks for help after having changed both name and userid.
