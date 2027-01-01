@@ -241,7 +241,8 @@ What the end-user agreement needs, together with features in other sections. The
   * Spec: Someone who joins has to tick a box that says: I am at least 13 years old. It is not ticked from the beginning. snallo saves only that it was ticked and when, and not the age.
   * Why: In Sweden, children can consent to online services themselves from the age of 13. A simple statement can be enough when the risk is low, and checking identity documents would mean that more personal data is handled.
   * Comment: If there is reason to doubt the answer, an admin has to look into it.
-  * Comment: To be decided: if someone younger can join with the consent of a parent, which then has to be checked in some way.
+  * Spec: Those who joined before this was built are asked once.
+  * Comment: The founder has decided that nobody younger can join for now, since the consent of a parent would have to be checked in some way.
   * Comment: A Swedish law with an age limit for some online platforms has been proposed, from 2028. See SOU 2026:35. To be followed.
 * Feature: announceToAll has
   * Spec: An admin can send an announcement to all Snallians, for example that the agreement will change or that something has happened to their data.
