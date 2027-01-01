@@ -79,6 +79,10 @@ Requirements and decisions at design level. First draft.
 
 ## Proposed
 
+* Design: tagsById has
+  * Spec: A tag in a snall is saved with the identifier of the Snallian, and not with the name or the userid.
+  * Why: The tag is then right also after someone has changed name or userid.
+  * Comment: It needs a new kind of content in a snall, and a new version of the protocol.
 * Design: emojiNames has
   * Spec: snallo has its own approved emojis, written as names between colons. A name that is not approved is shown as ordinary text.
   * Comment: How this and other questions about characters are handled is to be investigated, see req/open.
@@ -95,6 +99,7 @@ Requirements and decisions at design level. First draft.
   * Feature: configurePurge
   * Feature: safeConfiguration
 * Design: purgeByRewrite implements Feature: purgeDeleted
+* Design: tagsById implements Feature: tagSnallian
 * Design: hashedInvites helps Quality: serverLeakGivesNoLogin
 * Design: keyInBrowser implements Feature: clientKey
 * Design: askBeforeJoining helps Goal: easyToJoin

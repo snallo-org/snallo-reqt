@@ -22,6 +22,12 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Spec: Snallians can delete their own snalls. Others then see only that a snall has been deleted.
 * Feature: copySnall has
   * Spec: Snallians can copy the text of their own snalls.
+* Feature: tagSnallian has
+  * Spec: A Snallian can tag a member of the channel in a snall, by writing @ and the beginning of a first name, a last name or a userid, and choosing from a list. In a channel for everyone, the list has those who have written there.
+  * Spec: However it was written, the tag is shown with both the name and the userid, such as @Alma Ek (almaek). If one of them is changed later, the tag shows the new one.
+  * Spec: Someone who is not in the list cannot be tagged. What was written is then ordinary text, and the person is not told.
+  * Why: Testers wrote @ and a name without being asked to, but it was often not the userid, or someone who was not on snallo. Names are not unique, so the userid shows who it is.
+  * Comment: To be decided: how someone who has been tagged notices it. See Feature: unreadSnalls and Feature: notifyWhenClosed.
 * Feature: undoDelete has
   * Spec: Snallians can restore a snall they have deleted, until it is purged.
 * Feature: purgeDeleted has
@@ -45,6 +51,9 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: copySnall helps
   * Goal: stayInTouch
   * Goal: decideOverOwnWords
+* Feature: tagSnallian helps
+  * Goal: stayInTouch
+  * Goal: kindness
 * Feature: undoDelete helps
   * Goal: kindness
   * Goal: decideOverOwnWords
@@ -67,6 +76,9 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: savedHistory requires Feature: familyChannel
 * Feature: scrollHistory requires Feature: savedHistory
 * Feature: jumpToDate requires Feature: scrollHistory
+* Feature: tagSnallian requires
+  * Feature: familyChannel
+  * Feature: userId
 * Feature: undoDelete requires Feature: deleteSnall
 * Feature: earlierVersions requires Feature: editSnall
 * Feature: purgeDeleted requires
@@ -246,9 +258,11 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: userId has
   * Spec: A person who joins snallo chooses a userid that nobody else has or has had, and a name that is shown. The userid is written with the letters a-z, digits and underscores. It cannot have hyphens, since two userids could then be mistaken for each other.
   * Spec: snallo suggests a userid from the name, such as firstnamelastname. If it is taken, the next free number is added to it. The suggestion follows the name until the person changes the userid, and can be brought back with a button.
+  * Spec: snallo also suggests a short one, with the first letter of the first and the last name and two digits, such as br01. When there are no more of them, it has two letters of each name and three digits, such as bjre001.
   * Spec: The person is told that all Snallians can see both, that the idea is to use real names but that an invented one is fine if there is a reason, and that the userid cannot be changed.
   * Spec: Some userids cannot be chosen, since they could be mistaken for snallo itself, such as admin and snallorator.
   * Comment: Later the name can be changed, and also the userid, see Feature: changeUserId.
+  * Comment: The founder has decided that there is no separate short name or nickname. A name and a userid are enough, and more would make it harder to join.
 * Feature: changeUserId has
   * Spec: Snallians can change their userid to another one that nobody else has or has had. The rules are the same as when joining.
   * Spec: Channels, members, snalls and clients stay as they are. Paths with the earlier userid still lead to the same places.
@@ -256,6 +270,9 @@ What the end-user agreement needs, together with features in other sections. The
   * Why: It is not easy to choose the right one when joining, before having seen how it is used. People may also change their name.
   * Comment: To be decided: how often it can be changed, and how others are told.
   * Comment: To be balanced: someone who has been unkind could use it to avoid being recognized.
+* Feature: showOwnId has
+  * Spec: Snallians can see their own identifier in the settings, and copy it. It is random, never changes, and cannot be edited.
+  * Why: It shows for certain which Snallian it is, for example when someone asks for help after having changed both name and userid.
 * Feature: inviteStatus has
   * Spec: An inviter can see which invitation links have been used and by whom, and can withdraw a link that has not been used.
 * Feature: clientKey has
@@ -314,6 +331,7 @@ What the end-user agreement needs, together with features in other sections. The
   * Goal: kindness
 * Feature: changeUserId helps Goal: easyToJoin
 * Feature: changeUserId hurts Goal: kindness
+* Feature: showOwnId helps Goal: easyToMaintain
 * Feature: inviteStatus helps Goal: kindness
 * Feature: clientKey helps Goal: privacy
 * Feature: addClient helps Goal: stayInTouch
@@ -354,6 +372,7 @@ What the end-user agreement needs, together with features in other sections. The
   * Feature: mailAddress
   * Feature: addClient
 * Feature: changeUserId requires Feature: userId
+* Feature: showOwnId requires Feature: userId
 * Feature: inviteStatus requires Feature: inviteLink
 * Feature: todoList requires Feature: channelTree
 * Feature: blog requires
