@@ -79,7 +79,7 @@ Snallian has written there, and those with a question about direct messages that
 
 ## Discussion
 
-- Not decided: if there also has to be some time between two changes of the name.
+- Is some time needed between two changes of the name too? Decided by the founder on 2027-01-01: yes, 7 days as for the userid and with the same setting, but counted separately.
 
 ## Decision
 

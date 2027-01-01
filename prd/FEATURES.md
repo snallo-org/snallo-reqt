@@ -364,7 +364,8 @@ What the end-user agreement needs, together with features in other sections. The
   * Spec: Snallians can change the name that others see, in the same place as the userid. The rules are the same as when joining.
   * Spec: It is written in the channels in the same way as a new userid.
   * Why: Someone who changes one of them often wants to change both.
-  * Comment: To be decided: if there also has to be some time between two changes of the name.
+  * Spec: There has to be as long between two changes of the name as between two changes of the userid, see Feature: configureUserIdChange. They are counted separately, and the first one can be made at once.
+  * Why: Otherwise someone could fill the channels with lines about new names.
 * Feature: showOwnId has
   * Spec: Snallians can see their own identifier, and copy it. It is random, never changes, and cannot be edited.
   * Why: It shows for certain which Snallian it is, for example when someone asks for help after having changed both name and userid.
@@ -558,7 +559,7 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: configurePurge has
   * Spec: An admin can set the number of days that deleted snalls and earlier versions are kept. It is 30 if nothing else is set.
 * Feature: configureUserIdChange has
-  * Spec: An admin can set how many days there have to be between two changes of a userid. It is 7 if nothing else is set.
+  * Spec: An admin can set how many days there have to be between two changes of a userid. It is 7 if nothing else is set. The same number is used for changes of a name.
   * Why: Each earlier userid is taken for ever, and it is confusing if people change often.
 * Feature: safeConfiguration has
   * Spec: Everything has a default value that suits a developer. If a setting is unknown or has a value that is not allowed, the server does not start, and says which setting is wrong.
