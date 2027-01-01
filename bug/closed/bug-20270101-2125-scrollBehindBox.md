@@ -23,4 +23,4 @@ behind it are scrolled.
 - Probable cause: `overscroll-behavior: contain` on the box only helps when there is something to scroll in the box itself. Otherwise Safari scrolls what is behind.
 - Correction, built for v0.2.6: the web browser is told not to scroll when one finger moves in a place where nothing can be scrolled (`Dialog.scala`).
   It is for all boxes. The test `scrollBehindBox` looks at the event, since Chrome does not scroll what is behind.
-- It has to be tried on an iPhone.
+- Tried by the founder on an iPhone with v0.2.6, 2027-01-01: it works in the settings. Scrolling a high box is only tried in Chrome.
