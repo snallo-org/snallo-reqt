@@ -22,12 +22,22 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Spec: Snallians can delete their own snalls. Others then see only that a snall has been deleted.
 * Feature: copySnall has
   * Spec: Snallians can copy the text of their own snalls.
+* Feature: replySnall has
+  * Spec: A Snallian can reply to a snall. The reply is an ordinary snall in the same channel, which shows the snall it replies to, and leads there.
+  * Spec: What is shown is what that snall says now. If it has been deleted, the reply shows only that.
+  * Comment: There are no threads, since it would be harder to see what is new.
+* Feature: reactions has
+  * Spec: At a snall there is a small face to tap, which gives a choice of a few emojis. The ones that have been chosen are shown at the snall, with how many and who chose them.
+  * Spec: All of them are positive, and show different kinds of kindness.
+  * Spec: Snallians can take back a reaction. A reaction does not make anything unread.
+  * Comment: To be decided: which emojis there are. See also Design: emojiNames.
 * Feature: tagSnallian has
   * Spec: A Snallian can tag a member of the channel in a snall, by writing @ and the beginning of a first name, a last name or a userid, and choosing from a list. In a channel for everyone, the list has those who have written there.
   * Spec: However it was written, the tag is shown with both the name and the userid, such as @Alma Ek (almaek). If one of them is changed later, the tag shows the new one.
   * Spec: Someone who is not in the list cannot be tagged. What was written is then ordinary text, and the person is not told.
   * Why: Testers wrote @ and a name without being asked to, but it was often not the userid, or someone who was not on snallo. Names are not unique, so the userid shows who it is.
-  * Comment: To be decided: how someone who has been tagged notices it. See Feature: unreadSnalls and Feature: notifyWhenClosed.
+  * Spec: Someone who has been tagged sees an @ at that channel in the list of Feature: goToField, until the snall has been read.
+  * Comment: Later there can also be a notification, see Feature: notifyWhenClosed.
 * Feature: undoDelete has
   * Spec: Snallians can restore a snall they have deleted, until it is purged.
 * Feature: purgeDeleted has
@@ -51,6 +61,12 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: copySnall helps
   * Goal: stayInTouch
   * Goal: decideOverOwnWords
+* Feature: replySnall helps
+  * Goal: stayInTouch
+  * Goal: easyToUse
+* Feature: reactions helps
+  * Goal: kindness
+  * Goal: stayInTouch
 * Feature: tagSnallian helps
   * Goal: stayInTouch
   * Goal: kindness
@@ -76,6 +92,8 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: savedHistory requires Feature: familyChannel
 * Feature: scrollHistory requires Feature: savedHistory
 * Feature: jumpToDate requires Feature: scrollHistory
+* Feature: replySnall requires Feature: familyChannel
+* Feature: reactions requires Feature: familyChannel
 * Feature: tagSnallian requires
   * Feature: familyChannel
   * Feature: userId
@@ -108,6 +126,7 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Comment: Later a channel could also be moved to another branch, but never from a Private place to an Open one. See Feature: channelKinds.
 * Feature: meChannel has
   * Spec: Every Snallian has a channel of their own from the start, /snallian/userid/me, to write notes to themselves in. Nobody else can be invited to it, not even later.
+  * Spec: At the top of the channel it always says that it is for one's own notes, such as things to remember, and that it is meant to have only one member.
   * Why: There is somewhere to write before anyone else has been invited, and a mistake cannot show old notes to someone else.
 * Feature: helpChannel has
   * Spec: In /snallo/help all Snallians can read and write, to ask for help and to help each other.
@@ -136,7 +155,8 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Spec: A Snallian can choose "mark as unread" in a menu at a snall. That snall and those after it are then unread, on all the Snallian's clients.
 * Feature: notifyWhenClosed has
   * Spec: A Snallian can choose to get notifications on a client also when snallo is not open there.
-  * Comment: Web browsers get them by way of servers of Apple, Google, Mozilla and others. To be decided: what a notification may say, such as only that there is a new snall.
+  * Spec: A notification only says that there is a new snall, and never what it says, who wrote it or in which channel.
+  * Comment: Web browsers get them by way of servers of Apple, Google, Mozilla and others. That is one more exception in Quality: dataOnlyForSnallo, which has to say so when this is built.
 * Feature: channelKinds has
   * Spec: The path tells if a channel is Open or Private: everything in /open is Open, and everything in /snallian and in the top branches of groups is Private. Only its members can see that a Private channel exists and read it. An Open channel can be found and read by everyone who has an account.
   * Spec: A Private channel can never be moved to /open, since people have written in it for its members only.
@@ -317,7 +337,8 @@ What the end-user agreement needs, together with features in other sections. The
   * Spec: Channels, members, snalls and clients stay as they are. Paths with the earlier userid still lead to the same places.
   * Spec: The earlier userid is never given to anyone else, but the Snallian can take it back.
   * Why: It is not easy to choose the right one when joining, before having seen how it is used. People may also change their name.
-  * Comment: To be decided: how often it can be changed, and how others are told.
+  * Spec: There has to be some time between two changes, see Feature: configureUserIdChange. The first one can be made right after joining.
+  * Spec: It is written in the channels where the Snallian is a member who changed userid, and from what to what.
   * Comment: To be balanced: someone who has been unkind could use it to avoid being recognized.
 * Feature: showOwnId has
   * Spec: Snallians can see their own identifier, and copy it. It is random, never changes, and cannot be edited.
@@ -452,7 +473,9 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: wayBack requires
   * Feature: mailAddress
   * Feature: addClient
-* Feature: changeUserId requires Feature: userId
+* Feature: changeUserId requires
+  * Feature: userId
+  * Feature: configureUserIdChange
 * Feature: showOwnId requires Feature: userId
 * Feature: inviteStatus requires Feature: inviteLink
 * Feature: todoList requires Feature: channelTree
@@ -496,11 +519,16 @@ What the end-user agreement needs, together with features in other sections. The
   * Why: The same program can be used on a developer's computer and on any server.
 * Feature: configurePurge has
   * Spec: An admin can set the number of days that deleted snalls and earlier versions are kept. It is 30 if nothing else is set.
+* Feature: configureUserIdChange has
+  * Spec: An admin can set how many days there have to be between two changes of a userid. It is 7 if nothing else is set.
+  * Why: Each earlier userid is taken for ever, and it is confusing if people change often.
 * Feature: safeConfiguration has
   * Spec: Everything has a default value that suits a developer. If a setting is unknown or has a value that is not allowed, the server does not start, and says which setting is wrong.
   * Why: A misspelled setting should not pass unnoticed.
 
 * Feature: configureServer helps Goal: easyToMaintain
 * Feature: configurePurge helps Goal: trustedByUsers
+* Feature: configureUserIdChange helps Goal: easyToMaintain
 * Feature: safeConfiguration helps Goal: easyToMaintain
 * Feature: configurePurge requires Feature: safeConfiguration
+* Feature: configureUserIdChange requires Feature: safeConfiguration

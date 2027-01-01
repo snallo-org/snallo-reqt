@@ -9,8 +9,11 @@ Snalls are not end-to-end encrypted in alpha or beta: whoever runs the server ca
   * Comment: Built first: userId, channelTree, channelOwner, renameChannel, meChannel, helpChannel, choosePlace, unreadSnalls, inviteGroup, topBranch, mailAddress, wayBack, pasteLink, directMessage, editSnall, deleteSnall, copySnall, scrollHistory and newVersion. After that channelKinds, and then roles.
   * Feature: userId
   * Feature: changeUserId
+  * Feature: configureUserIdChange
   * Feature: showOwnId
   * Feature: tagSnallian
+  * Feature: replySnall
+  * Feature: reactions
   * Feature: scrollHistory
   * Feature: jumpToDate
   * Feature: editSnall

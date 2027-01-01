@@ -110,6 +110,7 @@ Requirements and decisions at design level. First draft.
 * Design: configFile implements
   * Feature: configureServer
   * Feature: configurePurge
+  * Feature: configureUserIdChange
   * Feature: safeConfiguration
 * Design: purgeByRewrite implements Feature: purgeDeleted
 * Design: tagsById implements Feature: tagSnallian
