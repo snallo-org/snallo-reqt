@@ -44,6 +44,11 @@ Requirements and decisions at design level. First draft.
 * Design: mailAddressesApart has
   * Spec: Mail addresses are in a file of their own, which is replaced when one of them is changed. They are never written to the log.
   * Why: Everything else is only added to, and an address that has been removed would otherwise stay on the disk.
+* Design: purgeByRewrite has
+  * Spec: Texts are purged by writing a new file without them, which then replaces the old one in a single step. Entries keep their numbers.
+  * Spec: It is done when the server starts, and then once an hour. Each version of a snall is purged when it was replaced long enough ago.
+  * Spec: The server tells the clients how many days a text is kept, so that what Snallians are told before they delete something is always right.
+  * Comment: Files are otherwise only added to, except for the one in Design: mailAddressesApart.
 * Design: keyInBrowser has
   * Spec: The web client keeps its key in the storage of the web browser, in a form that can be used but not read.
   * Comment: Some browsers may delete the storage after a time without use. The web client asks the web browser to keep it. If it is deleted anyway, the Snallian needs a new link.
@@ -103,9 +108,6 @@ Requirements and decisions at design level. First draft.
   * Spec: The server is compiled ahead of time with GraalVM Native Image, and runs without a JVM.
   * Why: It may start faster and use less memory.
   * Comment: An idea to try after alpha, if the measurements in Test: resourceProfile show a need. It makes building slower and more complicated.
-* Design: purgeByRewrite has
-  * Spec: Texts are purged by writing a new file without them, which then replaces the old one in a single step. Entries keep their numbers.
-  * Comment: Files are otherwise only added to, except for the one in Design: mailAddressesApart.
 
 * Design: configFile implements
   * Feature: configureServer
