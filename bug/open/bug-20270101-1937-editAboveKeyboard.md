@@ -19,7 +19,9 @@ above the keyboard, and then both the text and Save are visible.
 
 ## Discussion
 
-- Found by the founder on a real iPhone, 2027-01-01.
+- Found by the founder on a real iPhone, 2027-01-01. It only happened the first time: when the same snall was edited again, there was no empty space.
+  So it may depend on what comes first, that the keyboard opens or that Safari moves the page. Load the page again before each try.
+- Not tried yet: the box for writing in a channel, such as /snallian/userid/me, with the keyboard open. Try it together with the correction.
 - Probable cause, from reading the code and not tried: the box is in the middle of what is visible (`.notice`, with the height `--visible-height`), but
   Safari also moves the page up when the text box gets the focus. `followKeyboard` in `Main.scala` of the web client scrolls back when the visible part
   changes its size (`resize`), and not when it is moved afterwards (`scroll`, and `offsetTop` of `visualViewport`).
