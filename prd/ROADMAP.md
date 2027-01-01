@@ -8,12 +8,14 @@ The order was decided by the founder on 2027-01-01. It may change.
 
 * Release: v030 has
   * Gist: v0.3: it is easier to join.
+  * Comment: The order is decided: first changeUserId, configureUserIdChange and changeName, and then the page for joining.
   * Comment: purgeDeleted was planned for this release, but is in use since v0.2.5. Backups that are kept for a shorter time (Quality: backupsExpire) are not ready. What was deleted first, on 2026-12-31, has to be gone from them on 2027-03-31.
   * Feature: simpleJoin
   * Feature: confirmAge
   * Feature: avoidDoubleAccounts
   * Feature: warnInsideApp
   * Feature: changeUserId
+  * Feature: changeName
   * Feature: configureUserIdChange
 
 * Release: v040 has

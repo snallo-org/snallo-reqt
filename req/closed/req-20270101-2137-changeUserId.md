@@ -2,7 +2,7 @@
 
 type: design, for `Feature: changeUserId` and `Feature: configureUserIdChange`
 
-**Status: a proposal, written by an agent from the code of v0.2.6. Nothing is built or decided.**
+**Status: accepted by the founder on 2027-01-01, see Decision below. Written by an agent from the code of v0.2.6. Not built yet.**
 
 ## The difficulty
 
@@ -78,3 +78,15 @@ Snallian has written there, and those with a question about direct messages that
    *Suggestion:* build and deploy this first, and then the page for joining.
 
 ## Discussion
+
+- Not decided: if there also has to be some time between two changes of the name.
+
+## Decision
+
+The founder said yes to all five suggestions on 2027-01-01:
+
+1. The earlier userid is seen in the line in the channels and nowhere else, and the Snallian is told so before the change.
+2. Nothing is written in a direct channel that someone has closed.
+3. The name can also be changed, in the same box: `Feature: changeName`, in v0.3.
+4. This is enough against someone who wants to avoid being recognized, until `Feature: flagSnall` is built.
+5. This is built and deployed before the new page for joining (`Feature: simpleJoin`).

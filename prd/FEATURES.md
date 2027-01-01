@@ -346,7 +346,7 @@ What the end-user agreement needs, together with features in other sections. The
   * Spec: snallo also suggests a short one, with the first letter of the first and the last name and two digits, such as br01. When there are no more of them, it has two letters of each name and three digits, such as bjre001.
   * Spec: The person is told that all Snallians can see both, that the idea is to use real names but that an invented one is fine if there is a reason, and if the userid can be changed later. It cannot until Feature: changeUserId is built.
   * Spec: Some userids cannot be chosen, since they could be mistaken for snallo itself, such as admin and snallorator.
-  * Comment: Later the name can be changed, and also the userid, see Feature: changeUserId.
+  * Comment: Later the userid can be changed, and also the name, see Feature: changeUserId and Feature: changeName.
   * Comment: The founder has decided that there is no separate short name or nickname. A name and a userid are enough, and more would make it harder to join.
 * Feature: changeUserId has
   * Spec: Snallians can change their userid to another one that nobody else has or has had. The rules are the same as when joining.
@@ -355,8 +355,16 @@ What the end-user agreement needs, together with features in other sections. The
   * Why: It is not easy to choose the right one when joining, before having seen how it is used. People may also change their name.
   * Spec: There has to be some time between two changes, see Feature: configureUserIdChange. The first one can be made right after joining.
   * Spec: It is written in the channels where the Snallian is a member who changed userid, and from what to what.
+  * Spec: It is not written in a direct channel that someone has closed, since that would be something unread from a person they do not want to hear from.
+  * Spec: The earlier userid is not shown anywhere else. The Snallian is told before the change that it will be seen in the channels.
   * Comment: To be balanced: someone who has been unkind could use it to avoid being recognized.
   * Comment: The founder has decided that someone who has a flagged snall has to wait, see Feature: flagSnall. It is built together with flagging. Until then, the change is written in the channels, and there has to be some time between two changes.
+  * Comment: How it is built is described in req-20270101-2137-changeUserId.md in req/closed.
+* Feature: changeName has
+  * Spec: Snallians can change the name that others see, in the same place as the userid. The rules are the same as when joining.
+  * Spec: It is written in the channels in the same way as a new userid.
+  * Why: Someone who changes one of them often wants to change both.
+  * Comment: To be decided: if there also has to be some time between two changes of the name.
 * Feature: showOwnId has
   * Spec: Snallians can see their own identifier, and copy it. It is random, never changes, and cannot be edited.
   * Why: It shows for certain which Snallian it is, for example when someone asks for help after having changed both name and userid.
@@ -440,6 +448,8 @@ What the end-user agreement needs, together with features in other sections. The
   * Goal: kindness
 * Feature: changeUserId helps Goal: easyToJoin
 * Feature: changeUserId hurts Goal: kindness
+* Feature: changeName helps Goal: easyToJoin
+* Feature: changeName hurts Goal: kindness
 * Feature: showOwnId helps Goal: easyToMaintain
 * Feature: inviteStatus helps Goal: kindness
 * Feature: clientKey helps Goal: privacy
