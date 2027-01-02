@@ -9,8 +9,7 @@ The order was decided by the founder on 2027-01-01, and changed on 2027-01-02. I
 * Release: notifications has
   * Gist: The next v0.3: nobody has to look at snallo all the time to see if there is something new.
   * Comment: Moved from v0.6 to as early as possible by the founder on 2027-01-02, since people otherwise miss snalls.
-  * Comment: In this order. openOffline came first, since notifications need the same service worker, and is in use since v0.3.4.
-  * Feature: notifyNewSnall
+  * Comment: In this order. openOffline came first, since notifications need the same service worker, and is in use since v0.3.4. notifyNewSnall is in use since v0.3.5.
   * Feature: notifyOnIPhone
 
 * Release: v031 has

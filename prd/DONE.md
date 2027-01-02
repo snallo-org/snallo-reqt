@@ -53,6 +53,7 @@ Features per finished release. They are defined in [FEATURES.md](FEATURES.md).
   * Feature: clock24Hours
   * Feature: offlineMode
   * Feature: openOffline
+  * Feature: notifyNewSnall
 
 * Release: alpha precedes Release: v020
 * Release: v020 precedes Release: v021
