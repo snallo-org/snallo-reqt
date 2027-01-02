@@ -616,6 +616,13 @@ What the end-user agreement needs, together with features in other sections. The
   * Spec: snallo can be used in English and Swedish. It follows the language of the web browser until the user chooses another, and uses English if the language of the web browser is missing.
   * Spec: The user can choose language in the settings, also before joining, and can go back to following the web browser. The choice is kept by the client.
   * Why: People in a family may prefer different languages, and the web browser may be set to a language that its user did not choose.
+* Feature: clock24Hours has
+  * Spec: Times are shown as HH:MM with 24 hours, such as 14:30, in all languages and whatever the web browser is set to.
+  * Why: Many do not know which one of AM and PM is which.
+* Feature: chooseClock has
+  * Spec: The user can choose in the settings to see times with AM and PM instead. The choice is kept by the client.
+  * Why: Some are used to AM and PM.
+  * Comment: Can wait until someone asks for it, since each setting makes the settings harder to read.
 * Feature: newVersion has
   * Spec: When the server has a new version of snallo, the web client loads itself again. Nothing that the user is writing is lost.
   * Spec: The client shows its version, and in the settings also exactly which build it is.
@@ -630,7 +637,11 @@ What the end-user agreement needs, together with features in other sections. The
   * Goal: easyToJoin
   * Goal: useItYourWay
 * Feature: terminalClient helps Goal: useItYourWay
+* Feature: clock24Hours helps Goal: easyToUse
+* Feature: chooseClock helps Goal: useItYourWay
 * Feature: chooseLanguage requires Feature: webClient
+* Feature: clock24Hours requires Feature: webClient
+* Feature: chooseClock requires Feature: clock24Hours
 * Feature: newVersion helps Goal: easyToMaintain
 * Feature: newVersion requires Feature: webClient
 

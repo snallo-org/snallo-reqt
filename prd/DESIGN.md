@@ -69,7 +69,7 @@ Requirements and decisions at design level. First draft.
 * Design: textsPerLanguage has
   * Spec: Each language is an object in Scala with all texts of the web client, and the compiler refuses a language where a text is missing.
   * Why: More languages can be added without forgetting anything.
-  * Comment: Dates are written in the chosen language. The clock follows the web browser.
+  * Comment: Dates are written in the chosen language. The clock follows the web browser until Feature: clock24Hours is built.
 * Design: strictContentPolicy has
   * Spec: The server tells web browsers to refuse scripts, styles and connections that do not belong to snallo.
 * Design: pureClientRules has

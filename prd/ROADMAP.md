@@ -10,6 +10,7 @@ The order was decided by the founder on 2027-01-01, and changed on 2027-01-02. I
   * Gist: The rest of v0.3: it is easier to join.
   * Comment: changeUserId, configureUserIdChange and changeName were planned for this release, but are in use since v0.3.0.
   * Comment: purgeDeleted was planned for this release, but is in use since v0.2.5. Backups that are kept for a shorter time (Quality: backupsExpire) are not ready. What was deleted first, on 2026-12-31, has to be gone from them on 2027-03-31.
+  * Feature: clock24Hours
   * Feature: simpleJoin
   * Feature: confirmAge
   * Feature: avoidDoubleAccounts
@@ -88,6 +89,7 @@ It also depends on these qualities, see [QUALITY.md](QUALITY.md): noAds, dataOnl
 
 ## Not planned for a release yet
 
+* Feature: chooseClock
 * Feature: earlierVersions
 * Feature: todoList
 * Feature: blog
