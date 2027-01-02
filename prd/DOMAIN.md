@@ -39,6 +39,7 @@ snallo, but may never use it. Goals of both are in [GOALS](GOALS.md).
 ## Terms
 
 * Term: snallian has Spec: Someone who has been invited to snallo and has joined. A person can choose to be more than one Snallian, see Feature: switchUser.
+* Term: person has Spec: A human being. Consequences of unkind behaviour are for the person, and not only for one of the Snallians that the person is.
 * Term: kindness has Spec: A way to behave. Everyone can behave both kindly and unkindly, so a snall can be kind or unkind, but a person is never put in a category.
 * Term: leaf has Spec: A place in the Snallo Tree with something in it, such as a channel. Each leaf has a path.
 * Term: branch has Spec: A place in the Snallo Tree where there can be leaves and other branches.

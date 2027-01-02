@@ -120,6 +120,13 @@ Requirements and decisions at design level. First draft.
   * Why: Events in a channel are sent to everyone who sees it. If votes were events, anyone could find the result by looking at the traffic, also when the page does not show it.
   * Comment: A poll itself is a new kind of content in a snall. The server then has to look inside the content, which it does not do for text.
   * Comment: To be decided when it is built: how responses are purged when the snall has been deleted. See Feature: purgeDeleted.
+* Design: personApart has
+  * Spec: A person has an identifier of its own, and is one or more Snallians. Until Feature: switchUser is built, each Snallian is a person of their own, so nothing has to be saved about it.
+  * Spec: Which person a Snallian is, is kept apart from the Snallian, and is never sent to other clients than those of the person.
+  * Why: What is saved about a Snallian is sent to everyone who meets them. If the person were a part of it, anyone could see which Snallians are the same person.
+  * Spec: The web client saves the key, drafts and snalls that are not sent for each user separately.
+  * Comment: The keys must be kept when the web client gets a new way of saving. Today everything that is saved in IndexedDB is removed when its version is raised, see BrowserStore.scala.
+  * Comment: If and how a person can be verified is a question in req-20270102-1552-verifyPerson.md in req/open.
 * Design: writableCodes has
   * Spec: Codes are random and written in Crockford's base32: digits and capital letters without I, L, O and U, in groups of four with hyphens between. Each character is 5 bits.
   * Spec: The code of an invitation has 12 characters, which is 60 bits. A recovery code has 16 characters, which is 80 bits.
@@ -156,6 +163,7 @@ Requirements and decisions at design level. First draft.
 * Design: responses implements
   * Feature: reactions
   * Feature: poll
+* Design: personApart implements Feature: switchUser
 * Design: writableCodes implements
   * Feature: shortCode
   * Feature: recoveryCode

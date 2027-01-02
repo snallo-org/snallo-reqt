@@ -380,7 +380,16 @@ What the end-user agreement needs, together with features in other sections. The
   * Spec: The consequences of unkind behaviour are for the person, so someone who is banned cannot go on as another user.
   * Spec: The person can see if there is something unread for another of the users.
   * Why: People do not want to mix their identities. Students have said that they do not want to use the one they have for gaming in their studies. It is also useful for testing.
-  * Comment: The client has one key for each user.
+  * Spec: Where one writes, it is always shown which user one is, with the name and a colour of its own for each user. Only the person sees the colour.
+  * Spec: What has been written but not sent belongs to the user who wrote it. It is never shown to, or sent by, another user of the same person.
+  * Why: The greatest risk is to write as the wrong user, which can show others that it is the same person. An example: someone begins to write as the one they have for gaming, and changes to the one for studies in the same channel.
+  * Spec: Someone who adds a client chooses which users it gets, and only the present one is chosen from the start. A computer at work does not get the user for gaming by mistake.
+  * Spec: Someone who has several users and opens an invitation is asked which of them should join.
+  * Spec: Limits against misuse are for the person, and a person has one vote in a poll. Someone who has voted as another user is told so, and nobody else is.
+  * Spec: The mail addresses and the recovery code are for the person, and give all the users back.
+  * Spec: Two Snallians who already exist can be joined to one person, by someone who shows that they have both.
+  * Example: A student who has used two profiles in the web browser, with an invitation for each, can join them afterwards.
+  * Comment: The client has one key for each user. See Design: personApart.
   * Comment: To be balanced: privacy towards others, and that it must be possible to act on unkind behaviour. What a snallorator may know is a question in req-20270101-1534-kindnessOrPrivacy.md in req/open.
 * Feature: logOut has
   * Spec: A Snallian can log out from a client. Its key is then removed, both from the client and from the server, and nothing that was written is left in the client.
