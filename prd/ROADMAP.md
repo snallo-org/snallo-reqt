@@ -51,7 +51,7 @@ The order was decided by the founder on 2027-01-01, and changed on 2027-01-02. I
 
 * Release: v070 has
   * Gist: v0.7: one person can be more than one Snallian.
-  * Comment: Should be ready before students start to use snallo.
+  * Comment: It would be good to have before students start to use snallo, but it can come later. The founder decided that on 2027-01-02. The order can be changed on the way if needed.
   * Feature: switchUser
 
 * Release: beta has
