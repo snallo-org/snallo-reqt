@@ -6,6 +6,11 @@ Snalls are not end-to-end encrypted in any of these releases: whoever runs the s
 
 The order was decided by the founder on 2027-01-01, and changed on 2027-01-02. It may change again.
 
+* Release: notifications has
+  * Gist: The next v0.3: nobody has to look at snallo all the time to see if there is something new.
+  * Comment: Moved from v0.6 to as early as possible by the founder on 2027-01-02, since people otherwise miss snalls.
+  * Feature: notifyWhenClosed
+
 * Release: v031 has
   * Gist: The rest of v0.3: it is easier to join.
   * Comment: changeUserId, configureUserIdChange and changeName were planned for this release, but are in use since v0.3.0.
@@ -44,7 +49,6 @@ The order was decided by the founder on 2027-01-01, and changed on 2027-01-02. I
   * Feature: reactions
   * Feature: poll
   * Feature: tagSnallian
-  * Feature: notifyWhenClosed
 
 * Release: v070 has
   * Gist: v0.7: one person can be more than one Snallian.
@@ -62,7 +66,8 @@ The order was decided by the founder on 2027-01-01, and changed on 2027-01-02. I
   * Feature: pathRoles
   * Feature: privateChannels
 
-* Release: v030 precedes Release: v031
+* Release: v030 precedes Release: notifications
+* Release: notifications precedes Release: v031
 * Release: v031 precedes Release: v040
 * Release: v040 precedes Release: v050
 * Release: v050 precedes Release: v060
