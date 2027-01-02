@@ -399,18 +399,20 @@ What the end-user agreement needs, together with features in other sections. The
   * Why: Phones are lost, and web browsers can be emptied. The person who runs the server should not have to help every time.
 * Feature: recoveryCode has
   * Spec: A Snallian can create a recovery code, to print or keep in a safe place. Someone who has lost all clients writes it on the first page of snallo and gets in again.
-  * Spec: There is one code at a time, so long that it cannot be guessed. It works once, and then the Snallian is offered a new one. When a new one is created, the one before stops working.
+  * Spec: There is one code at a time, so long that it cannot be guessed. It works once, and then the Snallian is offered a new one.
+  * Spec: A new code starts to work, and the one before stops working, when the Snallian has shown that the new one is saved, for example by writing the last characters of it.
+  * Why: Otherwise someone could create a new code, close the page without saving it, and be left with a printed code that does not work.
   * Spec: The server saves only a hash of the code. All clients of the Snallian are told when a code is created or used.
   * Spec: A Snallian can have a mail address, a recovery code, both or none of them.
   * Why: It works without giving snallo a mail address, and without a mail provider.
-  * Spec: A code stops working after a time, see Feature: configureRecoveryCode, and then has to be replaced by a new one. The Snallian is told when creating it which day it stops working.
-  * Why: It is then harder to use an old one that somebody has found.
-  * Comment: One that is printed may have stopped working when it is needed. To be decided: how the Snallian is reminded before that, for example in the same way as in Feature: remindWayBack.
+  * Spec: A code works until it has been used or replaced, however old it is. After a time the Snallian is reminded to replace it, see Feature: configureRecoveryCode and Feature: remindWayBack.
+  * Why: A code that is printed should work on the day when it is needed. To replace it now and then makes it harder to use an old one that somebody has found.
   * Comment: To be balanced: whoever finds the code can get in as the Snallian, who has to be told that.
 * Feature: remindWayBack has
   * Spec: A Snallian who has neither a mail address nor a recovery code sees a dot at the button for the menu, and then at the empty field for the mail address. It does not look like the dot for unread snalls.
   * Spec: There it says that someone who loses all clients cannot get in again on their own, and that a mail address or a recovery code helps.
   * Spec: The dot goes away when the Snallian has one of them, or has answered that it is fine without.
+  * Spec: The same dot is shown when it is time to replace a recovery code. It goes away when the Snallian has a new code, or has answered that the old one is kept. Then it comes back after as many days again.
   * Why: Joining should be easy, so this is not asked then. But it should not come as a surprise when a phone is lost.
 * Feature: todoList has
   * Spec: A place in the tree can be a shared to-do list, where Snallians add items and mark them as done.
@@ -566,7 +568,7 @@ What the end-user agreement needs, together with features in other sections. The
   * Spec: An admin can set how many days there have to be between two changes of a userid. It is 7 if nothing else is set. The same number is used for changes of a name.
   * Why: Each earlier userid is taken for ever, and it is confusing if people change often.
 * Feature: configureRecoveryCode has
-  * Spec: An admin can set how many days a recovery code works after it has been created. It is 100 if nothing else is set.
+  * Spec: An admin can set after how many days a Snallian is reminded to replace a recovery code. It is 100 if nothing else is set. The code still works after that.
 * Feature: safeConfiguration has
   * Spec: Everything has a default value that suits a developer. If a setting is unknown or has a value that is not allowed, the server does not start, and says which setting is wrong.
   * Why: A misspelled setting should not pass unnoticed.
