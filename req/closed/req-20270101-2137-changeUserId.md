@@ -2,7 +2,8 @@
 
 type: design, for `Feature: changeUserId` and `Feature: configureUserIdChange`
 
-**Status: accepted by the founder on 2027-01-01, see Decision below. Written by an agent from the code of v0.2.6. Not built yet.**
+**Status: accepted by the founder on 2027-01-01, see Decision below. Written by an agent from the code of v0.2.6. Built in v0.3.0
+on 2027-01-02, see Differences in what was built below. Not in use yet.**
 
 ## The difficulty
 
@@ -61,6 +62,16 @@ Snallian has written there, and those with a question about direct messages that
 - Too soon: refused just before the time and allowed just after, also when the server has been started again in between.
 - Data from v0.2.6 can be read.
 - In web browsers: one changes, and another who has the channel open sees it without loading the page again.
+
+### Differences in what was built
+
+Added by an agent on 2027-01-02. The proposal above is from before `Feature: changeName` was decided.
+
+- There is also `ChangeName(name)`, and `NameChanged` both as a `Change` and as an `Event`.
+- `OwnUserId` is called `OwnProfile`, since it is about the name too: `OwnProfile(branches, changeUserIdAt, changeNameAt, daysBetweenChanges)`.
+- The change is also written in `/snallian/userid/me`, since the Snallian is a member there.
+- The commands for those who run the server also find a Snallian by an earlier userid.
+- The name and the userid are in the same box, but each has its own button.
 
 ## Questions for the founder
 
