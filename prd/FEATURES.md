@@ -114,6 +114,29 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Spec: The names in a path are written with the letters a-z, digits, underscores and hyphens, so that a path works as a link in a web browser. A name does not begin or end with a hyphen.
   * Spec: The top branches are /snallian for what belongs to a Snallian, /open for what everyone can read, and /snallo for talking about snallo itself. There are also top branches for groups, see Feature: topBranch.
   * Spec: The path of a branch opens a leaf in it. For the branch of a Snallian that is the leaf called me.
+  * Comment: This is how it works until Feature: branchesAndLeaves is built.
+* Feature: branchesAndLeaves has
+  * Spec: A branch is like a directory, and a leaf is like a file. Every branch can have both leaves and other branches in it, and nothing can be below a leaf.
+  * Spec: The name of a leaf is an ordinary name, a dot and a type that snallo knows, such as shopping-20270112.todo. The name of a branch never has a dot, and no leaf is directly under /.
+  * Spec: There is at most one channel in a branch, and it is always called snalls.channel. The path of a branch with a channel shows the channel, and the path of a branch without one shows its content.
+  * Spec: What was a channel before is a branch with a channel in it, with the same path, snalls and members as before.
+  * Spec: When a branch gets another name, everything below it follows, and the earlier paths still lead there.
+  * Why: There is one simple idea for the whole tree, which many know from files. A group can have branches for different things, and a to-do list beside the channel.
+  * Comment: See req-20270102-1504-branchesLikeDirectories.md in req/closed.
+* Feature: branchMembers has
+  * Spec: Members belong to the branch. All leaves in it are shared by the same people, so that one invitation is enough for all of them.
+  * Spec: A branch is closed upwards: nobody gets in by being a member or the owner of the branch above.
+  * Why: Nothing should be seen by mistake, such as /friends/present-for-bo.
+* Feature: newLeaf has
+  * Spec: There is one choice for everything that can be created, called New leaf (Nytt löv). The Snallian chooses the type in plain words, such as a channel, and a line below says what a leaf can be.
+  * Spec: A new channel gets a new branch of its own. Other leaves are created in the branch that is shown.
+  * Spec: Branches that are missing on the way are created too. snallo then asks first, says which ones are new, and if there already is one with almost the same name.
+  * Spec: The Snallian has to own the last branch on the way that already exists, and owns all that is new. Top branches are never created like this.
+  * Spec: Someone who may not create anything there gets the same answer whether the branch exists or not.
+  * Why: A typing error would otherwise give a branch that nobody wants, and it should not be possible to find Private branches by guessing.
+* Feature: showContent has
+  * Spec: A Snallian can see what is in a branch: its channel first, with the number of unread snalls, and then other leaves and branches, and when each of them was created.
+  * Spec: Only what the Snallian may see is shown. Nothing tells that there is something more.
 * Feature: topBranch has
   * Spec: A Snallian can ask those who run snallo for a new top branch for a group, such as /friends, and becomes the owner of it if they say yes. What is in it is private.
   * Spec: Those who run snallo can list the top branches and their owners, give a branch to a new owner, and take back a branch that has nothing in it.
@@ -141,11 +164,15 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: goToField has
   * Spec: The path at the top is a field, where a Snallian can write where to go. A list shows what matches, and what was written is completed from it.
   * Spec: It matches any part of a path, and also the names and userids of Snallians one can snall directly.
-  * Spec: Before anything is written, the list has the channels with unread snalls first. On a phone the first tap shows the list, without the keyboard covering it.
-  * Spec: If nothing has that path, and the Snallian may create a channel there, the last choice is to create it.
+  * Spec: Before anything is written, the list has one group for everything with something unread, and then one for each type, such as Channels and People (direct messages). On a phone the first tap shows the list, without the keyboard covering it.
+  * Spec: When something has been written there are no groups, but one list with the best match first and an icon for the type. A path that ends with / gives what is in that branch.
+  * Spec: If nothing has that path, and the Snallian may create it, the last choice is to create it: a branch with a channel, or another leaf if the name ends with its type. See Feature: newLeaf.
+  * Comment: Since the type is a part of the name, writing .todo shows all to-do lists.
   * Why: It is quick also when there are many channels. It takes the place of the list in Feature: choosePlace.
 * Feature: mainMenu has
   * Spec: Everything that can be done in snallo is found in one menu with submenus, and never more than two levels.
+  * Spec: Where there is a command in Linux that does the same, it is shown in grey to the right, like a keyboard shortcut: ls for Show content, and cd for Go to.
+  * Comment: To be tried with someone who does not know Linux.
   * Why: There will be more and more functions, and they need a place without making the rest crowded.
   * Comment: What is hidden in a menu is used less. See Quality: commonThingsNear.
 * Feature: unreadSnalls has
@@ -184,6 +211,14 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Comment: Asked for by the founder, who also decided how a direct channel is closed.
 
 * Feature: channelTree helps Goal: stayInTouch
+* Feature: branchesAndLeaves helps
+  * Goal: stayInTouch
+  * Goal: easyToUse
+* Feature: branchMembers helps
+  * Goal: easyToUse
+  * Goal: privacy
+* Feature: newLeaf helps Goal: easyToUse
+* Feature: showContent helps Goal: easyToUse
 * Feature: topBranch helps Goal: kindness
 * Feature: channelOwner helps Goal: kindness
 * Feature: renameChannel helps Goal: stayInTouch
@@ -219,7 +254,14 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: meChannel requires Feature: channelTree
 * Feature: helpChannel requires Feature: channelTree
 * Feature: choosePlace requires Feature: channelTree
-* Feature: goToField requires Feature: choosePlace
+* Feature: branchesAndLeaves requires Feature: channelTree
+* Feature: branchMembers requires Feature: branchesAndLeaves
+* Feature: newLeaf requires Feature: branchesAndLeaves
+* Feature: showContent requires Feature: branchesAndLeaves
+* Feature: goToField requires
+  * Feature: choosePlace
+  * Feature: branchesAndLeaves
+  * Feature: newLeaf
 * Feature: mainMenu requires Feature: webClient
 * Feature: unreadSnalls requires Feature: choosePlace
 * Feature: markUnread requires Feature: unreadSnalls
@@ -428,7 +470,7 @@ What the end-user agreement needs, together with features in other sections. The
   * Spec: A place in the tree can be a blog, where some Snallians write longer posts and others can read and comment.
   * Comment: An idea.
 * Feature: pathRoles has
-  * Spec: A Snallian has a role at a path. The role also applies further down, unless another role is given there.
+  * Spec: A Snallian has roles in a branch. They apply further down only in branches that their owner has opened, so that they inherit from the branch above. A branch is closed from the start.
 * Feature: privateChannels has
   * Spec: The person who runs snallo has no role that gives access to the private channels of others.
   * Comment: Until there is end-to-end encryption, whoever runs the server can still get in by technical means: by reading the files, or with a link for one more client. See Feature: adminLinkSeen.

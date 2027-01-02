@@ -4,7 +4,7 @@ Features per future release. They are defined in [FEATURES.md](FEATURES.md). Fin
 
 Snalls are not end-to-end encrypted in any of these releases: whoever runs the server can read them. Testers must be told.
 
-The order was decided by the founder on 2027-01-01. It may change.
+The order was decided by the founder on 2027-01-01, and changed on 2027-01-02. It may change again.
 
 * Release: v030 has
   * Gist: v0.3: it is easier to join.
@@ -20,12 +20,20 @@ The order was decided by the founder on 2027-01-01. It may change.
   * Feature: configureUserIdChange
 
 * Release: v040 has
-  * Gist: v0.4: a menu with room for more, and safe ways back in.
-  * Feature: mainMenu
+  * Gist: v0.4: a tree that works like files and directories, and a menu with room for more.
+  * Comment: Divided by the founder on 2027-01-02. What was planned for v0.4 about ways back in is now v0.5, and the releases after that have got the next number.
+  * Feature: branchesAndLeaves
+  * Feature: branchMembers
+  * Feature: newLeaf
+  * Feature: showContent
   * Feature: goToField
+  * Feature: mainMenu
   * Feature: showOwnId
   * Feature: homeScreenHelp
   * Feature: greetNewSnallian
+
+* Release: v050 has
+  * Gist: v0.5: safe ways back in.
   * Feature: recoveryCode
   * Feature: configureRecoveryCode
   * Feature: severalMailAddresses
@@ -33,15 +41,15 @@ The order was decided by the founder on 2027-01-01. It may change.
   * Feature: adminLinkSeen
   * Feature: logOut
 
-* Release: v050 has
-  * Gist: v0.5: more ways to answer each other.
+* Release: v060 has
+  * Gist: v0.6: more ways to answer each other.
   * Feature: replySnall
   * Feature: reactions
   * Feature: tagSnallian
   * Feature: notifyWhenClosed
 
-* Release: v060 has
-  * Gist: v0.6: one person can be more than one Snallian.
+* Release: v070 has
+  * Gist: v0.7: one person can be more than one Snallian.
   * Comment: Should be ready before students start to use snallo.
   * Feature: switchUser
 
@@ -60,7 +68,8 @@ The order was decided by the founder on 2027-01-01. It may change.
 * Release: v030 precedes Release: v040
 * Release: v040 precedes Release: v050
 * Release: v050 precedes Release: v060
-* Release: v060 precedes Release: beta
+* Release: v060 precedes Release: v070
+* Release: v070 precedes Release: beta
 
 ## Needed before the end-user agreement can apply
 

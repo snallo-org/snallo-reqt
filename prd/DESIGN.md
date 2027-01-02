@@ -90,13 +90,27 @@ Requirements and decisions at design level. First draft.
   * Spec: The state of the connection is only shown when something is wrong.
 * Screen: mainMenu has
   * Spec: The menu has these parts, in this order:
-  * Spec: 1. This channel (Den här kanalen): members, invite someone, link for a group, change the name.
-  * Spec: 2. New channel (Ny kanal).
+  * Spec: 1. This branch (Den här grenen): show content, members, invite someone, link for a group, change the name.
+  * Spec: 2. New leaf (Nytt löv).
   * Spec: 3. You (Du): name, userid and identifier, clients, mail address and recovery code, change user, log out.
   * Spec: 4. Settings (Inställningar): language, and later notifications.
   * Spec: 5. Help (Hjälp): /snallo/help, putting snallo on the home screen, and how to speak snallo.
   * Spec: 6. About snallo (Om snallo): version, end-user agreement and security model.
   * Comment: On a wide screen the members can still be shown beside the channel.
+* Design: pathsFromBranches has
+  * Spec: A branch has an identifier, the branch above it, a name, earlier names, an owner and members. A leaf has an identifier, a branch, a name and a type.
+  * Spec: A path is not saved. It is worked out by following the branches upwards, so only one field is changed when a branch gets another name. Earlier names are looked up one branch at a time.
+  * Spec: Files from before are read as they are: an old channel becomes a branch with a channel in it. The branch gets the same identifier as the channel, so that invitations still work.
+  * Spec: All branches and the leaf that are created at the same time are saved as one event.
+  * Comment: Direct messages are an exception, since the two see the same channel at different paths.
+  * Comment: When a path can have a dot, the server has to look for its own files first, such as /main.js.
+* Design: oneRuleForRights has
+  * Spec: One single function answers all questions about what a Snallian may do in a branch.
+  * Spec: Rights are saved by name: read, write, invite, create, remove members, change roles, and see flagged snalls.
+  * Spec: A right can be given but never forbidden, so what someone may do is the sum of what the roles give. Without the right to read there are no other rights, and nobody can give away a right that they do not have.
+  * Spec: Everyone is a group of its own: read and write in /snallo/help, only read in /open, and nothing in Private branches.
+  * Why: Roles can then be added without changing what is saved, and it is easy to understand what someone may do.
+  * Comment: Nothing about roles is saved until Feature: namedRoles is built. No role goes past the rules, not even for the person who runs snallo.
 * Design: writableCodes has
   * Spec: Codes are random and written in Crockford's base32: digits and capital letters without I, L, O and U, in groups of four with hyphens between. Each character is 5 bits.
   * Spec: The code of an invitation has 12 characters, which is 60 bits. A recovery code has 16 characters, which is 80 bits.
@@ -123,6 +137,10 @@ Requirements and decisions at design level. First draft.
   * Feature: configureRecoveryCode
   * Feature: safeConfiguration
 * Design: purgeByRewrite implements Feature: purgeDeleted
+* Design: pathsFromBranches implements Feature: branchesAndLeaves
+* Design: oneRuleForRights implements
+  * Feature: branchMembers
+  * Feature: pathRoles
 * Design: writableCodes implements
   * Feature: shortCode
   * Feature: recoveryCode

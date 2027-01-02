@@ -2,9 +2,9 @@
 
 type: design, for `Feature: channelTree` and `Feature: goToField`
 
-**Status: an idea by the founder on 2027-01-02, with comments by an agent. Only what is under "Decided so far" is decided. To be sorted out before `Feature: goToField` is built.**
+**Status: an idea by the founder, with comments by an agent. Accepted by the founder on 2027-01-02, see also Decision below. Not built yet.**
 
-## Decided so far
+## Decided first
 
 By the founder on 2027-01-02:
 
@@ -139,3 +139,17 @@ What it changes in `Feature: goToField` and the menu (`Screen: mainMenu`):
    below that says what it can be.
 
 ## Discussion
+
+## Decision
+
+The founder said yes to all the suggestions on 2027-01-02:
+
+1. The channel in a branch is always called `snalls.channel`.
+2. It is not hidden, but comes first in the list.
+3. The menu shows the Linux commands in grey to the right.
+4. v0.4 is divided: the tree, Go to and the menu are v0.4, and the ways back in are v0.5. The releases after that get the next number.
+5. The three points under "What to be careful about" are right.
+6. The list in Go to is grouped by type when nothing has been written, and is one single list otherwise.
+7. It says "New leaf" (Nytt löv) in the menu.
+
+The requirements are `Feature: branchesAndLeaves`, `branchMembers`, `newLeaf`, `showContent`, `goToField`, `mainMenu` and `pathRoles`, and `Design: pathsFromBranches` and `oneRuleForRights`.
