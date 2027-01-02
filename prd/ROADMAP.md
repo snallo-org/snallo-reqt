@@ -14,6 +14,7 @@ The order was decided by the founder on 2027-01-01. It may change.
   * Feature: confirmAge
   * Feature: avoidDoubleAccounts
   * Feature: warnInsideApp
+  * Feature: shortCode
   * Feature: changeUserId
   * Feature: changeName
   * Feature: configureUserIdChange

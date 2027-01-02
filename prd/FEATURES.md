@@ -333,6 +333,12 @@ What the end-user agreement needs, together with features in other sections. The
   * Spec: Someone who is not signed in can paste a link on the first page, also with other text around it. It then works as if it had been opened there.
   * Spec: Someone who opens a link can copy it there without using it up, in case it opened inside another app. See Feature: warnInsideApp.
   * Why: The first tester tapped a link in a chat on an iPhone. It opened in the web browser of that app, and was used up there. A page on the home screen may have no address bar to paste a link in.
+* Feature: shortCode has
+  * Spec: The code in every invitation link, also for a group, for one more client and in a mail, is so short that a person can write it by hand, such as A1XB-2D7K-X0Q9.
+  * Spec: Someone who is not signed in can write only the code on the first page, in the same field as in Feature: pasteLink. Where a link is shown, the code can also be read on its own.
+  * Spec: Small and capital letters are the same, and hyphens and spaces can be left out. The letter O is read as 0, and I and L as 1.
+  * Spec: Links that were created before this was built work until they are too old.
+  * Why: It is not always possible to copy and paste between two devices, for example when adding a client on a computer that has nothing in common with the phone.
 * Feature: inviteGroup has
   * Spec: An owner can create one link that many can use to join a channel. The owner chooses how many can join with it, at most 100, and it works for 7 days.
   * Spec: The owner sees how many have joined with the link, and can see the link again and close it at any time. There is at most one such link for each channel.
@@ -400,6 +406,7 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: recoveryCode has
   * Spec: A Snallian can create a recovery code, to print or keep in a safe place. Someone who has lost all clients writes it on the first page of snallo and gets in again.
   * Spec: There is one code at a time, so long that it cannot be guessed. It works once, and then the Snallian is offered a new one.
+  * Spec: It is written in the same way as in Feature: shortCode, but is longer, since it works without a limit in time. See Design: writableCodes.
   * Spec: A new code starts to work, and the one before stops working, when the Snallian has shown that the new one is saved, for example by writing the last characters of it.
   * Why: Otherwise someone could create a new code, close the page without saving it, and be left with a printed code that does not work.
   * Spec: The server saves only a hash of the code. All clients of the Snallian are told when a code is created or used.
@@ -446,6 +453,9 @@ What the end-user agreement needs, together with features in other sections. The
   * Goal: privacy
   * Goal: useItYourWay
 * Feature: pasteLink helps Goal: easyToJoin
+* Feature: shortCode helps
+  * Goal: easyToJoin
+  * Goal: easyToUse
 * Feature: inviteGroup helps Goal: easyToJoin
 * Feature: inviteGroup hurts Goal: kindness
 * Feature: userId helps
@@ -502,6 +512,7 @@ What the end-user agreement needs, together with features in other sections. The
   * Feature: userId
 * Feature: logOut requires Feature: clientKey
 * Feature: pasteLink requires Feature: inviteLink
+* Feature: shortCode requires Feature: pasteLink
 * Feature: userId requires Feature: inviteLink
 * Feature: clientKey requires Feature: inviteLink
 * Feature: addClient requires Feature: clientKey

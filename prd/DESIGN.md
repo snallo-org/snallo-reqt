@@ -97,6 +97,13 @@ Requirements and decisions at design level. First draft.
   * Spec: 5. Help (Hjälp): /snallo/help, putting snallo on the home screen, and how to speak snallo.
   * Spec: 6. About snallo (Om snallo): version, end-user agreement and security model.
   * Comment: On a wide screen the members can still be shown beside the channel.
+* Design: writableCodes has
+  * Spec: Codes are random and written in Crockford's base32: digits and capital letters without I, L, O and U, in groups of four with hyphens between. Each character is 5 bits.
+  * Spec: The code of an invitation has 12 characters, which is 60 bits. A recovery code has 16 characters, which is 80 bits.
+  * Spec: The link is the web address of snallo, followed by # and the code. The server makes a code uniform before it is hashed, so that all ways of writing it are the same code.
+  * Why: With 60 bits it takes almost two years to find a certain code from its hash, at 20 billion guesses in a second, and an invitation works for at most 7 days. With 9 characters it would take half an hour. Guessing at the server is much slower, since there is a limit for failed attempts.
+  * Why: What comes after # is not sent to the server when the page is loaded, so it does not end up in log files. It also cannot be mistaken for the path of a channel.
+  * Comment: There is no check character, since the server answers at once if a code is wrong.
 * Design: tagsById has
   * Spec: A tag in a snall is saved with the identifier of the Snallian, and not with the name or the userid.
   * Why: The tag is then right also after someone has changed name or userid.
@@ -116,6 +123,9 @@ Requirements and decisions at design level. First draft.
   * Feature: configureRecoveryCode
   * Feature: safeConfiguration
 * Design: purgeByRewrite implements Feature: purgeDeleted
+* Design: writableCodes implements
+  * Feature: shortCode
+  * Feature: recoveryCode
 * Design: tagsById implements Feature: tagSnallian
 * Screen: topRow implements
   * Feature: goToField
