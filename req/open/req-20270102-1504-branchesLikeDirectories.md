@@ -17,6 +17,43 @@ By the founder on 2027-01-02:
   - The one who creates it owns all that is new. It is saved as one single event, so that a crash cannot leave a half.
   - The new branch has no channel. Going there shows its content, and a channel can be created.
   - Someone who may not create anything there gets the same answer whether the branch exists or not. Otherwise it would be possible to find Private branches by guessing.
+- **A branch is closed upwards from the start.** Nobody gets in by being a member, or the owner, of the branch above. When there are roles, the owner can open a branch, so that it inherits
+  from the one above. So nothing changes for the channels of today, and nothing can be seen by mistake, such as `/friends/present-for-bo`.
+- **The data model and the rules for rights** below.
+
+## Data model
+
+Today a leaf has a path, an owner and members. That is divided into two:
+
+```scala
+case class Branch(id: BranchId, parent: Option[BranchId], name: String, earlierNames: Seq[String],
+                  owner: Option[SnallianId], members: Seq[SnallianId])
+case class Leaf(id: LeafId, branch: BranchId, name: String, leafType: LeafType)
+```
+
+- A path is not saved. It is worked out by following `parent` upwards. When a branch gets another name only one field is changed, and everything below follows. Earlier names are looked up one
+  branch at a time, so old links still work.
+- There are new events for branches in the registry. An event says only what happened, and does not have a copy of the whole branch.
+- Files from before can be read as they are: each old channel becomes a branch with a channel in it. If the branch gets the same identifier as the channel, then snalls, bookmarks and
+  invitations work without being written again.
+- The protocol gets a new version.
+- Direct messages are still an exception, since the two see the same channel at different paths.
+
+## Rights
+
+There are no roles yet, but the data model must not stand in the way of them (`Feature: namedRoles`, `Feature: pathRoles`).
+
+1. **One single function** answers all questions about what someone may do: `may(snallian, right, branch)`. Today the answer is spread over `canBeSeenBy`, `canInvite`, `isForEveryone` and others.
+   This is the most important one.
+2. **There are few rights, and they are saved by name:** read, write, invite, create, remove members, change roles, and see flagged snalls. More can be added later.
+3. **A right can be given, but never forbidden.** What someone may do is the sum of what the roles give, so it is easy to understand. Without the right to read there are no other
+   rights, and nobody can give away a right that they do not have.
+4. **Everyone is a group of its own, with rights:** read and write in `/snallo/help`, only read in `/open`, and nothing in Private branches, as in `Feature: channelKinds`.
+5. **Nothing about roles is saved yet.** The registry is a log of events, so that someone has got a role in a branch can be added later as a new event, without changing what is there.
+
+No role goes past the rules, not even for the person who runs snallo (`Feature: privateChannels`).
+
+`Feature: pathRoles` says today that a role also applies further down, unless another role is given there. It has to be changed, since a branch is closed until its owner opens it.
 
 ## Proposal
 
