@@ -57,6 +57,15 @@ Names and addresses:
 - There are no leaves directly under `/`. The files of the web client are there, such as `/main.js`. Today the server tells them from the tree since a path cannot have a dot, so when
   that changes it has to look for its own files first. Otherwise the web client stops working.
 
+What it changes in `Feature: goToField` and the menu (`Screen: mainMenu`):
+
+- One goes to a branch or a leaf, and not only to a channel. A branch with a channel shows the channel, and a branch without one shows its content.
+- A path that ends with `/`, such as `/friends/`, gives what is in that branch as suggestions, like the tab key in Linux.
+- The last choice in the list creates what was written: `/friends/party` a branch with a channel, and `/friends/shopping.todo` a to-do list.
+- Everything with something unread comes first, also what is further down in a branch.
+- The menu gets one more part: Show content (Visa innehåll).
+- Since the type is a part of the name, and the field matches any part of a path, writing `.todo` shows all to-do lists. No other filter is needed.
+
 ## Questions for the founder
 
 1. **The name of a channel.** There can be only one in each branch (founder). `.channel` or `.events`?
@@ -69,5 +78,13 @@ Names and addresses:
 4. **In which release?** `Feature: goToField` and `Feature: mainMenu` are planned for v0.4, and would have to be changed if this came later.
    *Suggestion:* divide v0.4. First branches, Go to and the menu, and then the recovery code, mail addresses and logging out.
 5. **Are the three points under "What to be careful about" right?**
+6. **Should the list in Go to be grouped by type?** An idea by the founder.
+   *Suggestion:* yes when nothing has been written: first Unread, and then one group for each type, such as Channels, People (direct messages) and To-do lists. It takes the place of the
+   groups of today: yours, direct messages, invited to, and for everyone. But when something has been written there is one list, with the best match first and an icon for the type. With
+   groups the best match could end up far down, and the headings take room on a phone where the keyboard covers half of the screen. In v0.4 the groups are Unread, Channels and People.
+7. **Should it say "New leaf" (Nytt löv) instead of "New channel" (Ny kanal) in the menu?** An idea by the founder.
+   *Suggestion:* yes, as one choice for everything that can be created. Then one chooses the type in plain words: a channel, and later a to-do list or a blog. Since there is only one channel in
+   each branch, a new channel gets a new branch of its own, and the others are created in the branch that is shown. Someone who is new does not know what a leaf is, so there is a line
+   below that says what it can be. To be decided: if "New branch" is needed too, for a branch without a channel.
 
 ## Discussion
