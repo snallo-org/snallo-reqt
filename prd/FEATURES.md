@@ -33,6 +33,7 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Comment: To be decided: which emojis there are. See also Design: emojiNames.
 * Feature: poll has
   * Spec: A Snallian can ask the members of a channel a question with alternatives. It is a snall of its own kind, and the members vote by tapping in it. The one who creates it chooses if one can vote for only one alternative or for several.
+  * Spec: The choice for creating one is called Ask the group (Fråga gruppen), and the snall itself is called a poll (omröstning).
   * Spec: The one who creates it chooses when the result is shown: at once, when one has voted, or when the poll is closed. It is when the poll is closed if nothing else is chosen. The same goes for the one who created it.
   * Spec: Everyone can always see how many have voted, and when the result will be shown.
   * Spec: The one who creates it chooses if it is shown who has voted for what. That is seen before voting. If names are not shown, it says that whoever runs the server can still find out.

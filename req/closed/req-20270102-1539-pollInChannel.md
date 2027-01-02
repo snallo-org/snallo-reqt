@@ -43,6 +43,7 @@ Accepted by the founder on 2027-01-02, with all the suggestions:
 2. A vote can be changed until the poll is closed, but not when the result is shown after voting.
 3. The one who creates the poll chooses if names are shown, and that is seen before voting.
 4. The question cannot be changed after the first vote. The poll can be closed or deleted.
-5. It is called poll, and is planned for v0.6 together with reactions.
+5. It is called poll (omröstning), and is planned for v0.6 together with reactions. The choice for creating one is called Ask the group (Fråga gruppen), since a vote can sound as if the
+   result has to be followed.
 
 The requirements are `Feature: poll`, `Design: responses` and `Design: oneRuleForRights`.
