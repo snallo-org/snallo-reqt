@@ -321,6 +321,7 @@ What the end-user agreement needs, together with features in other sections. The
   * Spec: Those who joined before this was built are asked once.
   * Comment: The founder has decided that nobody younger can join for now, since the consent of a parent would have to be checked in some way.
   * Comment: A Swedish law with an age limit for some online platforms has been proposed, from 2028. See SOU 2026:35. To be followed.
+  * Comment: Built in v0.3.11. Those who joined before are asked each time they open snallo until they answer, and can choose Not now. To be decided: what happens with someone who never answers, or who is too young.
 * Feature: announceToAll has
   * Spec: An admin can send an announcement to all Snallians, for example that the agreement will change or that something has happened to their data.
 * Feature: exportOwnData has
