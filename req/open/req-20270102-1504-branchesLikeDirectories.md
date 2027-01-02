@@ -2,7 +2,21 @@
 
 type: design, for `Feature: channelTree` and `Feature: goToField`
 
-**Status: an idea by the founder on 2027-01-02, with comments by an agent. Nothing is decided. To be sorted out before `Feature: goToField` is built.**
+**Status: an idea by the founder on 2027-01-02, with comments by an agent. Only what is under "Decided so far" is decided. To be sorted out before `Feature: goToField` is built.**
+
+## Decided so far
+
+By the founder on 2027-01-02:
+
+- **Members belong to the branch,** and not to each leaf. All leaves in a branch are shared by the same people, so that one invitation is enough for both the channel and the to-do list.
+  It has to be considered again together with roles (`Feature: namedRoles`, `Feature: pathRoles`).
+- **Branches are created along the way.** If someone creates `/friends/midsummer/planning.todo` and there is no `midsummer`, that branch is created too. There is no need for "New branch" in the menu.
+  - When new branches are needed, snallo asks first and says which ones. If there already is a branch with almost the same name, it says that too. A typing error would otherwise give a branch that
+    nobody wants.
+  - One has to own the last branch on the way that already exists. Top branches are never created like this.
+  - The one who creates it owns all that is new. It is saved as one single event, so that a crash cannot leave a half.
+  - The new branch has no channel. Going there shows its content, and a channel can be created.
+  - Someone who may not create anything there gets the same answer whether the branch exists or not. Otherwise it would be possible to find Private branches by guessing.
 
 ## Proposal
 
@@ -24,7 +38,7 @@ The Snallo Tree works like a file system. Today `/friends` is a branch and `/fri
 |---|---|
 | Show content (Visa innehåll) | `ls` |
 | Go to (Gå till) | `cd` |
-| New branch (Ny gren) | `mkdir` |
+| New leaf (Nytt löv), which also creates the branches that are needed | `mkdir -p` and `touch` |
 
 ## Why
 
@@ -85,6 +99,6 @@ What it changes in `Feature: goToField` and the menu (`Screen: mainMenu`):
 7. **Should it say "New leaf" (Nytt löv) instead of "New channel" (Ny kanal) in the menu?** An idea by the founder.
    *Suggestion:* yes, as one choice for everything that can be created. Then one chooses the type in plain words: a channel, and later a to-do list or a blog. Since there is only one channel in
    each branch, a new channel gets a new branch of its own, and the others are created in the branch that is shown. Someone who is new does not know what a leaf is, so there is a line
-   below that says what it can be. To be decided: if "New branch" is needed too, for a branch without a channel.
+   below that says what it can be.
 
 ## Discussion
