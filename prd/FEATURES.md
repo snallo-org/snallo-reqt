@@ -174,6 +174,8 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: choosePlace has
   * Spec: The path of the leaf that is shown can be seen at the top. When it is clicked, the leaves where the Snallian is a member and those in /snallo are shown, and the Snallian can choose another.
   * Spec: The path is also the address in the web browser. A leaf that the Snallian may not see gets the same answer as one that does not exist.
+  * Spec: That answer also says which Snallian the user is in this web browser, with name and userid, but never whose the address is.
+  * Why: The founder was one Snallian in one web browser and another in the next, and was surprised not to see a channel there.
   * Spec: It says "Go to:" to the left of the path.
   * Why: The first tester did not see that the path is a button for changing channel.
 * Feature: goToField has
