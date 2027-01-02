@@ -90,7 +90,7 @@ Requirements and decisions at design level. First draft.
   * Spec: The state of the connection is only shown when something is wrong.
 * Screen: mainMenu has
   * Spec: The menu has these parts, in this order:
-  * Spec: 1. This branch (Den här grenen): show content, members, invite someone, link for a group, change the name.
+  * Spec: 1. This branch (Den här grenen): show content, members, invite someone, link for a group, change the name, and later Ask the group (Fråga gruppen), see Feature: poll.
   * Spec: 2. New leaf (Nytt löv).
   * Spec: 3. You (Du): name, userid and identifier, clients, mail address and recovery code, change user, log out.
   * Spec: 4. Settings (Inställningar): language, and later notifications.
@@ -102,13 +102,16 @@ Requirements and decisions at design level. First draft.
   * Spec: A path is not saved. It is worked out by following the branches upwards, so only one field is changed when a branch gets another name. Earlier names are looked up one branch at a time.
   * Spec: Files from before are read as they are: an old channel becomes a branch with a channel in it. The branch gets the same identifier as the channel, so that invitations still work.
   * Spec: All branches and the leaf that are created at the same time are saved as one event.
+  * Spec: The name of the branch of a Snallian is always the userid, and its earlier names are the earlier userids. They are only saved in one place, see Feature: changeUserId.
   * Comment: Direct messages are an exception, since the two see the same channel at different paths.
   * Comment: When a path can have a dot, the server has to look for its own files first, such as /main.js.
 * Design: oneRuleForRights has
   * Spec: One single function answers all questions about what a Snallian may do in a branch.
   * Spec: Rights are saved by name: read, write, respond, invite, create, remove members, change roles, and see flagged snalls. To respond is to react and to vote, so that it is possible also for those who may not write.
-  * Spec: A right can be given but never forbidden, so what someone may do is the sum of what the roles give. Without the right to read there are no other rights, and nobody can give away a right that they do not have.
-  * Spec: Everyone is a group of its own: read and write in /snallo/help, only read in /open, and nothing in Private branches.
+  * Spec: A right can be given but never forbidden, so what someone may do is the sum of what the roles give. Nobody can give away a right that they do not have.
+  * Spec: Without the right to read there are no other rights, with one exception: someone with the right to see flagged snalls sees those, and nothing else. See Feature: flagSnall.
+  * Spec: Everyone is a group of its own: read, write and respond in /snallo, only read in /open, and nothing in Private branches.
+  * Comment: To be decided: if everyone can respond in /open too.
   * Why: Roles can then be added without changing what is saved, and it is easy to understand what someone may do.
   * Comment: Nothing about roles is saved until Feature: namedRoles is built. No role goes past the rules, not even for the person who runs snallo.
 * Design: responses has
@@ -122,6 +125,8 @@ Requirements and decisions at design level. First draft.
   * Spec: Codes are random and written in Crockford's base32: digits and capital letters without I, L, O and U, in groups of four with hyphens between. Each character is 5 bits.
   * Spec: The code of an invitation has 12 characters, which is 60 bits. A recovery code has 16 characters, which is 80 bits.
   * Spec: The link is the web address of snallo, followed by # and the code. The server makes a code uniform before it is hashed, so that all ways of writing it are the same code.
+  * Spec: The codes from before have 32 characters, where small and capital letters are different. They are left as they are, and so are their links with #invite=.
+  * Comment: To be decided: a slow hash, such as PBKDF2, which is built into the JVM. The time below is for one graphics card and the fast hash of today. Someone with a hundred of them, who has got hold of the files, could find a code while it still works. See Quality: serverLeakGivesNoLogin.
   * Why: With 60 bits it takes almost two years to find a certain code from its hash, at 20 billion guesses in a second, and an invitation works for at most 7 days. With 9 characters it would take half an hour. Guessing at the server is much slower, since there is a limit for failed attempts.
   * Why: What comes after # is not sent to the server when the page is loaded, so it does not end up in log files. It also cannot be mistaken for the path of a channel.
   * Comment: There is no check character, since the server answers at once if a code is wrong.

@@ -139,11 +139,13 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: branchMembers has
   * Spec: Members belong to the branch. All leaves in it are shared by the same people, so that one invitation is enough for all of them.
   * Spec: A branch is closed upwards: nobody gets in by being a member or the owner of the branch above.
+  * Comment: Where other features speak of the members, the owner, the name or an invitation of a channel, it is those of its branch when this is built.
   * Why: Nothing should be seen by mistake, such as /friends/present-for-bo.
 * Feature: newLeaf has
   * Spec: There is one choice for everything that can be created, called New leaf (Nytt löv). The Snallian chooses the type in plain words, such as a channel, and a line below says what a leaf can be.
-  * Spec: A new channel gets a new branch of its own. Other leaves are created in the branch that is shown.
-  * Spec: Branches that are missing on the way are created too. snallo then asks first, says which ones are new, and if there already is one with almost the same name.
+  * Spec: Leaves are created in the branch that is shown. But if it already has a channel, a new channel gets a new branch of its own.
+  * Spec: Branches that are missing on the way are created too. snallo then asks first, says which ones are new, and if there already is one with almost the same name that the Snallian may see.
+  * Comment: Branches have to be counted in the limit for how much one Snallian can own. See Quality: limitsAgainstMisuse.
   * Spec: The Snallian has to own the last branch on the way that already exists, and owns all that is new. Top branches are never created like this.
   * Spec: Someone who may not create anything there gets the same answer whether the branch exists or not.
   * Why: A typing error would otherwise give a branch that nobody wants, and it should not be possible to find Private branches by guessing.
@@ -184,8 +186,8 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Why: It is quick also when there are many channels. It takes the place of the list in Feature: choosePlace.
 * Feature: mainMenu has
   * Spec: Everything that can be done in snallo is found in one menu with submenus, and never more than two levels.
-  * Spec: Where there is a command in Linux that does the same, it is shown in grey to the right, like a keyboard shortcut: ls for Show content, and cd for Go to.
-  * Comment: To be tried with someone who does not know Linux.
+  * Spec: Where there is a command in Linux that does the same, it is shown in grey to the right, like a keyboard shortcut, such as ls for Show content.
+  * Comment: To be tried with someone who does not know Linux. Go to is like cd, but is not in the menu, since the field is always at the top.
   * Why: There will be more and more functions, and they need a place without making the rest crowded.
   * Comment: What is hidden in a menu is used less. See Quality: commonThingsNear.
 * Feature: unreadSnalls has
@@ -207,9 +209,9 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Why: Everyone who reads has accepted the end-user agreement, and it is harder for AI bots to train on what people write.
   * Comment: The same goes for blogs and other leaves. To be decided: who can write in other Open channels.
 * Feature: namedRoles has
-  * Spec: An owner can create roles for a channel, name them, and choose the rights of each role. A member has the rights of the roles that the member has been given.
-  * Spec: A channel always has an owner, and the rights of an owner cannot be removed by changing a role.
-  * Example: Rights can be to read, write, invite, see flagged snalls, remove members and change roles.
+  * Spec: An owner can create roles for a branch, name them, and choose the rights of each role. A member has the rights of the roles that the member has been given.
+  * Spec: A branch always has an owner, and the rights of an owner cannot be removed by changing a role.
+  * Comment: The rights are listed in Design: oneRuleForRights.
 * Feature: directMessage has
   * Spec: Two Snallians can snall each other directly, in a linked channel: one single leaf that each of them sees under their own branch. For Alma it is /snallian/alma/dm/bo, and for Bo it is /snallian/bo/dm/alma.
   * Spec: One of them asks, and the other answers yes or no. Nobody can write before the answer is yes. The question has no text of its own, only the name of the one who asks.
@@ -474,7 +476,7 @@ What the end-user agreement needs, together with features in other sections. The
   * Spec: A Snallian who has neither a mail address nor a recovery code sees a dot at the button for the menu, and then at the empty field for the mail address. It does not look like the dot for unread snalls.
   * Spec: There it says that someone who loses all clients cannot get in again on their own, and that a mail address or a recovery code helps.
   * Spec: The dot goes away when the Snallian has one of them, or has answered that it is fine without.
-  * Spec: The same dot is shown when it is time to replace a recovery code. It goes away when the Snallian has a new code, or has answered that the old one is kept. Then it comes back after as many days again.
+  * Spec: The same dot is shown when it is time to replace a recovery code, and then at the recovery code. It goes away when the Snallian has a new code, or has answered that the old one is kept. Then it comes back after as many days again.
   * Why: Joining should be easy, so this is not asked then. But it should not come as a surprise when a phone is lost.
 * Feature: todoList has
   * Spec: A place in the tree can be a shared to-do list, where Snallians add items and mark them as done.

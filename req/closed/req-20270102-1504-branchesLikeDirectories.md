@@ -53,7 +53,7 @@ There are no roles yet, but the data model must not stand in the way of them (`F
 
 No role goes past the rules, not even for the person who runs snallo (`Feature: privateChannels`).
 
-`Feature: pathRoles` says today that a role also applies further down, unless another role is given there. It has to be changed, since a branch is closed until its owner opens it.
+`Feature: pathRoles` said before that a role also applies further down, unless another role is given there. It has been changed, since a branch is closed until its owner opens it.
 
 ## Proposal
 
