@@ -507,6 +507,7 @@ What the end-user agreement needs, together with features in other sections. The
   * Spec: There it says that someone who loses all clients cannot get in again on their own, and that a mail address or a recovery code helps.
   * Spec: The dot goes away when the Snallian has one of them, or has answered that it is fine without.
   * Comment: Built in two steps, decided by the founder on 2027-01-02. First only for the mail address, with the dot at the button for the settings until there is a menu. What is said here about a recovery code is added together with Feature: recoveryCode.
+  * Comment: The first step is built in v0.3.8. The dot is a ring, so that it also looks different without colours. The answer that it is fine without is only kept in the web browser, so each client asks once.
   * Spec: The same dot is shown when it is time to replace a recovery code, and then at the recovery code. It goes away when the Snallian has a new code, or has answered that the old one is kept. Then it comes back after as many days again.
   * Why: Joining should be easy, so this is not asked then. But it should not come as a surprise when a phone is lost, or when the web browser has been reset and the key is gone.
 * Feature: todoList has
