@@ -49,6 +49,14 @@ What to be careful about:
 3. **When a branch gets another name, everything below it moves,** and old links still have to work. It can be done as for `Feature: changeUserId`: one single event is saved, and all
    paths follow from it.
 
+Names and addresses:
+
+- The name of a leaf is an ordinary name, a dot and a type that snallo knows, such as `shopping-20270112.todo`. The name of a branch never has a dot.
+- A dot is allowed in web addresses, so a leaf looks the same there: `https://app.snallo.org/friends/all/shopping-20270112.todo`.
+- With this rule no name ends with a dot, which many apps leave out when they make a link of a text. And no name is only `.` or `..`, which web browsers read as "here" and "one level up".
+- There are no leaves directly under `/`. The files of the web client are there, such as `/main.js`. Today the server tells them from the tree since a path cannot have a dot, so when
+  that changes it has to look for its own files first. Otherwise the web client stops working.
+
 ## Questions for the founder
 
 1. **The name of a channel.** There can be only one in each branch (founder). `.channel` or `.events`?
