@@ -380,6 +380,7 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: avoidDoubleAccounts has
   * Spec: The page for someone who is new asks if the person already is on snallo, and then shows how to add a client instead. The link is not used up by that, and can be used afterwards to join the channel.
   * Why: Someone who uses snallo on a phone and opens a link for a group on a computer could otherwise become one more Snallian by mistake, which is confusing for everyone.
+  * Comment: Built in v0.3.10. Someone who has no client left is led to the way back with a mail address.
   * Comment: It is about mistakes. Someone who wants to be more than one Snallian does it with Feature: switchUser.
 * Feature: warnInsideApp has
   * Spec: When snallo can tell that a link has opened inside another app, such as a chat, it says so clearly before the button for joining, and how to open the link in the usual web browser.
