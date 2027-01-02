@@ -26,6 +26,7 @@ The order was decided by the founder on 2027-01-01. It may change.
   * Feature: homeScreenHelp
   * Feature: greetNewSnallian
   * Feature: recoveryCode
+  * Feature: configureRecoveryCode
   * Feature: severalMailAddresses
   * Feature: remindWayBack
   * Feature: adminLinkSeen

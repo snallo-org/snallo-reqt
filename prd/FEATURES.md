@@ -403,7 +403,9 @@ What the end-user agreement needs, together with features in other sections. The
   * Spec: The server saves only a hash of the code. All clients of the Snallian are told when a code is created or used.
   * Spec: A Snallian can have a mail address, a recovery code, both or none of them.
   * Why: It works without giving snallo a mail address, and without a mail provider.
-  * Comment: To be decided: if a code has to be replaced after a time, such as 100 days. It is then harder to use an old one that somebody has found, but one that is printed may have stopped working when it is needed.
+  * Spec: A code stops working after a time, see Feature: configureRecoveryCode, and then has to be replaced by a new one. The Snallian is told when creating it which day it stops working.
+  * Why: It is then harder to use an old one that somebody has found.
+  * Comment: One that is printed may have stopped working when it is needed. To be decided: how the Snallian is reminded before that, for example in the same way as in Feature: remindWayBack.
   * Comment: To be balanced: whoever finds the code can get in as the Snallian, who has to be told that.
 * Feature: remindWayBack has
   * Spec: A Snallian who has neither a mail address nor a recovery code sees a dot at the button for the menu, and then at the empty field for the mail address. It does not look like the dot for unread snalls.
@@ -501,7 +503,9 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: userId requires Feature: inviteLink
 * Feature: clientKey requires Feature: inviteLink
 * Feature: addClient requires Feature: clientKey
-* Feature: recoveryCode requires Feature: addClient
+* Feature: recoveryCode requires
+  * Feature: addClient
+  * Feature: configureRecoveryCode
 * Feature: severalMailAddresses requires
   * Feature: mailAddress
   * Feature: wayBack
@@ -561,6 +565,8 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: configureUserIdChange has
   * Spec: An admin can set how many days there have to be between two changes of a userid. It is 7 if nothing else is set. The same number is used for changes of a name.
   * Why: Each earlier userid is taken for ever, and it is confusing if people change often.
+* Feature: configureRecoveryCode has
+  * Spec: An admin can set how many days a recovery code works after it has been created. It is 100 if nothing else is set.
 * Feature: safeConfiguration has
   * Spec: Everything has a default value that suits a developer. If a setting is unknown or has a value that is not allowed, the server does not start, and says which setting is wrong.
   * Why: A misspelled setting should not pass unnoticed.
@@ -568,6 +574,8 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: configureServer helps Goal: easyToMaintain
 * Feature: configurePurge helps Goal: trustedByUsers
 * Feature: configureUserIdChange helps Goal: easyToMaintain
+* Feature: configureRecoveryCode helps Goal: privacy
 * Feature: safeConfiguration helps Goal: easyToMaintain
 * Feature: configurePurge requires Feature: safeConfiguration
 * Feature: configureUserIdChange requires Feature: safeConfiguration
+* Feature: configureRecoveryCode requires Feature: safeConfiguration
