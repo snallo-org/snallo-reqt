@@ -87,7 +87,7 @@ The rules of the server are tested without a network, in
 * Test: notifyNewSnall has
   * Spec: A Snallian turns on notifications in the settings, and is told if the web browser does not allow it. When another Snallian has written a snall that is not read within a few seconds, one notification is sent to each client that wants it. It does not say who, what or where. When it is turned off, nothing more is sent.
   * Spec: Nobody is notified about their own snalls, or about what has been read on another client or has been deleted.
-  * Spec: What is sent to the company behind the web browser is empty, and only goes to addresses at the known companies.
+  * Spec: What is sent to the company behind the web browser is encrypted as in the standard, is always the same, and only goes to addresses at the known companies.
 * Test: updateOwnSnall has
   * Spec: A Snallian changes a snall, and the others see the new text and that it has been changed.
 * Test: deleteOwnSnall has
