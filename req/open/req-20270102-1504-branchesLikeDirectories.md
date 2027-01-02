@@ -1,0 +1,65 @@
+# Branches like directories, and leaves like files
+
+type: design, for `Feature: channelTree` and `Feature: goToField`
+
+**Status: an idea by the founder on 2027-01-02, with comments by an agent. Nothing is decided. To be sorted out before `Feature: goToField` is built.**
+
+## Proposal
+
+The Snallo Tree works like a file system. Today `/friends` is a branch and `/friends/all` is a leaf, and nothing can be below a leaf.
+
+- A **branch** is like a directory. Every branch can have both leaves and other branches in it.
+- A **leaf** is like a file. It has a name and a type, and nothing can be below it. The type is the last part of the name, such as `shopping-20270112.todo`.
+- What is a channel today becomes a branch with a leaf of the type `channel` in it. The address is the same as before: going to `/friends/all` shows the channel in that branch.
+- To create a branch is an event with a time in the branch above it. After that the new branch is there.
+
+```
+/friends/                    no channel, only branches
+  all/                       a channel, and the branches and leaves below
+    shopping-20270112.todo   a to-do list
+    planning/                a branch with a channel of its own
+```
+
+| In the menu | As in Linux |
+|---|---|
+| Show content (Visa innehåll) | `ls` |
+| Go to (Gå till) | `cd` |
+| New branch (Ny gren) | `mkdir` |
+
+## Why
+
+- There is one simple idea for the whole tree, which many already know from files.
+- A branch can get a to-do list (`Feature: todoList`) or a blog (`Feature: blog`) beside its channel, and a group can have branches for different things.
+- Going somewhere, showing what is there and creating something belong together. They are needed in both the menu and the terminal client.
+
+## Comments by the agent
+
+What is easy:
+
+- All addresses that exist today stay the same.
+- A name cannot have a dot today, so a dot always means a leaf. A leaf and a branch can then never be mistaken for each other.
+- The server has saved when each channel was created, so that can be shown for old channels too.
+
+What to be careful about:
+
+1. **Only what one may see is shown.** A Private channel gives the same answer as one that does not exist. If Alma creates `/friends/present-for-bo`, Bo must not see the name, neither
+   in the list nor as an event. And the content of `/snallian` must not be a list of all Snallians. So the content has to be worked out for each Snallian.
+2. **Being a member is not inherited, to begin with.** A member of `/friends/all` is not a member of `/friends/all/planning`. Inheritance belongs to `Feature: pathRoles`. The owner of a
+   branch can create branches in it.
+3. **When a branch gets another name, everything below it moves,** and old links still have to work. It can be done as for `Feature: changeUserId`: one single event is saved, and all
+   paths follow from it.
+
+## Questions for the founder
+
+1. **The name of a channel.** There can be only one in each branch (founder). `.channel` or `.events`?
+   *Suggestion:* the type is `channel`, since a to-do list also consists of events. As there is only one, the name is always the same, such as `snalls.channel`, and nobody has to choose it.
+2. **Should the channel be hidden in the list, like files in Linux that begin with a dot?** The founder is not sure.
+   *Suggestion:* no. A branch with hundreds of snalls would look empty, and there would be one more thing to explain. Show it first in the list, with the number of unread snalls.
+3. **Should the menu show the Linux commands, such as "Show content (ls)"?** An idea by the founder.
+   *Suggestion:* yes, but in grey to the right, in the way that menus show keyboard shortcuts, and not in the name itself. Those who know Linux recognize them, and others can ignore them.
+   Try it with someone who does not know Linux.
+4. **In which release?** `Feature: goToField` and `Feature: mainMenu` are planned for v0.4, and would have to be changed if this came later.
+   *Suggestion:* divide v0.4. First branches, Go to and the menu, and then the recovery code, mail addresses and logging out.
+5. **Are the three points under "What to be careful about" right?**
+
+## Discussion
