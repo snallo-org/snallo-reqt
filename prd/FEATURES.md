@@ -31,6 +31,7 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Spec: All of them are positive, and show different kinds of kindness.
   * Spec: Snallians can take back a reaction. A reaction does not make anything unread.
   * Comment: To be decided: which emojis there are. See also Design: emojiNames.
+  * Comment: The founder said on 2027-01-02 that selected emojis can come early, while pictures and video wait. See req-20270102-2205-pictures.md in req/open.
 * Feature: poll has
   * Spec: A Snallian can ask the members of a channel a question with alternatives. It is a snall of its own kind, and the members vote by tapping in it. The one who creates it chooses if one can vote for only one alternative or for several.
   * Spec: The choice for creating one is called Ask the group (Fråga gruppen), and the snall itself is called a poll (omröstning).
