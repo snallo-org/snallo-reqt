@@ -493,13 +493,17 @@ What the end-user agreement needs, together with features in other sections. The
   * Why: It works without giving snallo a mail address, and without a mail provider.
   * Spec: A code works until it has been used or replaced, however old it is. After a time the Snallian is reminded to replace it, see Feature: configureRecoveryCode and Feature: remindWayBack.
   * Why: A code that is printed should work on the day when it is needed. To replace it now and then makes it harder to use an old one that somebody has found.
+  * Spec: The web browser can offer to save the code among its passwords, when it is created and when it is used. When the code has been used or replaced, the new one is saved there instead.
+  * Why: "Refresh Firefox" removes the key but keeps the passwords, and passwords can be synchronized between the computers of the Snallian. It happened to the founder on 2027-01-02, who got in again by mail.
+  * Comment: To be tried in each web browser: that it offers to save the code, and does not keep an old one. Whoever can read the passwords in the web browser can then get in, which the Snallian has to be told.
   * Comment: To be balanced: whoever finds the code can get in as the Snallian, who has to be told that.
 * Feature: remindWayBack has
   * Spec: A Snallian who has neither a mail address nor a recovery code sees a dot at the button for the menu, and then at the empty field for the mail address. It does not look like the dot for unread snalls.
   * Spec: There it says that someone who loses all clients cannot get in again on their own, and that a mail address or a recovery code helps.
   * Spec: The dot goes away when the Snallian has one of them, or has answered that it is fine without.
+  * Comment: Built in two steps, decided by the founder on 2027-01-02. First only for the mail address, with the dot at the button for the settings until there is a menu. What is said here about a recovery code is added together with Feature: recoveryCode.
   * Spec: The same dot is shown when it is time to replace a recovery code, and then at the recovery code. It goes away when the Snallian has a new code, or has answered that the old one is kept. Then it comes back after as many days again.
-  * Why: Joining should be easy, so this is not asked then. But it should not come as a surprise when a phone is lost.
+  * Why: Joining should be easy, so this is not asked then. But it should not come as a surprise when a phone is lost, or when the web browser has been reset and the key is gone.
 * Feature: todoList has
   * Spec: A place in the tree can be a shared to-do list, where Snallians add items and mark them as done.
   * Comment: An idea.
@@ -601,9 +605,7 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: severalMailAddresses requires
   * Feature: mailAddress
   * Feature: wayBack
-* Feature: remindWayBack requires
-  * Feature: mailAddress
-  * Feature: recoveryCode
+* Feature: remindWayBack requires Feature: mailAddress
 * Feature: adminLinkSeen requires Feature: addClient
 * Feature: wayBack requires
   * Feature: mailAddress

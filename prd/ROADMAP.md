@@ -9,15 +9,16 @@ The order was decided by the founder on 2027-01-01, and changed on 2027-01-02. I
 * Release: notifications has
   * Gist: The next v0.3: nobody has to look at snallo all the time to see if there is something new.
   * Comment: Moved from v0.6 to as early as possible by the founder on 2027-01-02, since people otherwise miss snalls.
-  * Comment: In this order. openOffline comes first, since notifications need the same service worker.
-  * Feature: openOffline
+  * Comment: In this order. openOffline came first, since notifications need the same service worker, and is in use since v0.3.4.
   * Feature: notifyNewSnall
   * Feature: notifyOnIPhone
 
 * Release: v031 has
-  * Gist: The rest of v0.3: it is easier to join.
+  * Gist: The rest of v0.3: it is easier to join, and to get in again.
   * Comment: changeUserId, configureUserIdChange and changeName were planned for this release, but are in use since v0.3.0.
   * Comment: purgeDeleted was planned for this release, but is in use since v0.2.5. Backups that are kept for a shorter time (Quality: backupsExpire) are not ready. What was deleted first, on 2026-12-31, has to be gone from them on 2027-03-31.
+  * Comment: remindWayBack was planned for v0.5. The founder decided on 2027-01-02 that it comes directly after the notifications, first only for the mail address.
+  * Feature: remindWayBack
   * Feature: simpleJoin
   * Feature: confirmAge
   * Feature: avoidDoubleAccounts
@@ -42,7 +43,6 @@ The order was decided by the founder on 2027-01-01, and changed on 2027-01-02. I
   * Feature: recoveryCode
   * Feature: configureRecoveryCode
   * Feature: severalMailAddresses
-  * Feature: remindWayBack
   * Feature: adminLinkSeen
   * Feature: logOut
 

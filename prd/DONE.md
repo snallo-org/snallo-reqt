@@ -44,7 +44,7 @@ Features per finished release. They are defined in [FEATURES.md](FEATURES.md).
   * Feature: purgeDeleted
   * Feature: configurePurge
 * Release: v030 has
-  * Gist: v0.3.0 to v0.3.3: Snallians can change their userid and name, times have 24 hours, and it is easy to see that the client is not connected. In use since 2027-01-02.
+  * Gist: v0.3.0 to v0.3.4: Snallians can change their userid and name, times have 24 hours, it is easy to see that the client is not connected, and snallo can be opened then too. In use since 2027-01-02.
   * Comment: Also a line that says who one is in this web browser, at an address that one cannot see (Feature: choosePlace).
   * Comment: Also a correction for the bug oldClientNotTold.
   * Feature: changeUserId
@@ -52,6 +52,7 @@ Features per finished release. They are defined in [FEATURES.md](FEATURES.md).
   * Feature: configureUserIdChange
   * Feature: clock24Hours
   * Feature: offlineMode
+  * Feature: openOffline
 
 * Release: alpha precedes Release: v020
 * Release: v020 precedes Release: v021
