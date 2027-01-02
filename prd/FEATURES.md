@@ -623,6 +623,19 @@ What the end-user agreement needs, together with features in other sections. The
   * Spec: The user can choose in the settings to see times with AM and PM instead. The choice is kept by the client.
   * Why: Some are used to AM and PM.
   * Comment: Can wait until someone asks for it, since each setting makes the settings harder to read.
+* Feature: offlineMode has
+  * Spec: When the client is not connected it is easy to see: the text at the top is red and bold with a symbol, and the field for writing has a red border. It does not depend on the colour alone.
+  * Spec: The text stays the same until the client is connected again, also while it tries. An interruption of a second or so is not shown in red.
+  * Spec: New snalls can still be written. They wait in the client, also if the page is closed, and are sent in order when the client is connected again.
+  * Spec: A snall that waits has a dashed border, a clock and the text "Not sent yet" (Inte skickat än). It is not red, since that is for a snall that the server has refused.
+  * Spec: The client notices at once when the web browser tells that the network is gone.
+  * Comment: Since alpha, snalls wait and are sent later, see Design: unsentIsKept. But it is shown in small grey text, and it can take almost a minute before the client notices.
+  * Comment: To change or delete a snall, and to invite someone, still needs a connection.
+  * Why: Those who write should know whether others can see it, and be able to go on writing anyway.
+* Feature: openOffline has
+  * Spec: snallo can be opened, or loaded again, without a connection, and shows what the client already knows.
+  * Comment: The page comes from the server, so today it cannot be opened without a connection. Needs a service worker, and a decision about what is kept in the client.
+  * Why: Phones often close web pages, and then nothing can be read or written until the network is back.
 * Feature: newVersion has
   * Spec: When the server has a new version of snallo, the web client loads itself again. Nothing that the user is writing is lost.
   * Spec: The client shows its version, and in the settings also exactly which build it is.
@@ -639,7 +652,13 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: terminalClient helps Goal: useItYourWay
 * Feature: clock24Hours helps Goal: easyToUse
 * Feature: chooseClock helps Goal: useItYourWay
+* Feature: offlineMode helps
+  * Goal: stayInTouch
+  * Goal: easyToUse
+* Feature: openOffline helps Goal: stayInTouch
 * Feature: chooseLanguage requires Feature: webClient
+* Feature: offlineMode requires Feature: webClient
+* Feature: openOffline requires Feature: offlineMode
 * Feature: clock24Hours requires Feature: webClient
 * Feature: chooseClock requires Feature: clock24Hours
 * Feature: newVersion helps Goal: easyToMaintain
