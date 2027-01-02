@@ -43,7 +43,14 @@ Features per finished release. They are defined in [FEATURES.md](FEATURES.md).
   * Comment: Also corrections for the bugs settingsShake and scrollBehindBox.
   * Feature: purgeDeleted
   * Feature: configurePurge
+* Release: v030 has
+  * Gist: v0.3.0: Snallians can change their userid and name. In use since 2027-01-02.
+  * Comment: Also a line that says who one is in this web browser, at an address that one cannot see (Feature: choosePlace).
+  * Feature: changeUserId
+  * Feature: changeName
+  * Feature: configureUserIdChange
 
 * Release: alpha precedes Release: v020
 * Release: v020 precedes Release: v021
 * Release: v021 precedes Release: v025
+* Release: v025 precedes Release: v030

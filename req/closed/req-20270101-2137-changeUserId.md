@@ -3,7 +3,7 @@
 type: design, for `Feature: changeUserId` and `Feature: configureUserIdChange`
 
 **Status: accepted by the founder on 2027-01-01, see Decision below. Written by an agent from the code of v0.2.6. Built in v0.3.0
-on 2027-01-02, see Differences in what was built below. Not in use yet.**
+and in use since 2027-01-02, see Differences in what was built below.**
 
 ## The difficulty
 

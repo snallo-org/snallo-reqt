@@ -6,18 +6,15 @@ Snalls are not end-to-end encrypted in any of these releases: whoever runs the s
 
 The order was decided by the founder on 2027-01-01, and changed on 2027-01-02. It may change again.
 
-* Release: v030 has
-  * Gist: v0.3: it is easier to join.
-  * Comment: The order is decided: first changeUserId, configureUserIdChange and changeName, and then the page for joining.
+* Release: v031 has
+  * Gist: The rest of v0.3: it is easier to join.
+  * Comment: changeUserId, configureUserIdChange and changeName were planned for this release, but are in use since v0.3.0.
   * Comment: purgeDeleted was planned for this release, but is in use since v0.2.5. Backups that are kept for a shorter time (Quality: backupsExpire) are not ready. What was deleted first, on 2026-12-31, has to be gone from them on 2027-03-31.
   * Feature: simpleJoin
   * Feature: confirmAge
   * Feature: avoidDoubleAccounts
   * Feature: warnInsideApp
   * Feature: shortCode
-  * Feature: changeUserId
-  * Feature: changeName
-  * Feature: configureUserIdChange
 
 * Release: v040 has
   * Gist: v0.4: a tree that works like files and directories, and a menu with room for more.
@@ -65,8 +62,8 @@ The order was decided by the founder on 2027-01-01, and changed on 2027-01-02. I
   * Feature: pathRoles
   * Feature: privateChannels
 
-* Release: v025 precedes Release: v030
-* Release: v030 precedes Release: v040
+* Release: v030 precedes Release: v031
+* Release: v031 precedes Release: v040
 * Release: v040 precedes Release: v050
 * Release: v050 precedes Release: v060
 * Release: v060 precedes Release: v070
