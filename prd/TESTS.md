@@ -26,6 +26,8 @@ The rules of the server are tested without a network, in
   * Comment: Not built yet.
 * Test: chooseLanguage has
   * Spec: The web client starts in the language of the web browser. When the user has chosen another it is still used after the page has been loaded again, and what the user was writing is not lost.
+* Test: clock24Hours has
+  * Spec: In a web browser set to American English, times are shown with 24 hours, both in English and in Swedish.
 * Test: addOwnClient has
   * Spec: A Snallian adds one more client, and new snalls are shown on both.
 * Test: newPhone has
@@ -123,6 +125,7 @@ Ideas, not planned for a release.
 * Test: narrowAndWide verifies Feature: webClient
 * Test: commonThingsNear verifies Quality: commonThingsNear
 * Test: chooseLanguage verifies Feature: chooseLanguage
+* Test: clock24Hours verifies Feature: clock24Hours
 * Test: comeBackLater verifies Feature: savedHistory
 * Test: linkWorksOnce verifies Feature: inviteLink
 * Test: newPhone verifies Feature: addClient
