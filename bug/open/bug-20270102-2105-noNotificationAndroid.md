@@ -1,6 +1,6 @@
 # No notification in Firefox on Android
 
-version: v0.3.5
+version: v0.3.5 and v0.3.6
 
 ## What happens
 
@@ -24,3 +24,7 @@ Notifications are on in Firefox on Android. When someone else writes a snall, no
 - Tests: they use Chrome on a computer, where empty messages work, and an imitated push service. An agent has sent both an empty and an encrypted message by way of the real service of Mozilla,
   and both arrived. That does not show what Firefox on Android does with them.
 - Corrected in 33d4b76, which is v0.3.6: what is sent is one word that is always the same, and encrypted. To be closed when the founder has got a notification on the phone.
+- With v0.3.6 the founder got a notification in Firefox on Ubuntu, but still not on Android. The server had no keys from the phone, although v0.3.6 had been opened there.
+- Cause, probably: Firefox on Android does not tell which key of the server an address was made for (`appServerKey = null` in `WebPushEngineIntegration.kt`). Then the web client took the address
+  for one with another key, removed it and asked for a new one, each time it was opened. It seems to stop somewhere there on the phone, before the keys are sent. Exactly where is not known.
+- Corrected in cca1831, which is v0.3.7: the web client remembers the key itself, and keeps the address. The tests now also imitate a web browser that does not tell its key.
