@@ -84,6 +84,10 @@ The rules of the server are tested without a network, in
   * Spec: While the server is stopped, a Snallian opens snallo again, goes to a channel and writes a snall, which is shown as not sent yet, also after the page is loaded again. The client says that earlier snalls and members are shown when it is connected. When the server is back the snall is sent, and everything is shown.
   * Spec: The client keeps nothing of what others have written, and not their names.
   * Spec: A client that is going to load itself again for a new version waits while the server is stopped.
+* Test: notifyNewSnall has
+  * Spec: A Snallian turns on notifications in the settings, and is told if the web browser does not allow it. When another Snallian has written a snall that is not read within a few seconds, one notification is sent to each client that wants it. It does not say who, what or where. When it is turned off, nothing more is sent.
+  * Spec: Nobody is notified about their own snalls, or about what has been read on another client or has been deleted.
+  * Spec: What is sent to the company behind the web browser is empty, and only goes to addresses at the known companies.
 * Test: updateOwnSnall has
   * Spec: A Snallian changes a snall, and the others see the new text and that it has been changed.
 * Test: deleteOwnSnall has
@@ -177,6 +181,9 @@ Ideas, not planned for a release.
 * Test: openOffline verifies
   * Feature: openOffline
   * Feature: newVersion
+* Test: notifyNewSnall verifies
+  * Feature: notifyNewSnall
+  * Quality: dataOnlyForSnallo
 * Test: addOwnClient verifies Feature: addClient
 * Test: updateOwnSnall verifies
   * Feature: editSnall

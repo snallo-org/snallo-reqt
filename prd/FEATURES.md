@@ -207,7 +207,9 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Why: People miss snalls if they have to open snallo to see if there is something new.
   * Comment: First for Android, Windows and Ubuntu. The same standard is used in all web browsers. On a computer the web browser usually has to be running, which is not tried yet.
   * Comment: Was named notifyWhenClosed until 2027-01-02.
-  * Comment: Web browsers get them by way of servers of Apple, Google, Mozilla and others. That is one more exception in Quality: dataOnlyForSnallo, which has to say so when this is built.
+  * Spec: If the snall has been read on any client within a few seconds, there is no notification. There is at least a minute between two notifications, and a new one replaces the one before.
+  * Spec: A tap on the notification goes to where snallo is already open, if it is. Otherwise snallo is opened.
+  * Comment: Web browsers get them by way of servers of Apple, Google, Mozilla or Microsoft. See Quality: dataOnlyForSnallo.
 * Feature: notifyOnIPhone has
   * Spec: Notifications can also be used on an iPhone, when snallo has been put on the home screen and is opened from there.
   * Comment: An iPhone only allows notifications for a page on the home screen. Such a page may have a storage of its own, and then needs a link of its own. To be tried on a real iPhone first.
@@ -386,6 +388,7 @@ What the end-user agreement needs, together with features in other sections. The
 * Feature: homeScreenHelp has
   * Spec: The help tells how to put snallo on the home screen of a phone, with advice for the web browser that is used. Where the web browser allows it, there is a button that does it.
   * Comment: An iPhone never lets a page ask. An icon there may open without the key, and the advice then has to say how to get in.
+  * Comment: In Swedish, Firefox on Android calls it "Lägg till app på startskärmen".
 * Feature: switchUser has
   * Spec: A person can be more than one Snallian, for example one for studies, one for work and one for gaming, and change between them in the same client. Each of them has its own userid, channels and memberships, like any other Snallian.
   * Spec: It is done on purpose: a Snallian chooses to create one more user, and does not need an invitation from anyone else for that. There is a limit, to begin with 5 for each person.
