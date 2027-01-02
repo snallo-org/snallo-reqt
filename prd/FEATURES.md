@@ -625,9 +625,9 @@ What the end-user agreement needs, together with features in other sections. The
   * Comment: Can wait until someone asks for it, since each setting makes the settings harder to read.
 * Feature: offlineMode has
   * Spec: When the client is not connected it is easy to see: the text at the top is red and bold with a symbol, and the field for writing has a red border. It does not depend on the colour alone.
-  * Spec: The text stays the same until the client is connected again, also while it tries. An interruption of a second or so is not shown in red.
+  * Spec: The text is "Not connected, trying again" (Ej ansluten, försöker igen). It stays the same until the client is connected again, also while it tries. An interruption of a second or so is not shown in red.
   * Spec: New snalls can still be written. They wait in the client, also if the page is closed, and are sent in order when the client is connected again.
-  * Spec: A snall that waits has a dashed border, a clock and the text "Not sent yet" (Inte skickat än). It is not red, since that is for a snall that the server has refused.
+  * Spec: A snall that waits has a dashed border, a clock and the text "Not sent yet" (Ej skickat än). It is not red, since that is for a snall that the server has refused, which says "Could not be sent" (Kunde ej skickas).
   * Spec: The client notices at once when the web browser tells that the network is gone.
   * Comment: An interruption is shown in red after about two seconds. They are counted again from when the user comes back to snallo, since a phone often loses the connection while it sleeps and gets it back in a moment.
   * Comment: If the network stops working without the web browser telling it, it can still take almost a minute before the client notices, or about eight seconds if the user writes something.
