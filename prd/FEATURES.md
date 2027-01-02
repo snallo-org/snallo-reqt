@@ -210,6 +210,7 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Spec: If the snall has been read on any client within a few seconds, there is no notification. There is at least a minute between two notifications, and a new one replaces the one before.
   * Spec: A tap on the notification goes to where snallo is already open, if it is. Otherwise snallo is opened.
   * Comment: Web browsers get them by way of servers of Apple, Google, Mozilla or Microsoft. See Quality: dataOnlyForSnallo.
+  * Comment: In Firefox on Android it can take some minutes when the phone is not used. The first one took about two.
 * Feature: notifyOnIPhone has
   * Spec: Notifications can also be used on an iPhone, when snallo has been put on the home screen and is opened from there.
   * Comment: An iPhone only allows notifications for a page on the home screen. Such a page may have a storage of its own, and then needs a link of its own. To be tried on a real iPhone first.
