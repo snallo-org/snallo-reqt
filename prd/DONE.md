@@ -44,12 +44,13 @@ Features per finished release. They are defined in [FEATURES.md](FEATURES.md).
   * Feature: purgeDeleted
   * Feature: configurePurge
 * Release: v030 has
-  * Gist: v0.3.0 and v0.3.1: Snallians can change their userid and name. In use since 2027-01-02.
+  * Gist: v0.3.0 to v0.3.2: Snallians can change their userid and name, and times have 24 hours. In use since 2027-01-02.
   * Comment: Also a line that says who one is in this web browser, at an address that one cannot see (Feature: choosePlace).
   * Comment: Also a correction for the bug oldClientNotTold.
   * Feature: changeUserId
   * Feature: changeName
   * Feature: configureUserIdChange
+  * Feature: clock24Hours
 
 * Release: alpha precedes Release: v020
 * Release: v020 precedes Release: v021
