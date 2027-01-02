@@ -23,4 +23,5 @@ loads the page.
   else, so it closed first, and the answer was never sent. It has been so since before there were new versions to tell about. v0.3.0 was the
   first one with a new protocol since the client learned to load itself again.
 - Tests: the core and the client were right, each of them for itself. Nothing tested it over the network. Now `newVersion` in `SnalloServerSuite` does.
-- Corrected in v0.3.1, in the server. So clients that are still trying get the answer when it is deployed. To be seen then.
+- Corrected in v0.3.1, in the server, which runs since 2027-01-02. An agent saw that the real server now gives the answer to a client with protocol version 4.
+- Seen by the founder when v0.3.1 was deployed: the tab in Firefox that had been trying since v0.3.0 loaded itself again at once, and showed v0.3.1.
