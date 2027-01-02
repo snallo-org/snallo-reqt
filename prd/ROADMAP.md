@@ -45,6 +45,7 @@ The order was decided by the founder on 2027-01-01, and changed on 2027-01-02. I
   * Gist: v0.6: more ways to answer each other.
   * Feature: replySnall
   * Feature: reactions
+  * Feature: poll
   * Feature: tagSnallian
   * Feature: notifyWhenClosed
 

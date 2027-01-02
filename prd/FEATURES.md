@@ -31,6 +31,16 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Spec: All of them are positive, and show different kinds of kindness.
   * Spec: Snallians can take back a reaction. A reaction does not make anything unread.
   * Comment: To be decided: which emojis there are. See also Design: emojiNames.
+* Feature: poll has
+  * Spec: A Snallian can ask the members of a channel a question with alternatives. It is a snall of its own kind, and the members vote by tapping in it. The one who creates it chooses if one can vote for only one alternative or for several.
+  * Spec: The one who creates it chooses when the result is shown: at once, when one has voted, or when the poll is closed. It is when the poll is closed if nothing else is chosen. The same goes for the one who created it.
+  * Spec: Everyone can always see how many have voted, and when the result will be shown.
+  * Spec: The one who creates it chooses if it is shown who has voted for what. That is seen before voting. If names are not shown, it says that whoever runs the server can still find out.
+  * Spec: Snallians can change their vote until the poll is closed, but not when the result is shown after voting.
+  * Spec: The question and the alternatives cannot be changed after the first vote. The one who created the poll can close it or delete it.
+  * Why: Someone who sees how a vote is going can be influenced by it. And names are needed for some questions, such as who is coming on Saturday, but can be in the way for others.
+  * Comment: Asked for by the founder, also for asking Snallians what they want, for example in /snallo/ux/surveys. Later there can be a leaf of the type survey, with several questions.
+  * Comment: To be balanced: with Feature: endToEndEncryption the server cannot count the votes.
 * Feature: tagSnallian has
   * Spec: A Snallian can tag a member of the channel in a snall, by writing @ and the beginning of a first name, a last name or a userid, and choosing from a list. In a channel for everyone, the list has those who have written there.
   * Spec: However it was written, the tag is shown with both the name and the userid, such as @Alma Ek (almaek). If one of them is changed later, the tag shows the new one.
@@ -66,6 +76,7 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: replySnall helps
   * Goal: stayInTouch
   * Goal: easyToUse
+* Feature: poll helps Goal: stayInTouch
 * Feature: reactions helps
   * Goal: kindness
   * Goal: stayInTouch
@@ -97,6 +108,7 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: jumpToDate requires Feature: scrollHistory
 * Feature: replySnall requires Feature: familyChannel
 * Feature: reactions requires Feature: familyChannel
+* Feature: poll requires Feature: familyChannel
 * Feature: tagSnallian requires
   * Feature: familyChannel
   * Feature: userId

@@ -106,11 +106,18 @@ Requirements and decisions at design level. First draft.
   * Comment: When a path can have a dot, the server has to look for its own files first, such as /main.js.
 * Design: oneRuleForRights has
   * Spec: One single function answers all questions about what a Snallian may do in a branch.
-  * Spec: Rights are saved by name: read, write, invite, create, remove members, change roles, and see flagged snalls.
+  * Spec: Rights are saved by name: read, write, respond, invite, create, remove members, change roles, and see flagged snalls. To respond is to react and to vote, so that it is possible also for those who may not write.
   * Spec: A right can be given but never forbidden, so what someone may do is the sum of what the roles give. Without the right to read there are no other rights, and nobody can give away a right that they do not have.
   * Spec: Everyone is a group of its own: read and write in /snallo/help, only read in /open, and nothing in Private branches.
   * Why: Roles can then be added without changing what is saved, and it is easy to understand what someone may do.
   * Comment: Nothing about roles is saved until Feature: namedRoles is built. No role goes past the rules, not even for the person who runs snallo.
+* Design: responses has
+  * Spec: A response is what a Snallian has answered to a snall: a reaction, or a vote in a poll. It is saved with who it is from and which snall it is for, and the latest one replaces those before.
+  * Spec: Responses are kept apart from the events of the channel. They have no numbers there, and do not make anything unread.
+  * Spec: The server sends a client only what that Snallian may see now. The result of a poll that is not shown yet is never sent, only how many have voted.
+  * Why: Events in a channel are sent to everyone who sees it. If votes were events, anyone could find the result by looking at the traffic, also when the page does not show it.
+  * Comment: A poll itself is a new kind of content in a snall. The server then has to look inside the content, which it does not do for text.
+  * Comment: To be decided when it is built: how responses are purged when the snall has been deleted. See Feature: purgeDeleted.
 * Design: writableCodes has
   * Spec: Codes are random and written in Crockford's base32: digits and capital letters without I, L, O and U, in groups of four with hyphens between. Each character is 5 bits.
   * Spec: The code of an invitation has 12 characters, which is 60 bits. A recovery code has 16 characters, which is 80 bits.
@@ -141,6 +148,9 @@ Requirements and decisions at design level. First draft.
 * Design: oneRuleForRights implements
   * Feature: branchMembers
   * Feature: pathRoles
+* Design: responses implements
+  * Feature: reactions
+  * Feature: poll
 * Design: writableCodes implements
   * Feature: shortCode
   * Feature: recoveryCode
