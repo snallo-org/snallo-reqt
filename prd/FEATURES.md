@@ -629,7 +629,8 @@ What the end-user agreement needs, together with features in other sections. The
   * Spec: New snalls can still be written. They wait in the client, also if the page is closed, and are sent in order when the client is connected again.
   * Spec: A snall that waits has a dashed border, a clock and the text "Not sent yet" (Inte skickat än). It is not red, since that is for a snall that the server has refused.
   * Spec: The client notices at once when the web browser tells that the network is gone.
-  * Comment: Since alpha, snalls wait and are sent later, see Design: unsentIsKept. But it is shown in small grey text, and it can take almost a minute before the client notices.
+  * Comment: An interruption is shown in red after about two seconds. They are counted again from when the user comes back to snallo, since a phone often loses the connection while it sleeps and gets it back in a moment.
+  * Comment: If the network stops working without the web browser telling it, it can still take almost a minute before the client notices, or about eight seconds if the user writes something.
   * Comment: To change or delete a snall, and to invite someone, still needs a connection.
   * Why: Those who write should know whether others can see it, and be able to go on writing anyway.
 * Feature: openOffline has
