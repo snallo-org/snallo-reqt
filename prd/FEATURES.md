@@ -376,6 +376,7 @@ What the end-user agreement needs, together with features in other sections. The
   * Spec: It asks for one thing at a time. First only the name, and the suggested userid is shown on a line of its own with a button for changing it.
   * Spec: It says that the userid can be changed later, so that nobody has to worry about finding a perfect one.
   * Why: Testers found it a bit difficult to join. They met a technical question, a path and a choice that could not be undone before they knew what snallo is.
+  * Comment: Built in v0.3.9. Someone whose name cannot give a userid, such as one in another alphabet, is asked to choose one.
 * Feature: avoidDoubleAccounts has
   * Spec: The page for someone who is new asks if the person already is on snallo, and then shows how to add a client instead. The link is not used up by that, and can be used afterwards to join the channel.
   * Why: Someone who uses snallo on a phone and opens a link for a group on a computer could otherwise become one more Snallian by mistake, which is confusing for everyone.
