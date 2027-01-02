@@ -80,6 +80,10 @@ The rules of the server are tested without a network, in
 * Test: offlineMode has
   * Spec: When the server stops, a Snallian sees in red that the client is not connected, and the text does not change while the client tries again. Two snalls are written and shown as not sent yet. When the server is back they are sent in order, and nothing is red.
   * Spec: When the web browser tells that the network is gone, the client notices at once, but nothing is red if the connection is soon back.
+* Test: openOffline has
+  * Spec: While the server is stopped, a Snallian opens snallo again, goes to a channel and writes a snall, which is shown as not sent yet, also after the page is loaded again. The client says that earlier snalls and members are shown when it is connected. When the server is back the snall is sent, and everything is shown.
+  * Spec: The client keeps nothing of what others have written, and not their names.
+  * Spec: A client that is going to load itself again for a new version waits while the server is stopped.
 * Test: updateOwnSnall has
   * Spec: A Snallian changes a snall, and the others see the new text and that it has been changed.
 * Test: deleteOwnSnall has
@@ -170,6 +174,9 @@ Ideas, not planned for a release.
   * Feature: scrollHistory
 * Test: sendAgainOnce verifies Feature: familyChannel
 * Test: offlineMode verifies Feature: offlineMode
+* Test: openOffline verifies
+  * Feature: openOffline
+  * Feature: newVersion
 * Test: addOwnClient verifies Feature: addClient
 * Test: updateOwnSnall verifies
   * Feature: editSnall

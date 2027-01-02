@@ -48,7 +48,7 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Spec: Someone who is not in the list cannot be tagged. What was written is then ordinary text, and the person is not told.
   * Why: Testers wrote @ and a name without being asked to, but it was often not the userid, or someone who was not on snallo. Names are not unique, so the userid shows who it is.
   * Spec: Someone who has been tagged sees an @ at that channel in the list of Feature: goToField, until the snall has been read.
-  * Comment: Later there can also be a notification, see Feature: notifyWhenClosed.
+  * Comment: Later there can also be a notification, see Feature: notifyNewSnall.
 * Feature: undoDelete has
   * Spec: Snallians can restore a snall they have deleted, until it is purged.
 * Feature: purgeDeleted has
@@ -200,10 +200,17 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Why: With several channels it is easy to miss that someone has written. That others cannot see what has been read means that nobody has to feel hurried to answer.
 * Feature: markUnread has
   * Spec: A Snallian can choose "mark as unread" in a menu at a snall. That snall and those after it are then unread, on all the Snallian's clients.
-* Feature: notifyWhenClosed has
-  * Spec: A Snallian can choose to get notifications on a client also when snallo is not open there.
+* Feature: notifyNewSnall has
+  * Spec: A Snallian can choose, on each client, to get a notification from the device when there is a new snall, also when snallo is not open there or is behind something else.
+  * Spec: There is no notification about one's own snalls, or about a channel that one is looking at.
   * Spec: A notification only says that there is a new snall, and never what it says, who wrote it or in which channel.
+  * Why: People miss snalls if they have to open snallo to see if there is something new.
+  * Comment: First for Android, Windows and Ubuntu. The same standard is used in all web browsers. On a computer the web browser usually has to be running, which is not tried yet.
+  * Comment: Was named notifyWhenClosed until 2027-01-02.
   * Comment: Web browsers get them by way of servers of Apple, Google, Mozilla and others. That is one more exception in Quality: dataOnlyForSnallo, which has to say so when this is built.
+* Feature: notifyOnIPhone has
+  * Spec: Notifications can also be used on an iPhone, when snallo has been put on the home screen and is opened from there.
+  * Comment: An iPhone only allows notifications for a page on the home screen. Such a page may have a storage of its own, and then needs a link of its own. To be tried on a real iPhone first.
 * Feature: channelKinds has
   * Spec: The path tells if a channel is Open or Private: everything in /open is Open, and everything in /snallian and in the top branches of groups is Private. Only its members can see that a Private channel exists and read it. An Open channel can be found and read by everyone who has an account.
   * Spec: A Private channel can never be moved to /open, since people have written in it for its members only.
@@ -252,7 +259,9 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
   * Goal: stayInTouch
   * Goal: kindness
 * Feature: markUnread helps Goal: stayInTouch
-* Feature: notifyWhenClosed helps Goal: stayInTouch
+* Feature: notifyNewSnall helps Goal: stayInTouch
+* Feature: notifyOnIPhone helps Goal: stayInTouch
+* Feature: homeScreenHelp helps Feature: notifyOnIPhone
 * Feature: channelKinds helps
   * Goal: stayInTouch
   * Goal: privacy
@@ -282,7 +291,10 @@ Requirements at product level. First draft. [ROADMAP.md](ROADMAP.md) says which 
 * Feature: mainMenu requires Feature: webClient
 * Feature: unreadSnalls requires Feature: choosePlace
 * Feature: markUnread requires Feature: unreadSnalls
-* Feature: notifyWhenClosed requires Feature: unreadSnalls
+* Feature: notifyNewSnall requires
+  * Feature: unreadSnalls
+  * Feature: openOffline
+* Feature: notifyOnIPhone requires Feature: notifyNewSnall
 * Feature: channelKinds requires Feature: channelTree
 * Feature: directMessage requires Feature: channelTree
 * Feature: namedRoles requires
@@ -634,9 +646,12 @@ What the end-user agreement needs, together with features in other sections. The
   * Comment: To change or delete a snall, and to invite someone, still needs a connection.
   * Why: Those who write should know whether others can see it, and be able to go on writing anyway.
 * Feature: openOffline has
-  * Spec: snallo can be opened, or loaded again, without a connection, and shows what the client already knows.
-  * Comment: The page comes from the server, so today it cannot be opened without a connection. Needs a service worker, and a decision about what is kept in the client.
-  * Why: Phones often close web pages, and then nothing can be read or written until the network is back.
+  * Spec: snallo can be opened, or loaded again, without a connection, in a web browser where it has been used before. The user can go to the channels, see the snalls that are not sent yet, and write new ones.
+  * Spec: The client keeps who the user is and which channels there are, but no snalls that have been sent, and no list of members. The path of a direct channel has the userid of the other Snallian, and is kept. Where snalls and members would be, it says that they are shown when the client is connected.
+  * Spec: snallo can be installed as an app, where the web browser allows it.
+  * Spec: When there is a connection, the newest version is always used. The client does not load itself again for a new version until the server answers.
+  * Comment: Earlier snalls could also be kept in the client. That has to be decided first, since others may use the same device.
+  * Why: Phones often close web pages, and an icon on the home screen loads the page each time. The founder saw that on 2027-01-02: in flight mode, the web browser only said that it could not connect.
 * Feature: newVersion has
   * Spec: When the server has a new version of snallo, the web client loads itself again. Nothing that the user is writing is lost.
   * Spec: The client shows its version, and in the settings also exactly which build it is.
